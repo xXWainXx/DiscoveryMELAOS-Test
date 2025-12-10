@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentor Dashboard - DiscoveryMELAOS</title>
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/credentials.css">
+    <link rel="stylesheet" href="css/ai-twin.css">
+</head>
+<body>
+    <!-- AI Digital Twin -->
+    <div class="ai-twin-widget" id="aiTwin">
+        <div class="ai-twin-avatar">
+            <div class="ai-pulse"></div>
+            🤖
+        </div>
+        <div class="ai-twin-chat" id="aiChat">
+            <div class="ai-twin-header">
+                <span>Discovery AI Assistant</span>
+                <button class="ai-close" onclick="toggleAITwin()">×</button>
+            </div>
+            <div class="ai-twin-messages" id="aiMessages">
+                <div class="ai-message">
+                    <p>👋 Good morning, John! Here's your day ahead:</p>
+                    <ul>
+                        <li>Meeting with Sarah in 3 hours (Career Planning)</li>
+                        <li>Consider credentialing Sarah for "Public Speaking" - she completed her goal!</li>
+                        <li>You have 3 unread messages from mentees</li>
+                    </ul>
+                    <div class="ai-suggestions">
+                        <button class="ai-suggestion-btn" onclick="window.location.href='scheduler.html'">📅 View Schedule</button>
+                        <button class="ai-suggestion-btn" onclick="window.location.href='credentials.html'">🏆 Issue Credential</button>
+                        <button class="ai-suggestion-btn" onclick="window.location.href='messages.html'">💬 Check Messages</button>
+                    </div>
+                </div>
+            </div>
+            <div class="ai-twin-input">
+                <input type="text" placeholder="Ask me anything...">
+                <button>Send</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h2>Discovery<span style="color: #00B5AD">MELAOS</span></h2>
+                <p class="sidebar-tagline">Mentor • Educate • Learn • Adapt</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="mentor-dashboard.html" class="active"><span>📊</span> Dashboard</a>
+                <a href="messages.html"><span>💬</span> Messages <span class="badge">3</span></a>
+                <a href="scheduler.html"><span>📅</span> Schedule</a>
+                <a href="goals.html"><span>🎯</span> Goals</a>
+                <a href="sessions.html"><span>📝</span> Sessions</a>
+                <a href="knowledge-library.html"><span>📚</span> Knowledge Library</a>
+                <a href="credentials.html"><span>🏆</span> Credentials <span class="badge">24</span></a>
+                <a href="cpd-tracker.html"><span>📊</span> CPD Tracker</a>
+                <a href="mela-blog.html"><span>📝</span> MELA Blog</a>
+                <div class="sidebar-divider"></div>
+                <a href="profile.html"><span>👤</span> Profile</a>
+                <a href="settings.html"><span>⚙️</span> Settings</a>
+                <a href="login.html"><span>🚪</span> Logout</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <!-- Welcome Header -->
+            <div class="welcome-header">
+                <div>
+                    <h1>Welcome back, John! 👋</h1>
+                    <p class="text-muted">Here's your mentorship overview for today</p>
+                </div>
+                <div class="profile-quick">
+                    <div class="avatar-lg">JM</div>
+                    <div>
+                        <strong>John Mentor</strong>
+                        <p class="text-muted">Senior Mentor • Discovery Bank</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h3>8</h3>
+                        <p>Active Mentees</p>
+                        <small class="text-success">+2 this month</small>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📝</div>
+                    <div class="stat-info">
+                        <h3>24</h3>
+                        <p>Sessions Completed</p>
+                        <small>Across all mentees</small>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-info">
+                        <h3>92%</h3>
+                        <p>Engagement Score</p>
+                        <small class="text-success">Top 10% of mentors</small>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-info">
+                        <h3>31</h3>
+                        <p>Goals in Progress</p>
+                        <small>18 completed this quarter</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upcoming Sessions -->
+            <section class="sessions-section">
+                <div class="section-header">
+                    <h2>📅 Upcoming Sessions</h2>
+                    <a href="scheduler.html" class="link-primary">View all →</a>
+                </div>
+
+                <div class="sessions-list">
+                    <div class="session-card urgent">
+                        <div class="session-time">
+                            <div class="time-badge">In 3 hours</div>
+                            <p class="session-date">Today, 2:00 PM</p>
+                        </div>
+                        <div class="session-info">
+                            <div class="session-mentee">
+                                <div class="avatar">SK</div>
+                                <div>
+                                    <strong>Sarah Khumalo</strong>
+                                    <p class="text-muted">Data Analyst • Cohort 1</p>
+                                </div>
+                            </div>
+                            <h4>Career Planning & Next Steps</h4>
+                            <p class="session-agenda">Discuss career goals, review presentation feedback, plan Q2 objectives</p>
+                            <div class="session-meta">
+                                <span>⏱️ 60 min</span>
+                                <span>💻 Zoom</span>
+                                <span>🎯 3 goals active</span>
+                            </div>
+                        </div>
+                        <div class="session-actions">
+                            <button class="btn btn-primary">Join Meeting</button>
+                            <button class="btn btn-outline">Reschedule</button>
+                        </div>
+                    </div>
+
+                    <div class="session-card">
+                        <div class="session-time">
+                            <div class="time-badge">Tomorrow</div>
+                            <p class="session-date">Thu, 10:00 AM</p>
+                        </div>
+                        <div class="session-info">
+                            <div class="session-mentee">
+                                <div class="avatar">TM</div>
+                                <div>
+                                    <strong>Thabo Molefe</strong>
+                                    <p class="text-muted">Project Manager • Cohort 1</p>
+                                </div>
+                            </div>
+                            <h4>Time Management Deep Dive</h4>
+                            <p class="session-agenda">Review weekly planning framework, discuss prioritization challenges</p>
+                            <div class="session-meta">
+                                <span>⏱️ 45 min</span>
+                                <span>💻 Teams</span>
+                            </div>
+                        </div>
+                        <div class="session-actions">
+                            <button class="btn btn-outline">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="session-card">
+                        <div class="session-time">
+                            <div class="time-badge">Friday</div>
+                            <p class="session-date">Fri, 3:00 PM</p>
+                        </div>
+                        <div class="session-info">
+                            <div class="session-mentee">
+                                <div class="avatar">LM</div>
+                                <div>
+                                    <strong>Lindiwe Mthembu</strong>
+                                    <p class="text-muted">Entrepreneur • Cohort 2</p>
+                                </div>
+                            </div>
+                            <h4>Business Plan Review</h4>
+                            <p class="session-agenda">Review financial projections, discuss funding strategy</p>
+                            <div class="session-meta">
+                                <span>⏱️ 60 min</span>
+                                <span>💻 Zoom</span>
+                            </div>
+                        </div>
+                        <div class="session-actions">
+                            <button class="btn btn-outline">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Active Mentees -->
+            <section class="mentees-section">
+                <div class="section-header">
+                    <h2>👥 Your Mentees</h2>
+                    <a href="mentees.html" class="link-primary">View all →</a>
+                </div>
+
+                <div class="mentees-grid">
+                    <div class="mentee-card">
+                        <div class="mentee-header">
+                            <div class="avatar-lg">SK</div>
+                            <div class="mentee-status">
+                                <span class="status-badge success">Thriving</span>
+                            </div>
+                        </div>
+                        <h3>Sarah Khumalo</h3>
+                        <p class="mentee-role">Data Analyst • Cohort 1</p>
+                        <div class="mentee-progress">
+                            <div class="progress-item">
+                                <span>Sessions</span>
+                                <strong>8 / 12</strong>
+                            </div>
+                            <div class="progress-item">
+                                <span>Goals</span>
+                                <strong>5 / 7 complete</strong>
+                            </div>
+                            <div class="progress-item">
+                                <span>Engagement</span>
+                                <strong>95%</strong>
+                            </div>
+                        </div>
+                        <div class="mentee-recent">
+                            <p class="text-muted">🎉 Just completed: "Present to Exec Team"</p>
+                            <p class="text-muted">🎤 AI suggests credential: Public Speaking (Int)</p>
+                        </div>
+                        <div class="mentee-actions">
+                            <button class="btn btn-primary btn-sm" onclick="window.location.href='messages.html'">💬 Message</button>
+                            <button class="btn btn-outline btn-sm" onclick="window.location.href='credentials.html'">🏆 Credential</button>
+                        </div>
+                    </div>
+
+                    <div class="mentee-card">
+                        <div class="mentee-header">
+                            <div class="avatar-lg">TM</div>
+                            <div class="mentee-status">
+                                <span class="status-badge success">On Track</span>
+                            </div>
+                        </div>
+                        <h3>Thabo Molefe</h3>
+                        <p class="mentee-role">Project Manager • Cohort 1</p>
+                        <div class="mentee-progress">
+                            <div class="progress-item">
+                                <span>Sessions</span>
+                                <strong>6 / 12</strong>
+                            </div>
+                            <div class="progress-item">
+                                <span>Goals</span>
+                                <strong>3 / 5 complete</strong>
+                            </div>
+                            <div class="progress-item">
+                                <span>Engagement</span>
+                                <strong>88%</strong>
+                            </div>
+                        </div>
+                        <div class="mentee-recent">
+                            <p class="text-muted">📊 Working on: "Master Time Blocking"</p>
+                            <p class="text-muted">⏱️ Last session: 3 days ago</p>
+                        </div>
+                        <div class="mentee-actions">
+                            <button class="btn btn-primary btn-sm">💬 Message</button>
+                            <button class="btn btn-outline btn-sm">📅 Schedule</button>
+                        </div>
+                    </div>
+
+                    <div class="mentee-card">
+                        <div class="mentee-header">
+                            <div class="avatar-lg">LM</div>
+                            <div class="mentee-status">
+                                <span class="status-badge warning">At Risk</span>
+                            </div>
+                        </div>
+                        <h3>Lindiwe Mthembu</h3>
+                        <p class="mentee-role">Entrepreneur • Cohort 2</p>
+                        <div class="mentee-progress">
+                            <div class="progress-item">
+                                <span>Sessions</span>
+                                <strong>2 / 12</strong>
+                            </div>
+                            <div class="progress-item">
+                                <span>Goals</span>
+                                <strong>1 / 4 complete</strong>
+                            </div>
+                            <div class="progress-item">
+                                <span>Engagement</span>
+                                <strong>62%</strong>
+                            </div>
+                        </div>
+                        <div class="mentee-recent">
+                            <p class="text-warning">⚠️ No contact in 14 days</p>
+                            <p class="text-muted">🤖 AI suggests: Send check-in message</p>
+                        </div>
+                        <div class="mentee-actions">
+                            <button class="btn btn-primary btn-sm">💬 Reach Out</button>
+                            <button class="btn btn-outline btn-sm">📞 Request Call</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Activity -->
+            <section class="activity-section">
+                <h2>Recent Activity</h2>
+                <div class="activity-feed">
+                    <div class="activity-item">
+                        <div class="activity-icon">🏆</div>
+                        <div class="activity-content">
+                            <p><strong>Sarah Khumalo</strong> completed goal "Present to Executive Team"</p>
+                            <p class="text-muted">2 hours ago • AI suggests credentialing her for Public Speaking</p>
+                        </div>
+                        <button class="btn btn-sm btn-primary">Issue Credential</button>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-icon">💬</div>
+                        <div class="activity-content">
+                            <p><strong>Thabo Molefe</strong> sent you a message</p>
+                            <p class="text-muted">5 hours ago • "Thanks for the time management tips!"</p>
+                        </div>
+                        <button class="btn btn-sm btn-outline">Reply</button>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-icon">📝</div>
+                        <div class="activity-content">
+                            <p>You logged session with <strong>Grace Mokwena</strong></p>
+                            <p class="text-muted">Yesterday • Leadership Development Discussion</p>
+                        </div>
+                        <button class="btn btn-sm btn-outline">View</button>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-icon">💎</div>
+                        <div class="activity-content">
+                            <p>Your knowledge nugget gained <strong>89 views</strong></p>
+                            <p class="text-muted">2 days ago • "How to Handle Difficult Feedback"</p>
+                        </div>
+                        <button class="btn btn-sm btn-outline">View Stats</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="quick-actions">
+                <h2>Quick Actions</h2>
+                <div class="action-grid">
+                    <div class="action-card" onclick="window.location.href='scheduler.html'">
+                        <div class="action-icon">📅</div>
+                        <h3>Schedule Session</h3>
+                        <p>Book time with mentees</p>
+                    </div>
+                    <div class="action-card" onclick="window.location.href='sessions.html'">
+                        <div class="action-icon">📝</div>
+                        <h3>Log Session</h3>
+                        <p>Record last meeting</p>
+                    </div>
+                    <div class="action-card" onclick="window.location.href='credentials.html'">
+                        <div class="action-icon">🏆</div>
+                        <h3>Issue Credential</h3>
+                        <p>Recognize achievements</p>
+                    </div>
+                    <div class="action-card" onclick="window.location.href='create-nugget.html'">
+                        <div class="action-icon">💎</div>
+                        <h3>Share Wisdom</h3>
+                        <p>Create knowledge nugget</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/ai-twin.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

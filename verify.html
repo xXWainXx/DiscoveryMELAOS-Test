@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Credential - DiscoveryMELAOS</title>
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/credentials.css">
+</head>
+<body class="verification-page">
+    <!-- Header -->
+    <header class="verification-header">
+        <div class="container">
+            <div class="logo">Discovery<span style="color: #00B5AD">MELAOS</span></div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="login.html">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="verification-hero">
+        <div class="container">
+            <h1>⛓️ Verify Credentials</h1>
+            <p class="hero-subtitle">Blockchain-backed verification. Instant. Tamper-proof. Trusted.</p>
+            <div class="trust-badges">
+                <span class="trust-badge">🔒 Secure</span>
+                <span class="trust-badge">⚡ Instant</span>
+                <span class="trust-badge">✅ Authentic</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Verification Methods -->
+    <section class="verification-section">
+        <div class="container">
+            <div class="verification-methods">
+                <h2>Choose Verification Method</h2>
+                
+                <div class="method-tabs">
+                    <button class="method-tab active" onclick="switchMethod('qr')">
+                        📱 Scan QR Code
+                    </button>
+                    <button class="method-tab" onclick="switchMethod('id')">
+                        🔢 Enter Transaction ID
+                    </button>
+                    <button class="method-tab" onclick="switchMethod('link')">
+                        🔗 Paste Verification Link
+                    </button>
+                </div>
+
+                <!-- QR Code Method -->
+                <div class="method-content active" id="qrMethod">
+                    <div class="qr-scanner-container">
+                        <div class="qr-upload-area">
+                            <div class="qr-icon">📷</div>
+                            <h3>Upload QR Code Image</h3>
+                            <p>Take a photo of the QR code or upload from your device</p>
+                            <input type="file" id="qrUpload" accept="image/*" style="display:none;">
+                            <button class="btn btn-primary btn-lg" onclick="document.getElementById('qrUpload').click()">
+                                📁 Choose File
+                            </button>
+                            <p class="text-muted">or</p>
+                            <button class="btn btn-outline btn-lg" onclick="useCamera()">
+                                📸 Use Camera
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transaction ID Method -->
+                <div class="method-content" id="idMethod">
+                    <div class="id-input-container">
+                        <label for="txId">Enter Transaction ID</label>
+                        <input type="text" id="txId" class="verification-input" placeholder="e.g., 0x8f4a2b9c3d7e1f5a6b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0">
+                        <button class="btn btn-primary btn-lg btn-block" onclick="verifyByTxId()">
+                            ✅ Verify Credential
+                        </button>
+                        <div style="text-align: center; margin-top: 20px;">
+                            <p style="color: #6B7280; margin-bottom: 10px;">Don't have a credential to verify?</p>
+                            <a href="sample-verification-report.html" class="btn btn-outline" style="display: inline-block;">
+                                👁️ View Sample Verification Report
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Link Method -->
+                <div class="method-content" id="linkMethod">
+                    <div class="link-input-container">
+                        <label for="verifyLink">Paste Verification Link</label>
+                        <input type="text" id="verifyLink" class="verification-input" placeholder="e.g., https://discoverymelaos.com/verify/0x8f4a2b9c">
+                        <button class="btn btn-primary btn-lg btn-block" onclick="verifyByLink()">
+                            ✅ Verify Credential
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Verification Result (Initially Hidden) -->
+    <section class="verification-result" id="verificationResult" style="display:none;">
+        <div class="container">
+            <div class="result-card result-verified">
+                <div class="result-icon">✅</div>
+                <h2>Credential VERIFIED</h2>
+                <p class="result-subtitle">This credential is authentic and has been verified on the blockchain</p>
+
+                <div class="credential-details-verified">
+                    <div class="detail-row">
+                        <span class="detail-label">Recipient</span>
+                        <span class="detail-value"><strong>John Mentor</strong></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Skill</span>
+                        <span class="detail-value"><strong>Public Speaking</strong> <span class="proficiency-badge advanced">Advanced</span></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Issued By</span>
+                        <span class="detail-value">James Mitchell • Senior Mentor • Discovery Bank</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Issue Date</span>
+                        <span class="detail-value">January 15, 2026</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Issuing Organisation</span>
+                        <span class="detail-value">Discovery<span style="color: #00B5AD">MELAOS</span> • Discovery Limited (South Africa)</span>
+                    </div>
+                </div>
+
+                <div class="blockchain-proof-section">
+                    <h3>🔐 Blockchain Proof</h3>
+                    <div class="proof-details">
+                        <div class="proof-item">
+                            <span class="proof-label">Transaction Hash</span>
+                            <code class="proof-value">0x8f4a2b9c3d7e1f5a6b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0</code>
+                        </div>
+                        <div class="proof-item">
+                            <span class="proof-label">Block Number</span>
+                            <code class="proof-value">15,234,567</code>
+                        </div>
+                        <div class="proof-item">
+                            <span class="proof-label">Blockchain</span>
+                            <code class="proof-value">Ethereum Mainnet</code>
+                        </div>
+                        <div class="proof-item">
+                            <span class="proof-label">Verification Timestamp</span>
+                            <code class="proof-value">2026-01-15 14:32:18 UTC</code>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline" onclick="viewOnBlockchain()">
+                        🔗 View on Blockchain Explorer
+                    </button>
+                </div>
+
+                <div class="credential-integrity">
+                    <h3>✨ Integrity Check</h3>
+                    <div class="integrity-checks">
+                        <div class="check-item verified">
+                            <span class="check-icon">✅</span>
+                            <span>Credential data is unmodified</span>
+                        </div>
+                        <div class="check-item verified">
+                            <span class="check-icon">✅</span>
+                            <span>Issuer signature is valid</span>
+                        </div>
+                        <div class="check-item verified">
+                            <span class="check-icon">✅</span>
+                            <span>Timestamp is authentic</span>
+                        </div>
+                        <div class="check-item verified">
+                            <span class="check-icon">✅</span>
+                            <span>Credential has not been revoked</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="evidence-section">
+                    <h3>📋 Evidence</h3>
+                    <p class="evidence-text">"John delivered an outstanding presentation to the board of directors. His delivery was clear, confident, and engaging. He handled tough questions with poise and provided thoughtful answers. This demonstrates advanced public speaking mastery."</p>
+                </div>
+
+                <div class="verification-actions">
+                    <button class="btn btn-primary" onclick="printVerification()">🖨️ Print Verification</button>
+                    <button class="btn btn-outline" onclick="downloadPDF()">📥 Download PDF</button>
+                    <button class="btn btn-outline" onclick="shareVerification()">🔗 Share</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Employer View Section -->
+    <section class="employer-section">
+        <div class="container">
+            <h2>For Employers & Recruiters</h2>
+            <div class="employer-info-grid">
+                <div class="info-card">
+                    <div class="info-icon">🔒</div>
+                    <h3>Authenticity Guaranteed</h3>
+                    <p>Credentials are cryptographically secured on the blockchain. They cannot be forged, edited, or tampered with after issuance.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">🤝</div>
+                    <h3>Peer-Verified Skills</h3>
+                    <p>Unlike self-reported qualifications, these credentials are issued by mentors and peers who witnessed the skill demonstration firsthand.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">🏢</div>
+                    <h3>Discovery-Endorsed Programme</h3>
+                    <p>Discovery<span style="color: #00B5AD">MELAOS</span> is part of Discovery Limited's corporate social investment initiative, one of South Africa's leading companies.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">⚡</div>
+                    <h3>Instant Verification</h3>
+                    <p>No need to contact HR departments or wait for reference checks. Verify credentials in seconds with complete confidence.</p>
+                </div>
+            </div>
+
+            <div class="contact-issuer-section">
+                <h3>Want to Learn More?</h3>
+                <p>Contact the credential issuer for additional context or references.</p>
+                <button class="btn btn-outline" onclick="contactIssuer()">📧 Contact Issuer</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works-section">
+        <div class="container">
+            <h2>How Blockchain Verification Works</h2>
+            <div class="employer-info-grid">
+                <div class="info-card">
+                    <div class="info-icon">1️⃣</div>
+                    <h3>Credential Issued</h3>
+                    <p>When a mentor recognizes a skill, the credential is created with all relevant details (recipient, skill, evidence, date).</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">2️⃣</div>
+                    <h3>Blockchain Recording</h3>
+                    <p>The credential data is cryptographically hashed and recorded on the Ethereum blockchain as an immutable transaction.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">3️⃣</div>
+                    <h3>QR Code Generated</h3>
+                    <p>A unique QR code is created linking to the blockchain transaction, allowing instant verification by anyone.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">4️⃣</div>
+                    <h3>Public Verification</h3>
+                    <p>Employers, recruiters, or anyone can verify the credential's authenticity without needing special access or permissions.</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 60px; margin-bottom: 30px; text-align: center;">Why Blockchain?</h3>
+            <div class="employer-info-grid">
+                <div class="info-card">
+                    <div class="info-icon">🔐</div>
+                    <h3>Tamper-Proof</h3>
+                    <p>Once recorded, credentials cannot be altered or deleted. The blockchain acts as an immutable ledger of truth.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">🌍</div>
+                    <h3>Globally Accessible</h3>
+                    <p>Verify from anywhere in the world, instantly. No borders, no barriers, no delays.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">💎</div>
+                    <h3>No Central Authority</h3>
+                    <p>Verification doesn't depend on a single organization. The blockchain is decentralized and permanent.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">⏰</div>
+                    <h3>Permanent Record</h3>
+                    <p>Credentials remain verifiable indefinitely. Your achievements are preserved forever.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <div class="container">
+            <h2>Frequently Asked Questions</h2>
+            <div class="employer-info-grid">
+                <div class="info-card">
+                    <div class="info-icon">❓</div>
+                    <h3>What if the credential has been modified?</h3>
+                    <p>If any data in the credential is changed after issuance, the verification will fail. The blockchain hash acts as a digital fingerprint - even a single character change makes verification impossible.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">❓</div>
+                    <h3>Can credentials be faked?</h3>
+                    <p>No. Each credential is cryptographically signed by the issuer and recorded on the blockchain. Creating a fake credential would require hacking the blockchain itself, which is computationally infeasible.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">❓</div>
+                    <h3>What if the Discovery<span style="color: #00B5AD">MELAOS</span> platform shuts down?</h3>
+                    <p>Credentials remain verifiable! Since they're recorded on the public Ethereum blockchain, they exist independently of our platform. The blockchain record is permanent.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">❓</div>
+                    <h3>How do I know the issuer is legitimate?</h3>
+                    <p>Every issuer is verified by Discovery<span style="color: #00B5AD">MELAOS</span> before they can issue credentials. The issuer's details are visible in the credential, and you can contact them directly for verification.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="verification-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Discovery<span style="color: #00B5AD">MELAOS</span></h3>
+                    <p>Blockchain-verified mentorship credentials</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Platform</h4>
+                    <a href="index.html">Home</a>
+                    <a href="login.html">Login</a>
+                    <a href="knowledge-library.html">Knowledge Library</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">How It Works</a>
+                    <a href="#">FAQs</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">POPIA Compliance</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Discovery<span style="color: #00B5AD">MELAOS</span>. A ZuZa Ventures Product. All rights reserved.</p>
+                <p class="powered-by">Powered by Blockchain Technology</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/blockchain-verify.js"></script>
+</body>
+</html>

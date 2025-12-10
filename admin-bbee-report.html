@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B-BBEE Reporting - DiscoveryMELAOS Admin</title>
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/credentials.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h2>Discovery<span style="color: #00B5AD">MELAOS</span></h2>
+                <p class="sidebar-tagline">Admin Dashboard</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="admin-dashboard.html"><span>📊</span> Overview</a>
+                <a href="admin-dashboard.html"><span>👥</span> User Management</a>
+                <a href="matching-interface.html"><span>🤝</span> Matching</a>
+                <a href="admin-dashboard.html"><span>📈</span> Analytics</a>
+                <a href="admin-bbee-report.html" class="active"><span>📋</span> B-BBEE Reporting</a>
+                <div class="sidebar-divider"></div>
+                <a href="settings.html"><span>⚙️</span> Settings</a>
+                <a href="login.html"><span>🚪</span> Logout</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="content-header">
+                <div>
+                    <h1>📋 B-BBEE Skills Development Reporting</h1>
+                    <p class="text-muted">Compliance reporting for Broad-Based Black Economic Empowerment (South Africa)</p>
+                </div>
+                <button class="btn btn-primary" onclick="generateBBEEReport()">
+                    📥 Generate B-BBEE Report
+                </button>
+            </header>
+
+            <!-- B-BBEE Overview Stats -->
+            <div class="bbee-overview">
+                <div class="stat-card stat-card-large">
+                    <div class="stat-icon-large">🏆</div>
+                    <div class="stat-info-large">
+                        <h2>1,247</h2>
+                        <p>Total Skills Transferred</p>
+                        <small>Credentials issued across programme</small>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🎓</div>
+                    <div class="stat-info">
+                        <h3>64</h3>
+                        <p>Distinct Skills</p>
+                        <small>Unique skill types</small>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h3>120</h3>
+                        <p>Total Mentees</p>
+                        <small class="text-success">104 PDI (87%)</small>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-info">
+                        <h3>3,850</h3>
+                        <p>Learning Hours</p>
+                        <small>Total training time</small>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <h3>R2.4M</h3>
+                        <p>Programme Value</p>
+                        <small>R1,928 per credential</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- B-BBEE Scorecard Alignment -->
+            <section class="bbee-scorecard-section">
+                <h2>B-BBEE Scorecard Alignment</h2>
+                <div class="scorecard-grid">
+                    <div class="scorecard-card">
+                        <h3>Skills Development Element</h3>
+                        <div class="score-display">
+                            <div class="score-circle-large">
+                                <span class="score-value">18.5</span>
+                                <span class="score-max">/ 20</span>
+                            </div>
+                            <p>Points Eligible</p>
+                        </div>
+                        <p class="text-muted">Based on skills development spend and PDI beneficiaries</p>
+                    </div>
+
+                    <div class="scorecard-card">
+                        <h3>Compliance Level</h3>
+                        <div class="compliance-badge">
+                            <span class="badge badge-success badge-lg">Level 3 Contributor</span>
+                        </div>
+                        <p>135% B-BBEE procurement recognition</p>
+                    </div>
+
+                    <div class="scorecard-card">
+                        <h3>Spend Evidence</h3>
+                        <div class="spend-breakdown">
+                            <div class="spend-item">
+                                <span>Programme Cost:</span>
+                                <strong>R2,400,000</strong>
+                            </div>
+                            <div class="spend-item">
+                                <span>Credentials Issued:</span>
+                                <strong>1,247</strong>
+                            </div>
+                            <div class="spend-item">
+                                <span>Cost per Credential:</span>
+                                <strong>R1,928</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Beneficiary Demographics -->
+            <section class="demographics-section">
+                <h2>Beneficiary Demographics</h2>
+                <div class="demographics-grid">
+                    <div class="demo-card">
+                        <h3>Race Distribution</h3>
+                        <div class="demo-chart">
+                            <canvas id="raceChart"></canvas>
+                        </div>
+                        <div class="demo-legend">
+                            <div class="legend-item"><span class="dot" style="background: #00B5AD;"></span> African (65%)</div>
+                            <div class="legend-item"><span class="dot" style="background: #002B5B;"></span> Coloured (15%)</div>
+                            <div class="legend-item"><span class="dot" style="background: #E91E63;"></span> Indian (12%)</div>
+                            <div class="legend-item"><span class="dot" style="background: #9E9E9E;"></span> White (8%)</div>
+                        </div>
+                    </div>
+
+                    <div class="demo-card">
+                        <h3>Gender Distribution</h3>
+                        <div class="demo-bars">
+                            <div class="bar-item">
+                                <span>Female</span>
+                                <div class="bar-container">
+                                    <div class="bar-fill" style="width: 58%; background: #E91E63;"></div>
+                                </div>
+                                <strong>58%</strong>
+                            </div>
+                            <div class="bar-item">
+                                <span>Male</span>
+                                <div class="bar-container">
+                                    <div class="bar-fill" style="width: 40%; background: #00B5AD;"></div>
+                                </div>
+                                <strong>40%</strong>
+                            </div>
+                            <div class="bar-item">
+                                <span>Non-binary</span>
+                                <div class="bar-container">
+                                    <div class="bar-fill" style="width: 2%; background: #4CAF50;"></div>
+                                </div>
+                                <strong>2%</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="demo-card">
+                        <h3>Geographic Distribution</h3>
+                        <div class="geo-list">
+                            <div class="geo-item">
+                                <span>Gauteng</span>
+                                <div class="geo-bar" style="width: 45%; background: #00B5AD;"></div>
+                                <strong>45%</strong>
+                            </div>
+                            <div class="geo-item">
+                                <span>Western Cape</span>
+                                <div class="geo-bar" style="width: 30%; background: #002B5B;"></div>
+                                <strong>30%</strong>
+                            </div>
+                            <div class="geo-item">
+                                <span>Eastern Cape</span>
+                                <div class="geo-bar" style="width: 15%; background: #E91E63;"></div>
+                                <strong>15%</strong>
+                            </div>
+                            <div class="geo-item">
+                                <span>Other Provinces</span>
+                                <div class="geo-bar" style="width: 10%; background: #FF9800;"></div>
+                                <strong>10%</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="demo-card">
+                        <h3>PDI Beneficiaries</h3>
+                        <div class="pdi-display">
+                            <div class="pdi-number">87%</div>
+                            <p>Previously Disadvantaged Individuals</p>
+                            <span class="badge badge-success">Exceeds Requirements</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Skills Development Detail -->
+            <section class="skills-detail-section">
+                <h2>Skills Development Detail Report</h2>
+                <p class="text-muted">Exportable data for B-BBEE auditors and DTI submissions</p>
+
+                <div class="table-controls">
+                    <input type="text" class="search-input" placeholder="Search beneficiaries...">
+                    <select class="filter-select">
+                        <option>All Skills</option>
+                        <option>Leadership</option>
+                        <option>Technical</option>
+                        <option>Communication</option>
+                    </select>
+                    <button class="btn btn-outline">📥 Export to Excel</button>
+                </div>
+
+                <div class="data-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Mentee Name</th>
+                                <th>ID Number</th>
+                                <th>Skills Gained</th>
+                                <th>Proficiency</th>
+                                <th>Date</th>
+                                <th>Verification</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Sarah Khumalo</td>
+                                <td>95****5089</td>
+                                <td>Public Speaking, Data Analysis, Goal Setting</td>
+                                <td>Adv, Int, Int</td>
+                                <td>Jan 2026</td>
+                                <td><a href="verify.html">⛓️ Blockchain</a></td>
+                            </tr>
+                            <tr>
+                                <td>Thabo Molefe</td>
+                                <td>92****3145</td>
+                                <td>Time Management, Active Listening</td>
+                                <td>Int, Adv</td>
+                                <td>Jan 2026</td>
+                                <td><a href="verify.html">⛓️ Blockchain</a></td>
+                            </tr>
+                            <!-- More rows... -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Audit Trail -->
+            <section class="audit-section">
+                <h2>Audit Trail & Verification</h2>
+                <div class="audit-cards">
+                    <div class="audit-card">
+                        <div class="audit-icon">⛓️</div>
+                        <h3>Blockchain Evidence</h3>
+                        <p>All 1,247 credentials are recorded on Ethereum blockchain with immutable timestamps and transaction hashes.</p>
+                        <button class="btn btn-outline">View Sample Verification</button>
+                    </div>
+
+                    <div class="audit-card">
+                        <div class="audit-icon">✅</div>
+                        <h3>Verifiable by Auditors</h3>
+                        <p>QR codes and verification links enable instant auditor verification without Discovery intervention.</p>
+                        <button class="btn btn-outline">Auditor Access Guide</button>
+                    </div>
+
+                    <div class="audit-card">
+                        <div class="audit-icon">🔒</div>
+                        <h3>Tamper-Proof Records</h3>
+                        <p>Credentials cannot be falsified post-issuance. Any modification breaks blockchain verification.</p>
+                        <button class="btn btn-outline">Technical Documentation</button>
+                    </div>
+
+                    <div class="audit-card">
+                        <div class="audit-icon">📊</div>
+                        <h3>Real-Time Data</h3>
+                        <p>All statistics are live and up-to-date. No manual consolidation or reconciliation needed.</p>
+                        <button class="btn btn-outline">API Documentation</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Generate Report -->
+            <section class="generate-report-section">
+                <h2>Generate B-BBEE Report</h2>
+                <div class="report-generator">
+                    <div class="form-group">
+                        <label>Report Period</label>
+                        <select class="form-control">
+                            <option>2026 (Year to Date)</option>
+                            <option>2025 (Full Year)</option>
+                            <option>Custom Date Range</option>
+                        </select>
+                    </div>
+
+                    <div class="report-includes">
+                        <h4>Report Includes:</h4>
+                        <div class="checkbox-list">
+                            <label><input type="checkbox" checked> Executive Summary</label>
+                            <label><input type="checkbox" checked> Skills Development Spend Breakdown</label>
+                            <label><input type="checkbox" checked> Beneficiary Demographics (Race, Gender, Geography)</label>
+                            <label><input type="checkbox" checked> Skills Transferred (Detailed List)</label>
+                            <label><input type="checkbox" checked> Blockchain Verification Links</label>
+                            <label><input type="checkbox" checked> Auditor Access Instructions</label>
+                            <label><input type="checkbox" checked> B-BBEE Scorecard Impact Analysis</label>
+                        </div>
+                    </div>
+
+                    <div class="report-format">
+                        <label>Format:</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="format" checked> PDF (DTI Submission Format)</label>
+                            <label><input type="radio" name="format"> Excel (Detailed Data)</label>
+                            <label><input type="radio" name="format"> Both (PDF + Excel)</label>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-lg">🚀 Generate B-BBEE Report</button>
+                    <p class="text-muted">Report will be formatted for submission to Department of Trade & Industry</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/credentials.js"></script>
+</body>
+</html>

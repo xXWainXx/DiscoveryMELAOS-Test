@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPD Tracker - DiscoveryMELAOS</title>
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/credentials.css">
+    <link rel="stylesheet" href="css/ai-twin.css">
+</head>
+<body>
+    <!-- AI Digital Twin -->
+    <div class="ai-twin-widget" id="aiTwin">
+        <div class="ai-twin-avatar">
+            <div class="ai-pulse"></div>
+            🤖
+        </div>
+        <div class="ai-twin-chat" id="aiChat">
+            <div class="ai-twin-header">
+                <span>Discovery AI Assistant</span>
+                <button class="ai-close" onclick="toggleAITwin()">×</button>
+            </div>
+            <div class="ai-twin-messages" id="aiMessages">
+                <div class="ai-message">
+                    <p>📊 You're 8 hours short of your annual CPD goal. Attend 4 more mentorship sessions to reach it!</p>
+                    <p>Your CPD report is due next month for SACAP. Want me to generate it now?</p>
+                    <button class="btn-sm btn-primary">Generate Report</button>
+                </div>
+            </div>
+            <div class="ai-twin-input">
+                <input type="text" placeholder="Ask about CPD...">
+                <button>Send</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h2>Discovery<span style="color: #00B5AD">MELAOS</span></h2>
+                <p class="sidebar-tagline">Mentor • Educate • Learn • Adapt</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="mentor-dashboard.html"><span>📊</span> Dashboard</a>
+                <a href="messages.html"><span>💬</span> Messages</a>
+                <a href="scheduler.html"><span>📅</span> Schedule</a>
+                <a href="goals.html"><span>🎯</span> Goals</a>
+                <a href="sessions.html"><span>📝</span> Sessions</a>
+                <a href="knowledge-library.html"><span>📚</span> Knowledge Library</a>
+                <a href="credentials.html"><span>🏆</span> Credentials</a>
+                <a href="cpd-tracker.html" class="active"><span>📊</span> CPD Tracker</a>
+                <a href="mela-blog.html"><span>📝</span> MELA Blog</a>
+                <div class="sidebar-divider"></div>
+                <a href="profile.html"><span>👤</span> Profile</a>
+                <a href="settings.html"><span>⚙️</span> Settings</a>
+                <a href="login.html"><span>🚪</span> Logout</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="content-header">
+                <div>
+                    <h1>📊 CPD Hours Tracker</h1>
+                    <p class="text-muted">Professional Development tracking for career advancement & compliance</p>
+                </div>
+                <button class="btn btn-primary" onclick="generateReport()">
+                    📥 Generate CPD Report
+                </button>
+            </header>
+
+            <!-- CPD Overview -->
+            <div class="cpd-overview-section">
+                <div class="cpd-hero-card">
+                    <div class="cpd-progress-circle">
+                        <svg viewBox="0 0 200 200">
+                            <circle cx="100" cy="100" r="90" fill="none" stroke="#E0E0E0" stroke-width="15"/>
+                            <circle cx="100" cy="100" r="90" fill="none" stroke="#00B5AD" stroke-width="15" 
+                                    stroke-dasharray="565" stroke-dashoffset="170" transform="rotate(-90 100 100)" stroke-linecap="round"/>
+                        </svg>
+                        <div class="cpd-progress-text">
+                            <h2>38.5</h2>
+                            <p>hours</p>
+                        </div>
+                    </div>
+                    <div class="cpd-hero-info">
+                        <h2>Total CPD Hours Accumulated</h2>
+                        <p class="text-muted">Across all qualifying activities</p>
+                        <div class="cpd-breakdown">
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">This Year (2026)</span>
+                                <strong>12 hours</strong>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Last Year (2025)</span>
+                                <strong>26.5 hours</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cpd-stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-info">
+                            <h3>20 hrs</h3>
+                            <p>Annual Goal</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 60%;"></div>
+                            </div>
+                            <small>60% complete (8 hrs to go)</small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-info">
+                            <h3>15 hrs</h3>
+                            <p>From Mentorship</p>
+                            <small>24 sessions logged</small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-info">
+                            <h3>18 hrs</h3>
+                            <p>From Credentials</p>
+                            <small>24 credentials earned</small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">💡</div>
+                        <div class="stat-info">
+                            <h3>5.5 hrs</h3>
+                            <p>From Learning</p>
+                            <small>67 knowledge nuggets</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CPD Goal Setting -->
+            <section class="cpd-goal-section">
+                <h2>Set Your CPD Goals</h2>
+                <div class="goal-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Annual CPD Target</label>
+                            <input type="number" class="form-control" value="20" placeholder="Hours">
+                        </div>
+                        <div class="form-group">
+                            <label>Professional Body</label>
+                            <select class="form-control">
+                                <option>SACAP (South African Council for Psychologists)</option>
+                                <option>SAICA (SA Institute of Chartered Accountants)</option>
+                                <option>ECSA (Engineering Council of SA)</option>
+                                <option>HPCSA (Health Professions Council)</option>
+                                <option>Other / Not Applicable</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <h3>Category Breakdown (Optional)</h3>
+                    <div class="category-breakdown">
+                        <div class="category-input">
+                            <label>Ethics</label>
+                            <input type="number" class="form-control form-control-sm" value="5" placeholder="Hours">
+                        </div>
+                        <div class="category-input">
+                            <label>Technical Skills</label>
+                            <input type="number" class="form-control form-control-sm" value="10" placeholder="Hours">
+                        </div>
+                        <div class="category-input">
+                            <label>Leadership</label>
+                            <input type="number" class="form-control form-control-sm" value="10" placeholder="Hours">
+                        </div>
+                        <div class="category-input">
+                            <label>Communication</label>
+                            <input type="number" class="form-control form-control-sm" value="5" placeholder="Hours">
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary">💾 Save Goals</button>
+                </div>
+            </section>
+
+            <!-- CPD Activity Log -->
+            <section class="cpd-activity-section">
+                <h2>CPD Activity Log</h2>
+                
+                <div class="activity-filters">
+                    <select class="filter-select">
+                        <option>All Categories</option>
+                        <option>Ethics</option>
+                        <option>Technical</option>
+                        <option>Leadership</option>
+                        <option>Communication</option>
+                    </select>
+                    <select class="filter-select">
+                        <option>All Time</option>
+                        <option>2026</option>
+                        <option>2025</option>
+                        <option>Last 3 Months</option>
+                    </select>
+                    <button class="btn btn-outline">+ Log Manual Activity</button>
+                </div>
+
+                <div class="cpd-activity-table">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Activity</th>
+                                <th>Category</th>
+                                <th>CPD Hours</th>
+                                <th>Evidence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Jan 15, 2026</td>
+                                <td>Mentorship Session: Career Planning with Sarah</td>
+                                <td><span class="category-badge leadership">Leadership</span></td>
+                                <td><strong>1.5 hrs</strong></td>
+                                <td><a href="sessions.html">Session Log</a></td>
+                            </tr>
+                            <tr>
+                                <td>Jan 15, 2026</td>
+                                <td>Credential Earned: Public Speaking (Advanced)</td>
+                                <td><span class="category-badge communication">Communication</span></td>
+                                <td><strong>4 hrs</strong></td>
+                                <td><a href="my-credentials.html">Credential</a></td>
+                            </tr>
+                            <tr>
+                                <td>Jan 12, 2026</td>
+                                <td>Knowledge Nugget: "How to Handle Feedback"</td>
+                                <td><span class="category-badge communication">Communication</span></td>
+                                <td><strong>0.5 hrs</strong></td>
+                                <td><a href="knowledge-library.html">Nugget</a></td>
+                            </tr>
+                            <tr>
+                                <td>Jan 10, 2026</td>
+                                <td>Mentorship Session: Project Management Best Practices</td>
+                                <td><span class="category-badge technical">Technical</span></td>
+                                <td><strong>2 hrs</strong></td>
+                                <td><a href="sessions.html">Session Log</a></td>
+                            </tr>
+                            <tr>
+                                <td>Jan 10, 2026</td>
+                                <td>Credential Earned: Team Leadership (Intermediate)</td>
+                                <td><span class="category-badge leadership">Leadership</span></td>
+                                <td><strong>6 hrs</strong></td>
+                                <td><a href="my-credentials.html">Credential</a></td>
+                            </tr>
+                            <tr>
+                                <td>Jan 8, 2026</td>
+                                <td>Training Module: POPIA Compliance Workshop</td>
+                                <td><span class="category-badge ethics">Ethics</span></td>
+                                <td><strong>3 hrs</strong></td>
+                                <td><a href="my-credentials.html">Certificate</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <button class="btn btn-outline btn-load-more">Load More Activities →</button>
+            </section>
+
+            <!-- CPD by Category -->
+            <section class="cpd-category-section">
+                <h2>CPD Hours by Category</h2>
+                
+                <div class="category-progress-cards">
+                    <div class="category-card">
+                        <div class="category-header">
+                            <h3>Ethics</h3>
+                            <span class="category-hours">4 / 5 hrs</span>
+                        </div>
+                        <div class="progress-bar-large">
+                            <div class="progress-fill" style="width: 80%; background: #4CAF50;"></div>
+                        </div>
+                        <p class="category-status">80% complete • 1 hour to goal</p>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-header">
+                            <h3>Technical Skills</h3>
+                            <span class="category-hours">12 / 10 hrs</span>
+                        </div>
+                        <div class="progress-bar-large">
+                            <div class="progress-fill" style="width: 100%; background: #00B5AD;"></div>
+                        </div>
+                        <p class="category-status">✅ Goal exceeded by 2 hours!</p>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-header">
+                            <h3>Leadership</h3>
+                            <span class="category-hours">18 / 10 hrs</span>
+                        </div>
+                        <div class="progress-bar-large">
+                            <div class="progress-fill" style="width: 100%; background: #00B5AD;"></div>
+                        </div>
+                        <p class="category-status">✅ Goal exceeded by 8 hours!</p>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-header">
+                            <h3>Communication</h3>
+                            <span class="category-hours">4.5 / 5 hrs</span>
+                        </div>
+                        <div class="progress-bar-large">
+                            <div class="progress-fill" style="width: 90%; background: #FF9800;"></div>
+                        </div>
+                        <p class="category-status">90% complete • 0.5 hours to goal</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Report Generation -->
+            <section class="report-section">
+                <h2>Generate CPD Report</h2>
+                <p class="text-muted">Export your CPD record for professional body submissions</p>
+
+                <div class="report-options">
+                    <div class="form-group">
+                        <label>Report Period</label>
+                        <select class="form-control">
+                            <option>2026 (Year to Date)</option>
+                            <option>2025 (Full Year)</option>
+                            <option>Last 12 Months</option>
+                            <option>Custom Date Range</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Include Categories</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" checked> Ethics</label>
+                            <label><input type="checkbox" checked> Technical Skills</label>
+                            <label><input type="checkbox" checked> Leadership</label>
+                            <label><input type="checkbox" checked> Communication</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Export Format</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="format" checked> PDF (Professional Report)</label>
+                            <label><input type="radio" name="format"> Excel (.xlsx)</label>
+                            <label><input type="radio" name="format"> CSV (.csv)</label>
+                        </div>
+                    </div>
+
+                    <div class="report-preview">
+                        <h4>Report Will Include:</h4>
+                        <ul>
+                            <li>✅ Your profile and credentials</li>
+                            <li>✅ Total CPD hours by category</li>
+                            <li>✅ Detailed activity log with evidence links</li>
+                            <li>✅ Blockchain-verified credentials</li>
+                            <li>✅ DiscoveryMELAOS official letterhead</li>
+                            <li>✅ Suitable for professional body submissions</li>
+                        </ul>
+                    </div>
+
+                    <button class="btn btn-primary btn-lg">📥 Generate Report</button>
+                </div>
+            </section>
+
+            <!-- Reminders -->
+            <section class="reminders-section">
+                <h2>CPD Reminders</h2>
+                <div class="reminders-list">
+                    <div class="reminder-card">
+                        <div class="reminder-icon">🔔</div>
+                        <div class="reminder-content">
+                            <h4>CPD Report Due Soon</h4>
+                            <p>Your SACAP annual CPD report is due in 30 days (February 15, 2026)</p>
+                        </div>
+                        <button class="btn btn-sm btn-primary">Set Reminder</button>
+                    </div>
+                    <div class="reminder-card">
+                        <div class="reminder-icon">🎯</div>
+                        <div class="reminder-content">
+                            <h4>Goal Progress Alert</h4>
+                            <p>You need 8 more hours to reach your 2026 goal</p>
+                        </div>
+                        <button class="btn btn-sm btn-outline">View Plan</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/ai-twin.js"></script>
+    <script src="js/cpd-tracker.js"></script>
+</body>
+</html>

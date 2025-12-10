@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - DiscoveryMELAOS</title>
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/messages.css">
+    <link rel="stylesheet" href="css/ai-twin.css">
+</head>
+<body>
+    <!-- AI Digital Twin -->
+    <div class="ai-twin-widget" id="aiTwin">
+        <div class="ai-twin-avatar" onclick="toggleAITwin()">
+            <div class="ai-pulse"></div>
+            🤖
+        </div>
+        <div class="ai-twin-chat" id="aiChat" style="display: none;">
+            <div class="ai-twin-header">
+                <span>Discovery AI Assistant</span>
+                <button class="ai-close" onclick="toggleAITwin()">×</button>
+            </div>
+            <div class="ai-twin-messages" id="aiMessages">
+                <div class="ai-message">
+                    <p>💬 You have 3 unread messages from mentees. Sarah needs help preparing for her presentation!</p>
+                    <div class="ai-suggestions">
+                        <button class="ai-suggestion-btn" onclick="selectConversation('conv-001')">📩 View Sarah's message</button>
+                    </div>
+                </div>
+            </div>
+            <div class="ai-twin-input">
+                <input type="text" placeholder="Ask me anything..." id="aiInput">
+                <button onclick="sendAIMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h2>Discovery<span style="color: #00B5AD">MELAOS</span></h2>
+                <p class="sidebar-tagline">Mentor • Educate • Learn • Adapt</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="mentor-dashboard.html"><span>📊</span> Dashboard</a>
+                <a href="messages.html" class="active"><span>💬</span> Messages <span class="badge">3</span></a>
+                <a href="scheduler.html"><span>📅</span> Schedule</a>
+                <a href="goals.html"><span>🎯</span> Goals</a>
+                <a href="sessions.html"><span>📝</span> Sessions</a>
+                <a href="knowledge-library.html"><span>📚</span> Knowledge Library</a>
+                <a href="credentials.html"><span>🏆</span> Credentials <span class="badge">24</span></a>
+                <a href="cpd-tracker.html"><span>📊</span> CPD Tracker</a>
+                <a href="mela-blog.html"><span>📝</span> MELA Blog</a>
+                <div class="sidebar-divider"></div>
+                <a href="profile.html"><span>👤</span> Profile</a>
+                <a href="settings.html"><span>⚙️</span> Settings</a>
+                <a href="login.html"><span>🚪</span> Logout</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="messages-container">
+                <!-- Conversations List -->
+                <div class="conversations-list">
+                    <div class="conversations-header">
+                        <h2>Messages</h2>
+                        <button class="btn btn-primary btn-sm" onclick="openModal('newMessageModal')">✉️ New Message</button>
+                    </div>
+                    
+                    <div class="search-box">
+                        <input type="text" placeholder="Search messages..." id="searchMessages">
+                    </div>
+
+                    <div class="conversations" id="conversationsList">
+                        <!-- Conversations will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Chat Area -->
+                <div class="chat-area">
+                    <div class="chat-header" id="chatHeader">
+                        <div class="chat-header-info">
+                            <div class="avatar-md" id="chatAvatar">SK</div>
+                            <div>
+                                <h3 id="chatName">Select a conversation</h3>
+                                <p class="text-muted" id="chatStatus">Choose someone to start messaging</p>
+                            </div>
+                        </div>
+                        <div class="chat-actions">
+                            <button class="btn btn-ghost btn-sm" onclick="viewMenteeProfile()">👤 View Profile</button>
+                            <button class="btn btn-ghost btn-sm" onclick="scheduleSession()">📅 Schedule Session</button>
+                        </div>
+                    </div>
+
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="empty-state">
+                            <div class="empty-icon">💬</div>
+                            <h3>No conversation selected</h3>
+                            <p>Choose a conversation from the list or start a new one</p>
+                        </div>
+                    </div>
+
+                    <div class="chat-input" id="chatInput" style="display: none;">
+                        <button class="btn btn-ghost btn-icon" title="Attach file">📎</button>
+                        <button class="btn btn-ghost btn-icon" title="Voice note">🎤</button>
+                        <input type="text" placeholder="Type your message..." id="messageInput">
+                        <button class="btn btn-primary" onclick="sendMessage()">Send</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- New Message Modal -->
+    <div id="newMessageModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>New Message</h2>
+                <button class="modal-close" onclick="closeModal('newMessageModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>To:</label>
+                    <select class="form-control" id="newMessageRecipient">
+                        <option value="">Select recipient...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Message:</label>
+                    <textarea class="form-control" rows="5" id="newMessageText" placeholder="Type your message..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" onclick="closeModal('newMessageModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="sendNewMessage()">Send Message</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/ai-twin.js"></script>
+    <script src="js/messages.js"></script>
+</body>
+</html>

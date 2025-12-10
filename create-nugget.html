@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Share Your Wisdom - DiscoveryMELAOS</title>
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/credentials.css">
+    <link rel="stylesheet" href="css/ai-twin.css">
+</head>
+<body>
+    <!-- AI Digital Twin -->
+    <div class="ai-twin-widget" id="aiTwin">
+        <div class="ai-twin-avatar">
+            <div class="ai-pulse"></div>
+            🤖
+        </div>
+        <div class="ai-twin-chat" id="aiChat">
+            <div class="ai-twin-header">
+                <span>Discovery AI Assistant</span>
+                <button class="ai-close" onclick="toggleAITwin()">×</button>
+            </div>
+            <div class="ai-twin-messages" id="aiMessages">
+                <div class="ai-message">
+                    <p>🎤 Ready to share your wisdom? I'll help you create a professional knowledge nugget that others can learn from!</p>
+                    <p><strong>Tips for great nuggets:</strong></p>
+                    <ul>
+                        <li>Keep it concise (30-90 seconds)</li>
+                        <li>Share specific, actionable advice</li>
+                        <li>Include a real example if possible</li>
+                        <li>Speak naturally - I'll make it professional!</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="ai-twin-input">
+                <input type="text" placeholder="Need help? Ask me...">
+                <button>Send</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h2>Discovery<span style="color: #00B5AD">MELAOS</span></h2>
+                <p class="sidebar-tagline">Mentor • Educate • Learn • Adapt</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="mentor-dashboard.html"><span>📊</span> Dashboard</a>
+                <a href="messages.html"><span>💬</span> Messages</a>
+                <a href="scheduler.html"><span>📅</span> Schedule</a>
+                <a href="goals.html"><span>🎯</span> Goals</a>
+                <a href="sessions.html"><span>📝</span> Sessions</a>
+                <a href="knowledge-library.html" class="active"><span>📚</span> Knowledge Library</a>
+                <a href="credentials.html"><span>🏆</span> Credentials</a>
+                <a href="cpd-tracker.html"><span>📊</span> CPD Tracker</a>
+                <a href="mela-blog.html"><span>📝</span> MELA Blog</a>
+                <div class="sidebar-divider"></div>
+                <a href="profile.html"><span>👤</span> Profile</a>
+                <a href="settings.html"><span>⚙️</span> Settings</a>
+                <a href="login.html"><span>🚪</span> Logout</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="content-header">
+                <div>
+                    <h1>🎤 Share Your Wisdom</h1>
+                    <p class="text-muted">Create a knowledge nugget that helps others learn from your experience</p>
+                </div>
+                <button class="btn btn-outline" onclick="window.location.href='knowledge-library.html'">
+                    ← Back to Library
+                </button>
+            </header>
+
+            <!-- Creation Wizard -->
+            <div class="creation-wizard">
+                <!-- Progress Steps -->
+                <div class="wizard-steps">
+                    <div class="wizard-step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <span>Choose Format</span>
+                    </div>
+                    <div class="wizard-step" data-step="2">
+                        <div class="step-number">2</div>
+                        <span>Capture Content</span>
+                    </div>
+                    <div class="wizard-step" data-step="3">
+                        <div class="step-number">3</div>
+                        <span>Add Details</span>
+                    </div>
+                    <div class="wizard-step" data-step="4">
+                        <div class="step-number">4</div>
+                        <span>AI Review</span>
+                    </div>
+                    <div class="wizard-step" data-step="5">
+                        <div class="step-number">5</div>
+                        <span>Publish</span>
+                    </div>
+                </div>
+
+                <!-- Step 1: Choose Format -->
+                <div class="wizard-content" id="step1">
+                    <h2>Step 1: Choose Your Format</h2>
+                    <p class="text-muted">How would you like to share your wisdom?</p>
+
+                    <div class="format-options">
+                        <div class="format-card" onclick="selectFormat('voice')">
+                            <div class="format-icon">🎤</div>
+                            <h3>Voice Note</h3>
+                            <p>Record your thoughts (30-90 sec)</p>
+                            <span class="badge badge-recommended">Recommended</span>
+                            <p class="format-description">Natural, authentic, quick. AI will transcribe and refine it.</p>
+                        </div>
+
+                        <div class="format-card" onclick="selectFormat('text')">
+                            <div class="format-icon">📝</div>
+                            <h3>Text Input</h3>
+                            <p>Write your tip (150-300 words)</p>
+                            <p class="format-description">Perfect for structured advice. AI will help polish it.</p>
+                        </div>
+
+                        <div class="format-card" onclick="selectFormat('video')">
+                            <div class="format-icon">🎥</div>
+                            <h3>Video Upload</h3>
+                            <p>Record or upload video (30-90 sec)</p>
+                            <p class="format-description">Show demonstrations or speak directly to camera.</p>
+                        </div>
+                    </div>
+
+                    <div class="wizard-actions">
+                        <button class="btn btn-lg btn-primary" onclick="nextStep()" disabled id="continueBtn">Continue →</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Capture Content (Voice) -->
+                <div class="wizard-content" id="step2-voice" style="display:none;">
+                    <h2>Step 2: Record Your Voice Note</h2>
+                    <p class="text-muted">Speak naturally - I'll make it sound professional!</p>
+
+                    <div class="recording-studio">
+                        <div class="recording-visualizer">
+                            <div class="recording-status">
+                                <div class="recording-icon">🎤</div>
+                                <h3 id="recordingStatus">Ready to Record</h3>
+                                <p class="recording-timer" id="recordingTimer">00:00 / 01:30</p>
+                            </div>
+                            <div class="waveform" id="waveform"></div>
+                        </div>
+
+                        <div class="recording-controls">
+                            <button class="btn-record" id="recordBtn" onclick="startRecording()">
+                                <span class="record-icon">●</span> Start Recording
+                            </button>
+                            <button class="btn-record btn-stop" id="stopBtn" onclick="stopRecording()" style="display:none;">
+                                <span class="stop-icon">■</span> Stop
+                            </button>
+                            <button class="btn-outline" id="playBtn" onclick="playRecording()" style="display:none;">
+                                ▶️ Play
+                            </button>
+                            <button class="btn-outline" onclick="resetRecording()">
+                                🔄 Re-record
+                            </button>
+                        </div>
+
+                        <div class="recording-tips">
+                            <h4>💡 Tips for Great Voice Notes:</h4>
+                            <ul>
+                                <li>Find a quiet space</li>
+                                <li>Speak clearly and at a natural pace</li>
+                                <li>Share a specific experience or tip</li>
+                                <li>Include actionable advice</li>
+                                <li>Don't worry about perfection - AI will refine it!</li>
+                            </ul>
+                        </div>
+
+                        <!-- AI Transcription Result -->
+                        <div class="ai-transcription" id="transcriptionResult" style="display:none;">
+                            <div class="ai-processing">
+                                <div class="spinner"></div>
+                                <p>🤖 AI is transcribing and refining your voice note...</p>
+                            </div>
+                            <div class="transcription-output" id="transcriptionText"></div>
+                        </div>
+                    </div>
+
+                    <div class="wizard-actions">
+                        <button class="btn btn-outline" onclick="prevStep()">← Back</button>
+                        <button class="btn btn-lg btn-primary" onclick="nextStep()" id="voiceNextBtn" disabled>Continue →</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Capture Content (Text) -->
+                <div class="wizard-content" id="step2-text" style="display:none;">
+                    <h2>Step 2: Write Your Tip</h2>
+                    <p class="text-muted">Share your wisdom in 150-300 words</p>
+
+                    <div class="text-editor">
+                        <div class="editor-toolbar">
+                            <button class="editor-btn"><strong>B</strong></button>
+                            <button class="editor-btn"><em>I</em></button>
+                            <button class="editor-btn">🔗</button>
+                            <button class="editor-btn">📋</button>
+                            <button class="btn-ai" onclick="enhanceText()">✨ AI Enhance</button>
+                        </div>
+                        <textarea id="textContent" placeholder="Share your wisdom here... Be specific, actionable, and authentic." rows="12"></textarea>
+                        <div class="editor-footer">
+                            <span id="wordCount">0 / 300 words</span>
+                            <select id="toneSelector">
+                                <option value="conversational">Tone: Conversational</option>
+                                <option value="formal">Tone: Formal</option>
+                                <option value="inspirational">Tone: Inspirational</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="wizard-actions">
+                        <button class="btn btn-outline" onclick="prevStep()">← Back</button>
+                        <button class="btn btn-lg btn-primary" onclick="nextStep()">Continue →</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Add Metadata -->
+                <div class="wizard-content" id="step3" style="display:none;">
+                    <h2>Step 3: Add Details</h2>
+                    <p class="text-muted">Help others discover your nugget</p>
+
+                    <div class="form-section">
+                        <div class="form-group">
+                            <label>Title *</label>
+                            <input type="text" class="form-control" id="nuggetTitle" placeholder="e.g., How to Handle Difficult Feedback Conversations">
+                            <p class="form-hint">AI suggestion: "Mastering Constructive Feedback in 3 Steps"</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Topics / Skills *</label>
+                            <div class="tag-selector">
+                                <button class="tag-btn">Leadership</button>
+                                <button class="tag-btn">Communication</button>
+                                <button class="tag-btn">Technical Skills</button>
+                                <button class="tag-btn">Career Development</button>
+                                <button class="tag-btn">Personal Growth</button>
+                                <button class="tag-btn">Networking</button>
+                                <button class="tag-btn">Time Management</button>
+                                <button class="tag-btn">+ Add Custom</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Difficulty Level</label>
+                            <select class="form-control">
+                                <option>Beginner - New to this topic</option>
+                                <option selected>Intermediate - Some experience</option>
+                                <option>Advanced - Expert level</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>When is this useful?</label>
+                            <textarea class="form-control" rows="3" placeholder="Example: When you need to give tough feedback to a team member without damaging the relationship..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Related Goals (Optional)</label>
+                            <select class="form-control" multiple>
+                                <option>Improve Leadership Skills</option>
+                                <option>Better Communication</option>
+                                <option>Career Advancement</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="wizard-actions">
+                        <button class="btn btn-outline" onclick="prevStep()">← Back</button>
+                        <button class="btn btn-lg btn-primary" onclick="nextStep()">Continue to AI Review →</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: AI Quality Check -->
+                <div class="wizard-content" id="step4" style="display:none;">
+                    <h2>Step 4: AI Quality Check</h2>
+                    <p class="text-muted">Let's make sure this nugget is impactful</p>
+
+                    <div class="ai-quality-check">
+                        <div class="quality-score-card">
+                            <div class="score-circle">
+                                <svg viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="45" fill="none" stroke="#E0E0E0" stroke-width="8"/>
+                                    <circle cx="50" cy="50" r="45" fill="none" stroke="#00B5AD" stroke-width="8" 
+                                            stroke-dasharray="283" stroke-dashoffset="70" transform="rotate(-90 50 50)"/>
+                                </svg>
+                                <div class="score-number">87</div>
+                            </div>
+                            <h3>Great Nugget!</h3>
+                            <p class="text-muted">Your content is clear, actionable, and valuable</p>
+                        </div>
+
+                        <div class="quality-metrics">
+                            <div class="metric-item">
+                                <div class="metric-header">
+                                    <span class="metric-label">Clarity</span>
+                                    <span class="metric-score">92/100</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 92%;"></div>
+                                </div>
+                                <p class="metric-feedback">✅ Your message is clear and easy to understand</p>
+                            </div>
+
+                            <div class="metric-item">
+                                <div class="metric-header">
+                                    <span class="metric-label">Actionability</span>
+                                    <span class="metric-score">85/100</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 85%;"></div>
+                                </div>
+                                <p class="metric-feedback">✅ Provides concrete steps people can take</p>
+                            </div>
+
+                            <div class="metric-item">
+                                <div class="metric-header">
+                                    <span class="metric-label">Uniqueness</span>
+                                    <span class="metric-score">84/100</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 84%;"></div>
+                                </div>
+                                <p class="metric-feedback">✅ Offers fresh perspective on this topic</p>
+                            </div>
+                        </div>
+
+                        <div class="ai-suggestions">
+                            <h4>💡 AI Suggestions for Improvement:</h4>
+                            <div class="suggestion-card">
+                                <span class="suggestion-icon">✨</span>
+                                <p>Consider adding a specific example from your experience to make this more relatable.</p>
+                                <button class="btn-sm btn-outline">Apply Suggestion</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wizard-actions">
+                        <button class="btn btn-outline" onclick="prevStep()">← Back to Edit</button>
+                        <button class="btn btn-lg btn-primary" onclick="nextStep()">Continue to Publish →</button>
+                    </div>
+                </div>
+
+                <!-- Step 5: Publish -->
+                <div class="wizard-content" id="step5" style="display:none;">
+                    <h2>Step 5: Publish Your Nugget</h2>
+                    <p class="text-muted">Review and share your wisdom with the community</p>
+
+                    <div class="nugget-preview-card">
+                        <div class="nugget-header">
+                            <div class="nugget-contributor">
+                                <div class="avatar">JM</div>
+                                <div>
+                                    <strong>John Mentor</strong>
+                                    <span class="text-muted">Senior Mentor • Discovery Bank</span>
+                                </div>
+                            </div>
+                            <span class="nugget-duration">⏱️ 45 sec</span>
+                        </div>
+                        <h3 class="nugget-title">How to Handle Difficult Feedback Conversations</h3>
+                        <p class="nugget-preview">The key to delivering constructive feedback is starting with empathy. I always begin by saying "I want to see you succeed, and here's what I've observed..." This shifts the conversation from confrontation to collaboration...</p>
+                        <div class="nugget-tags">
+                            <span class="tag">Leadership</span>
+                            <span class="tag">Communication</span>
+                        </div>
+                    </div>
+
+                    <div class="publish-options">
+                        <div class="form-group">
+                            <label>Privacy Settings</label>
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" name="privacy" value="public" checked>
+                                    <span class="radio-label">
+                                        <strong>Public</strong>
+                                        <small>All DiscoveryMELAOS users can view</small>
+                                    </span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="privacy" value="cohort">
+                                    <span class="radio-label">
+                                        <strong>Cohort Only</strong>
+                                        <small>Only my cohort members can view</small>
+                                    </span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="privacy" value="private">
+                                    <span class="radio-label">
+                                        <strong>Private</strong>
+                                        <small>Only my mentor/mentee can view</small>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="attribution-notice">
+                            <h4>📝 Attribution</h4>
+                            <p>Your name and role will be displayed as the contributor. This helps build your credibility and recognition within the community.</p>
+                        </div>
+                    </div>
+
+                    <div class="wizard-actions">
+                        <button class="btn btn-outline" onclick="prevStep()">← Back</button>
+                        <button class="btn btn-lg btn-success" onclick="publishNugget()">🚀 Publish Nugget</button>
+                    </div>
+                </div>
+
+                <!-- Success Message -->
+                <div class="success-message" id="successMessage" style="display:none;">
+                    <div class="success-icon">🎉</div>
+                    <h2>Your Knowledge Nugget is Live!</h2>
+                    <p>Others can now learn from your experience. You've contributed to the collective wisdom of the DiscoveryMELAOS community.</p>
+                    <div class="success-actions">
+                        <button class="btn btn-primary" onclick="window.location.href='knowledge-library.html'">View in Library</button>
+                        <button class="btn btn-outline" onclick="resetWizard()">Create Another</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/ai-twin.js"></script>
+    <script src="js/knowledge-nuggets.js"></script>
+</body>
+</html>

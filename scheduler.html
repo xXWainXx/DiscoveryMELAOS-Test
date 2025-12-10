@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scheduler - DiscoveryMELAOS</title>
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/ai-twin.css">
+    <style>
+        .scheduler-grid { display: grid; grid-template-columns: 1fr 350px; gap: 24px; }
+        .calendar-view { background: white; padding: 24px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .calendar-nav { display: flex; gap: 8px; }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; background: #e0e0e0; border: 1px solid #e0e0e0; }
+        .calendar-day-header { background: #f5f5f5; padding: 12px; text-align: center; font-weight: 600; font-size: 14px; }
+        .calendar-day { background: white; min-height: 100px; padding: 8px; position: relative; cursor: pointer; transition: background 0.2s; }
+        .calendar-day:hover { background: #f9f9f9; }
+        .calendar-day.other-month { opacity: 0.5; }
+        .calendar-day.today { background: #e8f5f4; border: 2px solid #00B5AD; }
+        .day-number { font-weight: 600; margin-bottom: 4px; }
+        .day-event { font-size: 11px; padding: 4px 6px; margin-bottom: 2px; border-radius: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .event-video { background: #E3F2FD; color: #1976D2; }
+        .event-in-person { background: #F3E5F5; color: #7B1FA2; }
+        .upcoming-sessions { background: white; padding: 24px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .session-card { padding: 16px; border: 1px solid #e0e0e0; border-radius: 8px; margin-bottom: 12px; }
+        .session-time { font-weight: 600; color: #00B5AD; margin-bottom: 8px; }
+        .session-actions { display: flex; gap: 8px; margin-top: 12px; }
+    </style>
+</head>
+<body>
+    <!-- AI Digital Twin -->
+    <div class="ai-twin-widget" id="aiTwin">
+        <div class="ai-twin-avatar" onclick="toggleAITwin()">
+            <div class="ai-pulse"></div>
+            🤖
+        </div>
+        <div class="ai-twin-chat" id="aiChat" style="display: none;">
+            <div class="ai-twin-header">
+                <span>Discovery AI Assistant</span>
+                <button class="ai-close" onclick="toggleAITwin()">×</button>
+            </div>
+            <div class="ai-twin-messages">
+                <div class="ai-message">
+                    <p>📅 Your next session is in 3 hours with Sarah. All systems ready!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h2>Discovery<span style="color: #00B5AD">MELAOS</span></h2>
+                <p class="sidebar-tagline">Mentor • Educate • Learn • Adapt</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="mentor-dashboard.html"><span>📊</span> Dashboard</a>
+                <a href="messages.html"><span>💬</span> Messages <span class="badge">3</span></a>
+                <a href="scheduler.html" class="active"><span>📅</span> Schedule</a>
+                <a href="goals.html"><span>🎯</span> Goals</a>
+                <a href="sessions.html"><span>📝</span> Sessions</a>
+                <a href="knowledge-library.html"><span>📚</span> Knowledge Library</a>
+                <a href="credentials.html"><span>🏆</span> Credentials</a>
+                <a href="cpd-tracker.html"><span>📊</span> CPD Tracker</a>
+                <a href="mela-blog.html"><span>📝</span> MELA Blog</a>
+                <div class="sidebar-divider"></div>
+                <a href="profile.html"><span>👤</span> Profile</a>
+                <a href="settings.html"><span>⚙️</span> Settings</a>
+                <a href="login.html"><span>🚪</span> Logout</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1>📅 My Schedule</h1>
+                <button class="btn btn-primary" onclick="openModal('newSessionModal')">+ Schedule Session</button>
+            </div>
+
+            <div class="scheduler-grid">
+                <div class="calendar-view">
+                    <div class="calendar-header">
+                        <h2 id="calendarMonth">December 2025</h2>
+                        <div class="calendar-nav">
+                            <button class="btn btn-ghost" onclick="previousMonth()">‹</button>
+                            <button class="btn btn-ghost" onclick="today()">Today</button>
+                            <button class="btn btn-ghost" onclick="nextMonth()">›</button>
+                        </div>
+                    </div>
+                    
+                    <div class="calendar-grid" id="calendar">
+                        <!-- Calendar will be rendered here -->
+                    </div>
+                </div>
+
+                <div class="upcoming-sessions">
+                    <h3 style="margin-bottom: 16px;">Upcoming Sessions</h3>
+                    <div id="upcomingSessions">
+                        <!-- Sessions loaded from API -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- New Session Modal -->
+    <div id="newSessionModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2>Schedule New Session</h2>
+                <button class="modal-close" onclick="closeModal('newSessionModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Mentee:</label>
+                    <select class="form-control" id="sessionMentee" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Date & Time:</label>
+                    <input type="datetime-local" class="form-control" id="sessionDateTime" required>
+                </div>
+                <div class="form-group">
+                    <label>Duration (minutes):</label>
+                    <select class="form-control" id="sessionDuration">
+                        <option value="30">30 minutes</option>
+                        <option value="45" selected>45 minutes</option>
+                        <option value="60">60 minutes</option>
+                        <option value="90">90 minutes</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Meeting Type:</label>
+                    <select class="form-control" id="sessionType">
+                        <option value="video">Video Call</option>
+                        <option value="in-person">In-Person</option>
+                        <option value="phone">Phone Call</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Platform:</label>
+                    <select class="form-control" id="sessionPlatform">
+                        <option value="zoom">Zoom</option>
+                        <option value="teams">Microsoft Teams</option>
+                        <option value="meet">Google Meet</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Agenda:</label>
+                    <textarea class="form-control" rows="3" id="sessionAgenda" placeholder="What will you discuss?"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" onclick="closeModal('newSessionModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="scheduleNewSession()">Schedule Session</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/ai-twin.js"></script>
+    <script src="js/scheduler.js"></script>
+</body>
+</html>

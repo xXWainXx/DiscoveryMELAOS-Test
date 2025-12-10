@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goals - DiscoveryMELAOS</title>
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/ai-twin.css">
+    <style>
+        .goals-grid { display: grid; grid-template-columns: 1fr 350px; gap: 24px; }
+        .goal-card { background: white; padding: 24px; border-radius: 12px; margin-bottom: 16px; border-left: 4px solid #00B5AD; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .goal-card.completed { border-left-color: #4CAF50; opacity: 0.9; }
+        .goal-card.at-risk { border-left-color: #F44336; }
+        .goal-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px; }
+        .goal-category { display: inline-block; padding: 4px 12px; border-radius: 16px; font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+        .cat-career { background: #E3F2FD; color: #1976D2; }
+        .cat-skills { background: #F3E5F5; color: #7B1FA2; }
+        .cat-leadership { background: #FFF3E0; color: #F57C00; }
+        .cat-technical { background: #E8F5E9; color: #388E3C; }
+        .progress-bar { width: 100%; height: 8px; background: #e0e0e0; border-radius: 4px; overflow: hidden; margin: 12px 0; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #00B5AD, #4CAF50); transition: width 0.3s; }
+        .smart-criteria { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 16px 0; }
+        .smart-item { text-align: center; padding: 8px; background: #f5f5f5; border-radius: 8px; }
+        .smart-item.complete { background: #E8F5E9; color: #388E3C; }
+        .goal-actions { display: flex; gap: 8px; margin-top: 16px; }
+        .ai-suggestions-panel { background: white; padding: 24px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); position: sticky; top: 20px; }
+        .ai-suggestion-card { padding: 16px; background: #FFF9C4; border-left: 3px solid #FBC02D; border-radius: 8px; margin-bottom: 12px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+        .stat-box { text-align: center; padding: 16px; background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .stat-number { font-size: 32px; font-weight: 700; color: #00B5AD; }
+        .filter-tabs { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+        .filter-tab { padding: 8px 16px; border-radius: 20px; border: 1px solid #ddd; background: white; cursor: pointer; transition: all 0.2s; }
+        .filter-tab.active { background: #00B5AD; color: white; border-color: #00B5AD; }
+    </style>
+</head>
+<body>
+    <!-- AI Digital Twin -->
+    <div class="ai-twin-widget" id="aiTwin">
+        <div class="ai-twin-avatar" onclick="toggleAITwin()">
+            <div class="ai-pulse"></div>
+            🤖
+        </div>
+        <div class="ai-twin-chat" id="aiChat" style="display: none;">
+            <div class="ai-twin-header">
+                <span>Discovery AI Assistant</span>
+                <button class="ai-close" onclick="toggleAITwin()">×</button>
+            </div>
+            <div class="ai-twin-messages">
+                <div class="ai-message">
+                    <p>🎯 Sarah just completed "Present to Executive Team"! Consider credentialing her for Public Speaking.</p>
+                    <div class="ai-suggestions">
+                        <button class="ai-suggestion-btn" onclick="window.location.href='credentials.html'">Issue Credential</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h2>Discovery<span style="color: #00B5AD">MELAOS</span></h2>
+                <p class="sidebar-tagline">Mentor • Educate • Learn • Adapt</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="mentor-dashboard.html"><span>📊</span> Dashboard</a>
+                <a href="messages.html"><span>💬</span> Messages <span class="badge">3</span></a>
+                <a href="scheduler.html"><span>📅</span> Schedule</a>
+                <a href="goals.html" class="active"><span>🎯</span> Goals</a>
+                <a href="sessions.html"><span>📝</span> Sessions</a>
+                <a href="knowledge-library.html"><span>📚</span> Knowledge Library</a>
+                <a href="credentials.html"><span>🏆</span> Credentials</a>
+                <a href="cpd-tracker.html"><span>📊</span> CPD Tracker</a>
+                <a href="mela-blog.html"><span>📝</span> MELA Blog</a>
+                <div class="sidebar-divider"></div>
+                <a href="profile.html"><span>👤</span> Profile</a>
+                <a href="settings.html"><span>⚙️</span> Settings</a>
+                <a href="login.html"><span>🚪</span> Logout</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1>🎯 Goals & Progress</h1>
+                <button class="btn btn-primary" onclick="openModal('newGoalModal')">+ Create Goal</button>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number" id="totalGoals">0</div>
+                    <p>Total Goals</p>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="completedGoals">0</div>
+                    <p>Completed</p>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="completionRate">0%</div>
+                    <p>Success Rate</p>
+                </div>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="filter-tabs">
+                <button class="filter-tab active" onclick="filterGoals('all')">All Goals</button>
+                <button class="filter-tab" onclick="filterGoals('in-progress')">In Progress</button>
+                <button class="filter-tab" onclick="filterGoals('completed')">Completed</button>
+                <button class="filter-tab" onclick="filterGoals('at-risk')">At Risk</button>
+            </div>
+
+            <div class="goals-grid">
+                <div id="goalsContainer">
+                    <!-- Goals will be loaded here -->
+                </div>
+
+                <!-- AI Suggestions Panel -->
+                <div class="ai-suggestions-panel">
+                    <h3>🤖 AI Suggestions</h3>
+                    <div id="aiSuggestions">
+                        <!-- AI suggestions loaded here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- New Goal Modal -->
+    <div id="newGoalModal" class="modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h2>Create SMART Goal</h2>
+                <button class="modal-close" onclick="closeModal('newGoalModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>For Mentee:</label>
+                    <select class="form-control" id="goalMentee" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Goal Title:</label>
+                    <input type="text" class="form-control" id="goalTitle" placeholder="e.g., Master Machine Learning Fundamentals">
+                </div>
+                <div class="form-group">
+                    <label>Category:</label>
+                    <select class="form-control" id="goalCategory">
+                        <option value="career">Career Development</option>
+                        <option value="skills">Skills Building</option>
+                        <option value="leadership">Leadership</option>
+                        <option value="technical">Technical Skills</option>
+                        <option value="business">Business Acumen</option>
+                        <option value="personal">Personal Development</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Priority:</label>
+                    <select class="form-control" id="goalPriority">
+                        <option value="high">High Priority</option>
+                        <option value="medium" selected>Medium Priority</option>
+                        <option value="low">Low Priority</option>
+                    </select>
+                </div>
+                
+                <h4 style="margin: 24px 0 16px 0;">SMART Criteria</h4>
+                
+                <div class="form-group">
+                    <label><strong>S</strong>pecific - What exactly will be achieved?</label>
+                    <textarea class="form-control" rows="2" id="goalSpecific" placeholder="Be as specific as possible about what will be accomplished"></textarea>
+                </div>
+                <div class="form-group">
+                    <label><strong>M</strong>easurable - How will success be measured?</label>
+                    <textarea class="form-control" rows="2" id="goalMeasurable" placeholder="Define clear metrics for success"></textarea>
+                </div>
+                <div class="form-group">
+                    <label><strong>A</strong>chievable - Why is this realistic?</label>
+                    <textarea class="form-control" rows="2" id="goalAchievable" placeholder="What resources and support are available?"></textarea>
+                </div>
+                <div class="form-group">
+                    <label><strong>R</strong>elevant - Why does this matter?</label>
+                    <textarea class="form-control" rows="2" id="goalRelevant" placeholder="How does this align with larger career goals?"></textarea>
+                </div>
+                <div class="form-group">
+                    <label><strong>T</strong>ime-Bound - When will this be completed?</label>
+                    <input type="date" class="form-control" id="goalDeadline">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" onclick="closeModal('newGoalModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="createGoal()">Create Goal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Goal Detail Modal -->
+    <div id="goalDetailModal" class="modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h2 id="detailGoalTitle">Goal Details</h2>
+                <button class="modal-close" onclick="closeModal('goalDetailModal')">×</button>
+            </div>
+            <div class="modal-body" id="goalDetailContent">
+                <!-- Goal details loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" onclick="closeModal('goalDetailModal')">Close</button>
+                <button class="btn btn-primary" onclick="markGoalComplete()">Mark Complete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/ai-twin.js"></script>
+    <script src="js/goals.js"></script>
+</body>
+</html>

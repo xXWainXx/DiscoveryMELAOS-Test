@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compliance Dashboard - Admin Control Center - DiscoveryMELAOS</title>
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .compliance-dashboard {
+            padding: 30px;
+            max-width: 1900px;
+            margin: 0 auto;
+        }
+
+        .dashboard-header {
+            background: linear-gradient(135deg, #002B5B 0%, #001A3A 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 181, 173, 0.15) 0%, transparent 70%);
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-title {
+            font-size: 36px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 25px;
+        }
+
+        .header-badges {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .header-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            padding: 14px 24px;
+            background: white;
+            border: 2px solid #E5E7EB;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--color-text);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--color-primary);
+            background: #F0FDFC;
+        }
+
+        .tab-btn.active {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* KPI Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .kpi-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border: 2px solid #E5E7EB;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kpi-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+        }
+
+        .kpi-card.success::before {
+            background: #10B981;
+        }
+
+        .kpi-card.warning::before {
+            background: #F59E0B;
+        }
+
+        .kpi-card.danger::before {
+            background: #EF4444;
+        }
+
+        .kpi-card.info::before {
+            background: #3B82F6;
+        }
+
+        .kpi-icon {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .kpi-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #6B7280;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .kpi-value {
+            font-size: 42px;
+            font-weight: 900;
+            color: var(--color-secondary);
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+
+        .kpi-text {
+            font-size: 13px;
+            color: #6B7280;
+            font-weight: 500;
+        }
+
+        .kpi-trend {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        .trend-up {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .trend-down {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        /* Charts Section */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .chart-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border: 2px solid #E5E7EB;
+        }
+
+        .chart-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--color-secondary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+        /* Data Table */
+        .data-table-container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border: 2px solid #E5E7EB;
+            margin-bottom: 30px;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .table-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--color-secondary);
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box {
+            padding: 10px 16px;
+            border: 2px solid #E5E7EB;
+            border-radius: 8px;
+            font-size: 14px;
+            width: 300px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .data-table thead {
+            background: var(--color-secondary);
+            color: white;
+        }
+
+        .data-table th {
+            padding: 14px 12px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .data-table td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #E5E7EB;
+            font-size: 14px;
+        }
+
+        .data-table tbody tr:hover {
+            background: #F9FAFB;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status-compliant {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .status-on-track {
+            background: #DBEAFE;
+            color: #1E3A8A;
+        }
+
+        .status-at-risk {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .status-non-compliant {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        .action-btn {
+            padding: 8px 14px;
+            border-radius: 6px;
+            border: none;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-view {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .btn-view:hover {
+            background: #00A199;
+        }
+
+        /* Alert Banners */
+        .alert-banner {
+            padding: 20px 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 600;
+        }
+
+        .alert-warning {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border: 2px solid #F59E0B;
+            color: #92400E;
+        }
+
+        .alert-danger {
+            background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%);
+            border: 2px solid #EF4444;
+            color: #991B1B;
+        }
+
+        .alert-icon {
+            font-size: 24px;
+        }
+
+        /* Export Buttons */
+        .export-section {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn-export {
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .btn-export:hover {
+            background: #00A199;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 181, 173, 0.3);
+        }
+
+        .btn-secondary-export {
+            background: white;
+            color: var(--color-secondary);
+            border: 2px solid var(--color-secondary);
+        }
+
+        .btn-secondary-export:hover {
+            background: var(--color-secondary);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="compliance-dashboard">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <div class="header-content">
+                <h1 class="header-title">
+                    🛡️ Regulatory Compliance Dashboard
+                </h1>
+                <p class="header-subtitle">
+                    Comprehensive tracking for FSCA CPD, B-BBEE Skills Development, and organizational compliance
+                </p>
+                <div class="header-badges">
+                    <div class="header-badge">🏛️ FSCA Regulated</div>
+                    <div class="header-badge">🇿🇦 B-BBEE Compliant</div>
+                    <div class="header-badge">📊 Discovery Limited</div>
+                    <div class="header-badge">👥 3,247 Professionals Tracked</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tab-nav">
+            <button class="tab-btn active" onclick="switchTab('overview')">
+                📊 Overview
+            </button>
+            <button class="tab-btn" onclick="switchTab('fsca')">
+                🏛️ FSCA CPD Tracking
+            </button>
+            <button class="tab-btn" onclick="switchTab('bbbee')">
+                🇿🇦 B-BBEE Skills Dev
+            </button>
+            <button class="tab-btn" onclick="switchTab('professionals')">
+                👥 Professional Registry
+            </button>
+            <button class="tab-btn" onclick="switchTab('reports')">
+                📄 Reports & Export
+            </button>
+        </div>
+
+        <!-- Overview Tab -->
+        <div id="overview" class="tab-content active">
+            <!-- Alert Banners -->
+            <div class="alert-banner alert-warning">
+                <div class="alert-icon">⚠️</div>
+                <div>
+                    <strong>287 professionals at risk of non-compliance</strong><br>
+                    FSCA CPD deadline: 31 May 2026 (178 days remaining). Immediate action required for at-risk professionals.
+                </div>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card success">
+                    <div class="kpi-icon">✅</div>
+                    <div class="kpi-label">Overall Compliance Rate</div>
+                    <div class="kpi-value">91.2%</div>
+                    <div class="kpi-text">2,962 of 3,247 professionals</div>
+                    <div class="kpi-trend trend-up">↑ 3.2% vs last quarter</div>
+                </div>
+
+                <div class="kpi-card success">
+                    <div class="kpi-icon">📚</div>
+                    <div class="kpi-label">Total CPD Hours (2025-2026)</div>
+                    <div class="kpi-value">62,847</div>
+                    <div class="kpi-text">Across all professionals</div>
+                    <div class="kpi-trend trend-up">↑ 12.4K vs last cycle</div>
+                </div>
+
+                <div class="kpi-card warning">
+                    <div class="kpi-icon">⚠️</div>
+                    <div class="kpi-label">At Risk (< 75% complete)</div>
+                    <div class="kpi-value">287</div>
+                    <div class="kpi-text">Require immediate attention</div>
+                </div>
+
+                <div class="kpi-card info">
+                    <div class="kpi-icon">🎓</div>
+                    <div class="kpi-label">B-BBEE Points (2025)</div>
+                    <div class="kpi-value">18.2</div>
+                    <div class="kpi-text">of 20 points (Skills Development)</div>
+                    <div class="kpi-trend trend-up">↑ 1.8 pts vs 2024</div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3 class="chart-title">📊 Compliance Status Distribution</h3>
+                    <div class="chart-container">
+                        <canvas id="complianceChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3 class="chart-title">📈 CPD Hours Trend (Last 6 Months)</h3>
+                    <div class="chart-container">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3 class="chart-title">🏛️ FSCA License Categories</h3>
+                    <div class="chart-container">
+                        <canvas id="licenseCategoryChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3 class="chart-title">🇿🇦 B-BBEE Skills Development Progress</h3>
+                    <div class="chart-container">
+                        <canvas id="bbbeeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FSCA CPD Tracking Tab -->
+        <div id="fsca" class="tab-content">
+            <div class="alert-banner alert-warning">
+                <div class="alert-icon">⏰</div>
+                <div>
+                    <strong>FSCA CPD Cycle: 1 June 2025 - 31 May 2026</strong><br>
+                    178 days remaining until submission deadline. 287 professionals need immediate support.
+                </div>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="kpi-card success">
+                    <div class="kpi-icon">👥</div>
+                    <div class="kpi-label">Total FSPs/KIs/Reps</div>
+                    <div class="kpi-value">3,247</div>
+                    <div class="kpi-text">Registered professionals</div>
+                </div>
+
+                <div class="kpi-card success">
+                    <div class="kpi-icon">✅</div>
+                    <div class="kpi-label">Compliant (100%+ hours)</div>
+                    <div class="kpi-value">2,124</div>
+                    <div class="kpi-text">65.4% of professionals</div>
+                </div>
+
+                <div class="kpi-card info">
+                    <div class="kpi-icon">📊</div>
+                    <div class="kpi-label">On Track (75-99%)</div>
+                    <div class="kpi-value">838</div>
+                    <div class="kpi-text">25.8% of professionals</div>
+                </div>
+
+                <div class="kpi-card warning">
+                    <div class="kpi-icon">⚠️</div>
+                    <div class="kpi-label">At Risk (< 75%)</div>
+                    <div class="kpi-value">287</div>
+                    <div class="kpi-text">8.8% need immediate action</div>
+                </div>
+            </div>
+
+            <!-- Data Table -->
+            <div class="data-table-container">
+                <div class="table-header">
+                    <h3 class="table-title">🏛️ FSCA Professionals (At Risk)</h3>
+                    <div class="table-actions">
+                        <input type="text" class="search-box" placeholder="Search professionals...">
+                        <button class="action-btn btn-view">🔍 Search</button>
+                    </div>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>FSP Number</th>
+                            <th>License Category</th>
+                            <th>CPD Hours</th>
+                            <th>Required</th>
+                            <th>% Complete</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fscaTable">
+                        <tr>
+                            <td><strong>John Botha</strong><br><small>john.botha@discovery.co.za</small></td>
+                            <td>FSP12847</td>
+                            <td>Category I</td>
+                            <td><strong>12.5</strong></td>
+                            <td>20</td>
+                            <td><strong>62.5%</strong></td>
+                            <td><span class="status-badge status-at-risk">At Risk</span></td>
+                            <td><button class="action-btn btn-view">View</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sarah van der Merwe</strong><br><small>sarah.vdm@discovery.co.za</small></td>
+                            <td>FSP34521</td>
+                            <td>Category II</td>
+                            <td><strong>11.0</strong></td>
+                            <td>15</td>
+                            <td><strong>73.3%</strong></td>
+                            <td><span class="status-badge status-at-risk">At Risk</span></td>
+                            <td><button class="action-btn btn-view">View</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Thabo Molefe</strong><br><small>t.molefe@discovery.co.za</small></td>
+                            <td>FSP56789</td>
+                            <td>Key Individual</td>
+                            <td><strong>9.5</strong></td>
+                            <td>20</td>
+                            <td><strong>47.5%</strong></td>
+                            <td><span class="status-badge status-at-risk">At Risk</span></td>
+                            <td><button class="action-btn btn-view">View</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="export-section">
+                    <button class="btn-export">
+                        📥 Export FSCA Compliance Report
+                    </button>
+                    <button class="btn-export btn-secondary-export">
+                        📧 Email At-Risk Professionals
+                    </button>
+                    <button class="btn-export btn-secondary-export">
+                        📊 Download Full Registry (CSV)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- B-BBEE Tab -->
+        <div id="bbbee" class="tab-content">
+            <div class="kpi-grid">
+                <div class="kpi-card success">
+                    <div class="kpi-icon">🇿🇦</div>
+                    <div class="kpi-label">B-BBEE Skills Dev Points</div>
+                    <div class="kpi-value">18.2</div>
+                    <div class="kpi-text">of 20 possible points (2025)</div>
+                    <div class="kpi-trend trend-up">↑ 1.8 pts vs 2024</div>
+                </div>
+
+                <div class="kpi-card info">
+                    <div class="kpi-icon">💰</div>
+                    <div class="kpi-label">Skills Dev Spend (2025)</div>
+                    <div class="kpi-value">R8.4M</div>
+                    <div class="kpi-text">Target: R8M (105% achieved)</div>
+                </div>
+
+                <div class="kpi-card success">
+                    <div class="kpi-icon">👥</div>
+                    <div class="kpi-label">Black Professionals Trained</div>
+                    <div class="kpi-value">2,187</div>
+                    <div class="kpi-text">67% of total professionals</div>
+                </div>
+
+                <div class="kpi-card success">
+                    <div class="kpi-icon">👩</div>
+                    <div class="kpi-label">Black Women Trained</div>
+                    <div class="kpi-value">1,042</div>
+                    <div class="kpi-text">32% of total professionals</div>
+                </div>
+            </div>
+
+            <div class="data-table-container">
+                <div class="table-header">
+                    <h3 class="table-title">🇿🇦 B-BBEE Skills Development Summary (2025)</h3>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Indicator</th>
+                            <th>Target</th>
+                            <th>Achieved</th>
+                            <th>% of Target</th>
+                            <th>Points Awarded</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Skills Dev as % of Payroll</strong></td>
+                            <td>6.0%</td>
+                            <td>6.3%</td>
+                            <td><strong>105%</strong></td>
+                            <td>4.8 / 5</td>
+                            <td><span class="status-badge status-compliant">Compliant</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Skills Dev for Black People</strong></td>
+                            <td>65%</td>
+                            <td>67%</td>
+                            <td><strong>103%</strong></td>
+                            <td>4.5 / 5</td>
+                            <td><span class="status-badge status-compliant">Compliant</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Skills Dev for Black Women</strong></td>
+                            <td>30%</td>
+                            <td>32%</td>
+                            <td><strong>107%</strong></td>
+                            <td>4.6 / 5</td>
+                            <td><span class="status-badge status-compliant">Compliant</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Learnerships</strong></td>
+                            <td>2.5%</td>
+                            <td>2.1%</td>
+                            <td><strong>84%</strong></td>
+                            <td>4.2 / 5</td>
+                            <td><span class="status-badge status-on-track">On Track</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="export-section">
+                    <button class="btn-export">
+                        📥 Export B-BBEE Skills Dev Report
+                    </button>
+                    <button class="btn-export btn-secondary-export">
+                        📊 Download DTI Verification Data
+                    </button>
+                    <button class="btn-export btn-secondary-export">
+                        📄 Generate EE & SD Report
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Professionals Registry Tab -->
+        <div id="professionals" class="tab-content">
+            <div class="data-table-container">
+                <div class="table-header">
+                    <h3 class="table-title">👥 Professional Registry (All 3,247 Professionals)</h3>
+                    <div class="table-actions">
+                        <input type="text" class="search-box" placeholder="Search by name, FSP number, or category...">
+                        <button class="action-btn btn-view">🔍 Search</button>
+                        <select class="field-select" style="width: 200px; padding: 10px;">
+                            <option>All Statuses</option>
+                            <option>Compliant</option>
+                            <option>On Track</option>
+                            <option>At Risk</option>
+                        </select>
+                    </div>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Role</th>
+                            <th>FSP Number</th>
+                            <th>License Category</th>
+                            <th>CPD Hours</th>
+                            <th>Status</th>
+                            <th>Last Activity</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Maria van der Berg</strong><br><small>maria.vdb@discovery.co.za</small></td>
+                            <td>FSP</td>
+                            <td>FSP98765</td>
+                            <td>Category I</td>
+                            <td><strong>22.5</strong> / 20</td>
+                            <td><span class="status-badge status-compliant">Compliant</span></td>
+                            <td>3 days ago</td>
+                            <td><button class="action-btn btn-view">View</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sipho Dlamini</strong><br><small>s.dlamini@discovery.co.za</small></td>
+                            <td>Key Individual</td>
+                            <td>FSP45678</td>
+                            <td>Category II</td>
+                            <td><strong>17.0</strong> / 20</td>
+                            <td><span class="status-badge status-on-track">On Track</span></td>
+                            <td>1 week ago</td>
+                            <td><button class="action-btn btn-view">View</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="export-section">
+                    <button class="btn-export">
+                        📥 Export Full Registry (Excel)
+                    </button>
+                    <button class="btn-export btn-secondary-export">
+                        📊 Download Compliance Summary
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports & Export Tab -->
+        <div id="reports" class="tab-content">
+            <div class="data-table-container">
+                <div class="table-header">
+                    <h3 class="table-title">📄 Generate Regulatory Reports</h3>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 25px;">
+                    <div style="border: 2px solid #E5E7EB; border-radius: 12px; padding: 25px;">
+                        <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 15px;">🏛️ FSCA CPD Report</h4>
+                        <p style="color: #6B7280; margin-bottom: 20px;">Complete FSCA-compliant CPD report for current cycle (June 2025 - May 2026)</p>
+                        <button class="btn-export" onclick="window.open('fsca-cpd-report-print.html', '_blank')">📥 Generate FSCA Report (PDF)</button>
+                    </div>
+
+                    <div style="border: 2px solid #E5E7EB; border-radius: 12px; padding: 25px;">
+                        <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 15px;">🇿🇦 B-BBEE Skills Dev Report</h4>
+                        <p style="color: #6B7280; margin-bottom: 20px;">B-BBEE Skills Development Element report for DTI verification</p>
+                        <button class="btn-export" onclick="window.open('bbbee-skills-report-print.html', '_blank')">📥 Generate B-BBEE Report (PDF)</button>
+                    </div>
+
+                    <div style="border: 2px solid #E5E7EB; border-radius: 12px; padding: 25px;">
+                        <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 15px;">📊 Combined Compliance Report</h4>
+                        <p style="color: #6B7280; margin-bottom: 20px;">Comprehensive report covering both FSCA CPD and B-BBEE compliance</p>
+                        <button class="btn-export" onclick="generateCombinedReport()">📥 Generate Combined Report (PDF)</button>
+                    </div>
+
+                    <div style="border: 2px solid #E5E7EB; border-radius: 12px; padding: 25px;">
+                        <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 15px;">📧 Executive Summary</h4>
+                        <p style="color: #6B7280; margin-bottom: 20px;">High-level compliance summary for executive stakeholders</p>
+                        <button class="btn-export" onclick="generateExecutiveSummary()">📥 Generate Executive Summary (PDF)</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching
+        function switchTab(tabName) {
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            // Add active class to selected tab
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        // Initialize Charts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Compliance Status Chart
+            const complianceCtx = document.getElementById('complianceChart').getContext('2d');
+            new Chart(complianceCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Compliant (100%+)', 'On Track (75-99%)', 'At Risk (<75%)'],
+                    datasets: [{
+                        data: [2124, 838, 287],
+                        backgroundColor: ['#10B981', '#3B82F6', '#F59E0B'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+
+            // Trend Chart
+            const trendCtx = document.getElementById('trendChart').getContext('2d');
+            new Chart(trendCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    datasets: [{
+                        label: 'CPD Hours Logged',
+                        data: [8240, 9120, 10350, 11890, 13420, 9827],
+                        borderColor: '#00B5AD',
+                        backgroundColor: 'rgba(0, 181, 173, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // License Category Chart
+            const licenseCategoryCtx = document.getElementById('licenseCategoryChart').getContext('2d');
+            new Chart(licenseCategoryCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Cat I', 'Cat II', 'Cat IIA', 'Cat III', 'Cat IV', 'Cat V'],
+                    datasets: [{
+                        label: 'Number of Professionals',
+                        data: [1247, 892, 456, 328, 189, 135],
+                        backgroundColor: '#00B5AD'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // B-BBEE Chart
+            const bbbeeCtx = document.getElementById('bbbeeChart').getContext('2d');
+            new Chart(bbbeeCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Skills Dev % Payroll', 'Black People', 'Black Women', 'Learnerships'],
+                    datasets: [{
+                        label: 'Points Achieved',
+                        data: [4.8, 4.5, 4.6, 4.2],
+                        backgroundColor: '#10B981'
+                    }, {
+                        label: 'Maximum Points',
+                        data: [5, 5, 5, 5],
+                        backgroundColor: '#E5E7EB'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 5
+                        }
+                    }
+                }
+            });
+
+            console.log('✅ Admin Compliance Dashboard loaded successfully');
+        });
+
+        // Generate Combined Report
+        function generateCombinedReport() {
+            alert('Combined Report will open both FSCA and B-BBEE reports in separate tabs.\n\nYou can then:\n1. Export each as PDF\n2. Combine them into a single document\n3. Or submit separately to regulators');
+            window.open('fsca-cpd-report-print.html', '_blank');
+            setTimeout(() => {
+                window.open('bbbee-skills-report-print.html', '_blank');
+            }, 500);
+        }
+
+        // Generate Executive Summary
+        function generateExecutiveSummary() {
+            alert('Executive Summary generation:\n\n✓ Overall compliance: 91.2%\n✓ FSCA professionals: 3,247\n✓ At risk: 287 (8.8%)\n✓ B-BBEE score: 18.2/20\n✓ Total CPD hours: 62,847\n\nA detailed executive summary will be generated.');
+            window.open('fsca-cpd-report-print.html', '_blank');
+        }
+    </script>
+</body>
+</html>

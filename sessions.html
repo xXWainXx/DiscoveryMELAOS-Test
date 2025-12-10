@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sessions - DiscoveryMELAOS</title>
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/ai-twin.css">
+    <style>
+        .sessions-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+        .session-card { background: white; padding: 24px; border-radius: 12px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-left: 4px solid #00B5AD; }
+        .session-card.completed { border-left-color: #4CAF50; }
+        .session-card.cancelled { border-left-color: #F44336; opacity: 0.7; }
+        .session-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px; }
+        .session-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 16px 0; padding: 16px; background: #f9f9f9; border-radius: 8px; }
+        .meta-item { text-align: center; }
+        .meta-label { font-size: 12px; color: #888; text-transform: uppercase; }
+        .meta-value { font-size: 16px; font-weight: 600; color: #00B5AD; margin-top: 4px; }
+        .notes-section { margin: 16px 0; padding: 16px; background: #FFF9C4; border-radius: 8px; }
+        .rating-stars { display: inline-flex; gap: 4px; }
+        .star { font-size: 18px; cursor: pointer; }
+        .star.filled { color: #FFC107; }
+        .stats-sidebar { background: white; padding: 24px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); position: sticky; top: 20px; }
+    </style>
+</head>
+<body>
+    <!-- AI Digital Twin -->
+    <div class="ai-twin-widget" id="aiTwin">
+        <div class="ai-twin-avatar" onclick="toggleAITwin()">
+            <div class="ai-pulse"></div>
+            🤖
+        </div>
+        <div class="ai-twin-chat" id="aiChat" style="display: none;">
+            <div class="ai-twin-header">
+                <span>Discovery AI Assistant</span>
+                <button class="ai-close" onclick="toggleAITwin()">×</button>
+            </div>
+            <div class="ai-twin-messages">
+                <div class="ai-message">
+                    <p>📝 Don't forget to log your session notes from yesterday's meeting with Sarah!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h2>Discovery<span style="color: #00B5AD">MELAOS</span></h2>
+                <p class="sidebar-tagline">Mentor • Educate • Learn • Adapt</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="mentor-dashboard.html"><span>📊</span> Dashboard</a>
+                <a href="messages.html"><span>💬</span> Messages <span class="badge">3</span></a>
+                <a href="scheduler.html"><span>📅</span> Schedule</a>
+                <a href="goals.html"><span>🎯</span> Goals</a>
+                <a href="sessions.html" class="active"><span>📝</span> Sessions</a>
+                <a href="knowledge-library.html"><span>📚</span> Knowledge Library</a>
+                <a href="credentials.html"><span>🏆</span> Credentials</a>
+                <a href="cpd-tracker.html"><span>📊</span> CPD Tracker</a>
+                <a href="mela-blog.html"><span>📝</span> MELA Blog</a>
+                <div class="sidebar-divider"></div>
+                <a href="profile.html"><span>👤</span> Profile</a>
+                <a href="settings.html"><span>⚙️</span> Settings</a>
+                <a href="login.html"><span>🚪</span> Logout</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1>📝 Session History</h1>
+                <button class="btn btn-primary" onclick="openModal('logSessionModal')">+ Log Session</button>
+            </div>
+
+            <div class="sessions-grid">
+                <div id="sessionsContainer">
+                    <!-- Sessions will be loaded here -->
+                </div>
+
+                <!-- Stats Sidebar -->
+                <div class="stats-sidebar">
+                    <h3>Session Statistics</h3>
+                    <div style="margin: 24px 0;">
+                        <div class="meta-item">
+                            <div class="meta-label">Total Sessions</div>
+                            <div class="meta-value" id="totalSessions">0</div>
+                        </div>
+                    </div>
+                    <div style="margin: 24px 0;">
+                        <div class="meta-item">
+                            <div class="meta-label">Avg Rating</div>
+                            <div class="meta-value" id="avgRating">0.0</div>
+                        </div>
+                    </div>
+                    <div style="margin: 24px 0;">
+                        <div class="meta-item">
+                            <div class="meta-label">CPD Hours</div>
+                            <div class="meta-value" id="totalCPD">0</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 32px;">
+                        <h4>Quick Actions</h4>
+                        <button class="btn btn-primary btn-block" style="margin-top: 12px;" onclick="window.location.href='scheduler.html'">Schedule Session</button>
+                        <button class="btn btn-ghost btn-block" style="margin-top: 8px;" onclick="exportSessions()">Export Report</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Log Session Modal -->
+    <div id="logSessionModal" class="modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h2>Log Session</h2>
+                <button class="modal-close" onclick="closeModal('logSessionModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Mentee:</label>
+                    <select class="form-control" id="sessionMenteeLog" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Session Date:</label>
+                    <input type="datetime-local" class="form-control" id="sessionDateLog" required>
+                </div>
+                <div class="form-group">
+                    <label>Duration (minutes):</label>
+                    <input type="number" class="form-control" id="sessionDurationLog" value="60">
+                </div>
+                <div class="form-group">
+                    <label>Topics Discussed:</label>
+                    <input type="text" class="form-control" id="sessionTopics" placeholder="e.g., Career Planning, Leadership">
+                </div>
+                <div class="form-group">
+                    <label>Session Notes:</label>
+                    <textarea class="form-control" rows="4" id="sessionNotes" placeholder="What was discussed? Key insights? Progress made?"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Action Items:</label>
+                    <textarea class="form-control" rows="3" id="sessionActions" placeholder="What are the next steps?"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Mentor Reflection:</label>
+                    <textarea class="form-control" rows="3" id="sessionReflection" placeholder="Your reflections on the session..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Rate Mentee Performance (1-5):</label>
+                    <div class="rating-stars" id="menteeRating">
+                        <span class="star" onclick="rateMentee(1)">☆</span>
+                        <span class="star" onclick="rateMentee(2)">☆</span>
+                        <span class="star" onclick="rateMentee(3)">☆</span>
+                        <span class="star" onclick="rateMentee(4)">☆</span>
+                        <span class="star" onclick="rateMentee(5)">☆</span>
+                    </div>
+                    <input type="hidden" id="menteeRatingValue" value="0">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" onclick="closeModal('logSessionModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="logSession()">Save Session</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/ai-twin.js"></script>
+    <script src="js/sessions.js"></script>
+</body>
+</html>

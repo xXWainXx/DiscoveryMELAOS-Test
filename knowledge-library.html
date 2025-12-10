@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Library - DiscoveryMELAOS</title>
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/credentials.css">
+    <link rel="stylesheet" href="css/ai-twin.css">
+</head>
+<body>
+    <!-- AI Digital Twin -->
+    <div class="ai-twin-widget" id="aiTwin">
+        <div class="ai-twin-avatar">
+            <div class="ai-pulse"></div>
+            🤖
+        </div>
+        <div class="ai-twin-chat" id="aiChat">
+            <div class="ai-twin-header">
+                <span>Discovery AI Assistant</span>
+                <button class="ai-close" onclick="toggleAITwin()">×</button>
+            </div>
+            <div class="ai-twin-messages" id="aiMessages">
+                <div class="ai-message">
+                    <p>👋 Welcome to the Knowledge Library! I can help you discover wisdom from our community of mentors and mentees.</p>
+                    <p>Based on your recent session about career planning, here are 3 nuggets that might help you:</p>
+                    <div class="ai-suggestions">
+                        <button class="ai-suggestion-btn">📝 Resume Writing Tips</button>
+                        <button class="ai-suggestion-btn">💼 Networking Strategies</button>
+                        <button class="ai-suggestion-btn">🎯 Goal Setting Framework</button>
+                    </div>
+                </div>
+            </div>
+            <div class="ai-twin-input">
+                <input type="text" placeholder="Ask me anything...">
+                <button>Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h2>Discovery<span style="color: #00B5AD">MELAOS</span></h2>
+                <p class="sidebar-tagline">Mentor • Educate • Learn • Adapt</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="mentor-dashboard.html"><span>📊</span> Dashboard</a>
+                <a href="messages.html"><span>💬</span> Messages <span class="badge">3</span></a>
+                <a href="scheduler.html"><span>📅</span> Schedule</a>
+                <a href="goals.html"><span>🎯</span> Goals</a>
+                <a href="sessions.html"><span>📝</span> Sessions</a>
+                <a href="knowledge-library.html" class="active"><span>📚</span> Knowledge Library <span class="badge badge-new">NEW</span></a>
+                <a href="credentials.html"><span>🏆</span> Credentials <span class="badge">24</span></a>
+                <a href="cpd-tracker.html"><span>📊</span> CPD Tracker</a>
+                <a href="mela-blog.html"><span>📝</span> MELA Blog</a>
+                <div class="sidebar-divider"></div>
+                <a href="profile.html"><span>👤</span> Profile</a>
+                <a href="settings.html"><span>⚙️</span> Settings</a>
+                <a href="login.html"><span>🚪</span> Logout</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <div>
+                    <h1>📚 Knowledge Library</h1>
+                    <p class="text-muted">Discover wisdom from our community of mentors and mentees</p>
+                </div>
+                <button class="btn btn-primary" onclick="window.location.href='create-nugget.html'">
+                    + Share Your Wisdom
+                </button>
+            </header>
+
+            <!-- Library Overview Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">💎</div>
+                    <div class="stat-info">
+                        <h3>1,247</h3>
+                        <p>Knowledge Nuggets</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h3>223</h3>
+                        <p>Contributors</p>
+                        <small>89 mentors, 134 mentees</small>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-info">
+                        <h3>18.5 hrs</h3>
+                        <p>Total Wisdom</p>
+                        <small>~1,110 minutes of learning</small>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-info">
+                        <h3>Top Topics</h3>
+                        <p class="topic-tags">
+                            <span class="tag">Leadership</span>
+                            <span class="tag">Communication</span>
+                            <span class="tag">Career</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search & Filters -->
+            <div class="search-section">
+                <div class="search-bar-large">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="What do you want to learn?" id="searchInput">
+                </div>
+
+                <div class="filter-pills">
+                    <button class="filter-pill active">All Nuggets</button>
+                    <button class="filter-pill">Leadership</button>
+                    <button class="filter-pill">Communication</button>
+                    <button class="filter-pill">Technical Skills</button>
+                    <button class="filter-pill">Career Development</button>
+                    <button class="filter-pill">Personal Growth</button>
+                    <button class="filter-pill">+ More Filters</button>
+                </div>
+
+                <div class="filter-controls">
+                    <select class="filter-select">
+                        <option>Content Type</option>
+                        <option>Quick Tip</option>
+                        <option>How-To Guide</option>
+                        <option>Real Story</option>
+                        <option>Best Practice</option>
+                    </select>
+                    <select class="filter-select">
+                        <option>Duration</option>
+                        <option>Under 30 sec</option>
+                        <option>30-60 sec</option>
+                        <option>60-90 sec</option>
+                    </select>
+                    <select class="filter-select">
+                        <option>Difficulty</option>
+                        <option>Beginner</option>
+                        <option>Intermediate</option>
+                        <option>Advanced</option>
+                    </select>
+                    <select class="filter-select">
+                        <option>Sort By: Most Relevant</option>
+                        <option>Most Recent</option>
+                        <option>Most Popular</option>
+                        <option>Highest Rated</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- AI Recommendations -->
+            <section class="recommendations-section">
+                <h2>🤖 Recommended for You</h2>
+                <p class="text-muted">Based on your goals, recent sessions, and learning patterns</p>
+                
+                <div class="nuggets-grid">
+                    <div class="nugget-card featured">
+                        <div class="nugget-header">
+                            <div class="nugget-contributor">
+                                <div class="avatar">JM</div>
+                                <div>
+                                    <strong>James Mitchell</strong>
+                                    <span class="text-muted">Senior Mentor • Discovery Bank</span>
+                                </div>
+                            </div>
+                            <span class="nugget-duration">⏱️ 45 sec</span>
+                        </div>
+                        <h3 class="nugget-title">How to Handle Difficult Feedback Conversations</h3>
+                        <p class="nugget-preview">The key to delivering constructive feedback is starting with empathy. I always begin by saying "I want to see you succeed, and here's what I've observed..." This shifts the conversation from confrontation to collaboration...</p>
+                        <div class="nugget-tags">
+                            <span class="tag">Leadership</span>
+                            <span class="tag">Communication</span>
+                        </div>
+                        <div class="nugget-footer">
+                            <div class="nugget-stats">
+                                <span>👁️ 1,234 views</span>
+                                <span>❤️ 287 likes</span>
+                                <span>⭐ 4.9 rating</span>
+                            </div>
+                            <button class="btn btn-sm btn-primary">View Nugget</button>
+                        </div>
+                    </div>
+
+                    <div class="nugget-card">
+                        <div class="nugget-header">
+                            <div class="nugget-contributor">
+                                <div class="avatar">SK</div>
+                                <div>
+                                    <strong>Sarah Khumalo</strong>
+                                    <span class="text-muted">Mentee • Data Analyst</span>
+                                </div>
+                            </div>
+                            <span class="nugget-duration">⏱️ 60 sec</span>
+                        </div>
+                        <h3 class="nugget-title">From Nervous to Confident: My Presentation Journey</h3>
+                        <p class="nugget-preview">Six months ago, I couldn't present without shaking. My mentor taught me the "3-breath technique" before speaking. Deep breath in, hold for 3 seconds, slow exhale. Repeat 3 times. Game changer...</p>
+                        <div class="nugget-tags">
+                            <span class="tag">Public Speaking</span>
+                            <span class="tag">Career Growth</span>
+                        </div>
+                        <div class="nugget-footer">
+                            <div class="nugget-stats">
+                                <span>👁️ 892 views</span>
+                                <span>❤️ 203 likes</span>
+                                <span>⭐ 4.8 rating</span>
+                            </div>
+                            <button class="btn btn-sm btn-outline">View Nugget</button>
+                        </div>
+                    </div>
+
+                    <div class="nugget-card">
+                        <div class="nugget-header">
+                            <div class="nugget-contributor">
+                                <div class="avatar">TP</div>
+                                <div>
+                                    <strong>Thabo Phiri</strong>
+                                    <span class="text-muted">Senior Mentor • IT Director</span>
+                                </div>
+                            </div>
+                            <span class="nugget-duration">⏱️ 30 sec</span>
+                        </div>
+                        <h3 class="nugget-title">The 5-Minute Career Planning Framework</h3>
+                        <p class="nugget-preview">Stop making vague career goals. Use this simple framework: 1) Where am I now? (skills, role), 2) Where do I want to be? (specific role, 3-5 years), 3) What's the gap? (skills to develop), 4) First small step this week...</p>
+                        <div class="nugget-tags">
+                            <span class="tag">Career Planning</span>
+                            <span class="tag">Goal Setting</span>
+                        </div>
+                        <div class="nugget-footer">
+                            <div class="nugget-stats">
+                                <span>👁️ 1,567 views</span>
+                                <span>❤️ 412 likes</span>
+                                <span>⭐ 4.9 rating</span>
+                            </div>
+                            <button class="btn btn-sm btn-outline">View Nugget</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trending Now -->
+            <section class="trending-section">
+                <h2>🔥 Trending This Week</h2>
+                <div class="nuggets-list">
+                    <div class="nugget-list-item">
+                        <div class="nugget-rank">1</div>
+                        <div class="nugget-list-content">
+                            <h4>How to Ask for a Raise (Even in Tough Times)</h4>
+                            <p class="text-muted">By David Williams • 892 views • ⭐ 4.8</p>
+                        </div>
+                        <span class="nugget-duration">⏱️ 75 sec</span>
+                        <button class="btn btn-sm btn-outline">View</button>
+                    </div>
+                    <div class="nugget-list-item">
+                        <div class="nugget-rank">2</div>
+                        <div class="nugget-list-content">
+                            <h4>LinkedIn Profile Optimization in 10 Steps</h4>
+                            <p class="text-muted">By Nomsa Dlamini • 756 views • ⭐ 4.9</p>
+                        </div>
+                        <span class="nugget-duration">⏱️ 60 sec</span>
+                        <button class="btn btn-sm btn-outline">View</button>
+                    </div>
+                    <div class="nugget-list-item">
+                        <div class="nugget-rank">3</div>
+                        <div class="nugget-list-content">
+                            <h4>Time Management for Overcommitted Professionals</h4>
+                            <p class="text-muted">By Grace Mokwena • 645 views • ⭐ 4.7</p>
+                        </div>
+                        <span class="nugget-duration">⏱️ 90 sec</span>
+                        <button class="btn btn-sm btn-outline">View</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Hidden Gems -->
+            <section class="hidden-gems-section">
+                <h2>💎 Hidden Gems</h2>
+                <p class="text-muted">High-quality nuggets you might have missed</p>
+                <div class="nuggets-grid">
+                    <div class="nugget-card">
+                        <div class="nugget-header">
+                            <div class="nugget-contributor">
+                                <div class="avatar">LM</div>
+                                <div>
+                                    <strong>Lindiwe Mthembu</strong>
+                                    <span class="text-muted">Mentee • Entrepreneur</span>
+                                </div>
+                            </div>
+                            <span class="nugget-duration">⏱️ 50 sec</span>
+                        </div>
+                        <h3 class="nugget-title">Overcoming Imposter Syndrome as a First-Gen Professional</h3>
+                        <p class="nugget-preview">I was the first in my family to go to university. Walking into Discovery, I felt like I didn't belong. My mentor told me: "Your unique perspective is exactly why you're here..."</p>
+                        <div class="nugget-tags">
+                            <span class="tag">Mental Health</span>
+                            <span class="tag">Career Growth</span>
+                        </div>
+                        <div class="nugget-footer">
+                            <div class="nugget-stats">
+                                <span>👁️ 142 views</span>
+                                <span>❤️ 89 likes</span>
+                                <span>⭐ 5.0 rating</span>
+                            </div>
+                            <button class="btn btn-sm btn-outline">View Nugget</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/ai-twin.js"></script>
+    <script src="js/knowledge-nuggets.js"></script>
+</body>
+</html>

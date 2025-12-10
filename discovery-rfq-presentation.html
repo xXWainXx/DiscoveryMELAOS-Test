@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiscoveryMELAOS - RFQ Response Presentation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #00B5AD;
+            --color-secondary: #002B5B;
+            --color-error: #DC2626;
+            --color-success: #10B981;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #1a1a1a;
+            color: white;
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+            padding: 60px 80px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            background: linear-gradient(135deg, var(--color-secondary) 0%, #001A3A 100%);
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 1;
+            z-index: 1;
+        }
+
+        /* Title Slide */
+        .title-slide {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, #001A3A 100%);
+            text-align: center;
+            justify-content: center !important;
+        }
+
+        .title-slide h1 {
+            font-size: 64px;
+            font-weight: 900;
+            margin-bottom: 30px;
+        }
+
+        .title-slide .melaos {
+            color: var(--color-primary);
+        }
+
+        .title-slide .subtitle {
+            font-size: 32px;
+            font-weight: 300;
+            margin-bottom: 50px;
+            opacity: 0.9;
+        }
+
+        .title-slide .meta {
+            font-size: 18px;
+            opacity: 0.7;
+        }
+
+        /* Content Slides */
+        .slide-title {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .slide-title .highlight {
+            color: var(--color-primary);
+        }
+
+        .slide-subtitle {
+            font-size: 24px;
+            font-weight: 300;
+            margin-bottom: 50px;
+            opacity: 0.8;
+        }
+
+        /* Problem/Solution Layout */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            flex: 1;
+        }
+
+        .column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .column-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid;
+        }
+
+        .column-title.problem {
+            color: var(--color-error);
+            border-color: var(--color-error);
+        }
+
+        .column-title.solution {
+            color: var(--color-success);
+            border-color: var(--color-success);
+        }
+
+        .problem-list, .solution-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .problem-list li, .solution-list li {
+            font-size: 20px;
+            line-height: 1.6;
+            padding-left: 40px;
+            position: relative;
+        }
+
+        .problem-list li::before {
+            content: "🚫";
+            position: absolute;
+            left: 0;
+            font-size: 24px;
+        }
+
+        .solution-list li::before {
+            content: "✅";
+            position: absolute;
+            left: 0;
+            font-size: 24px;
+        }
+
+        /* Comparison Table */
+        .comparison-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .comparison-table {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th {
+            font-size: 18px;
+            font-weight: 700;
+            padding: 20px 15px;
+            text-align: left;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .comparison-table th:first-child {
+            width: 35%;
+        }
+
+        .comparison-table td {
+            padding: 18px 15px;
+            font-size: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .comparison-table tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .comparison-table .discovery-col {
+            background: rgba(0, 181, 173, 0.1);
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .comparison-table .check {
+            color: var(--color-success);
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .comparison-table .cross {
+            color: var(--color-error);
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .comparison-table .limited {
+            color: #FFA500;
+            font-style: italic;
+        }
+
+        /* Research Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 35px;
+            flex: 1;
+            align-items: stretch;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(0, 181, 173, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .stat-card:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0, 181, 173, 0.3);
+        }
+
+        .stat-number {
+            font-size: 72px;
+            font-weight: 900;
+            color: var(--color-primary);
+            margin-bottom: 15px;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .stat-source {
+            font-size: 14px;
+            opacity: 0.7;
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        .research-quote {
+            background: rgba(0, 181, 173, 0.1);
+            border-left: 4px solid var(--color-primary);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+            font-size: 18px;
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        .value-props-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            flex: 1;
+        }
+
+        .value-prop-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid var(--color-primary);
+            padding: 25px 30px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .value-prop-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+
+        .value-prop-description {
+            font-size: 16px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .trust-gap-box {
+            background: rgba(220, 38, 38, 0.1);
+            border: 2px solid var(--color-error);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .trust-gap-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-error);
+            margin-bottom: 15px;
+        }
+
+        .trust-gap-text {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .comparison-bullets {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 30px 0;
+        }
+
+        .comparison-column h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid;
+        }
+
+        .comparison-column.without h3 {
+            color: var(--color-error);
+            border-color: var(--color-error);
+        }
+
+        .comparison-column.with h3 {
+            color: var(--color-success);
+            border-color: var(--color-success);
+        }
+
+        .comparison-column ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .comparison-column li {
+            font-size: 16px;
+            padding-left: 30px;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .comparison-column.without li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--color-error);
+            font-size: 24px;
+        }
+
+        .comparison-column.with li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--color-success);
+            font-size: 24px;
+        }
+
+        /* Strategic Outcomes Grid */
+        .outcomes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            flex: 1;
+        }
+
+        .outcome-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid var(--color-primary);
+            border-radius: 12px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .outcome-card:hover {
+            background: rgba(0, 181, 173, 0.1);
+            border-left-width: 6px;
+            transform: translateX(5px);
+        }
+
+        .outcome-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .outcome-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 12px;
+        }
+
+        .outcome-description {
+            font-size: 16px;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            flex: 1;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(0, 181, 173, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 181, 173, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--color-primary);
+        }
+
+        .feature-description {
+            font-size: 16px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        /* Benefits List */
+        .benefits-list {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            flex: 1;
+        }
+
+        .benefit-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid var(--color-primary);
+            border-radius: 10px;
+            padding: 25px 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .benefit-number {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+
+        .benefit-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .benefit-description {
+            font-size: 16px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        .nav-controls {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-btn:hover {
+            background: var(--color-primary);
+            border-color: var(--color-primary);
+            transform: translateY(-2px);
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 40px;
+            left: 40px;
+            font-size: 16px;
+            opacity: 0.7;
+            z-index: 100;
+        }
+
+        /* Closing Slide */
+        .closing-slide {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #00D4C9 100%);
+            text-align: center;
+        }
+
+        .closing-slide h2 {
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 30px;
+        }
+
+        .closing-slide .contact-info {
+            font-size: 24px;
+            line-height: 2;
+            margin-top: 50px;
+        }
+
+        .closing-slide .contact-info a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 2px solid white;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+            .nav-controls, .slide-counter {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active title-slide">
+            <h1>Discovery<span class="melaos">MELAOS</span></h1>
+            <div class="subtitle">Response to Discovery RFQ:<br>Enterprise Mentorship Platform</div>
+            <div class="meta">
+                Presented by: Hilton Theunissen, Growth Director<br>
+                ZuZa Ventures | hilton@zuzaventures.com | +27 72 900 7001
+            </div>
+        </div>
+
+        <!-- Slide 2: Discovery's Requirements -->
+        <div class="slide">
+            <h2 class="slide-title">Understanding Discovery's <span class="highlight">Requirements</span></h2>
+            <p class="slide-subtitle">Based on your RFQ, you need a mentorship platform that delivers:</p>
+            
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <div class="benefit-number">REQUIREMENT 1</div>
+                    <div class="benefit-title">Measurable Skills Development</div>
+                    <div class="benefit-description">
+                        Track and verify professional development with objective, auditable evidence of competency growth
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-number">REQUIREMENT 2</div>
+                    <div class="benefit-title">B-BBEE Compliance Automation</div>
+                    <div class="benefit-description">
+                        Automate Skills Development Element reporting for DTI compliance, reducing manual administrative burden
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-number">REQUIREMENT 3</div>
+                    <div class="benefit-title">Professional Credibility & Verification</div>
+                    <div class="benefit-description">
+                        Issue credentials that employees can share with employers, recruiters, and professional bodies—with instant verification
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-number">REQUIREMENT 4</div>
+                    <div class="benefit-title">White-Label & Enterprise Control</div>
+                    <div class="benefit-description">
+                        Full Discovery branding with enterprise-grade security, scalability, and data sovereignty
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Strategic Business Outcomes -->
+        <div class="slide">
+            <h2 class="slide-title">Why Mentorship <span class="highlight">Matters</span> to Discovery</h2>
+            <p class="slide-subtitle">Discovery's RFQ recognizes five critical business outcomes from effective mentorship:</p>
+            
+            <div class="outcomes-grid">
+                <div class="outcome-card">
+                    <div class="outcome-icon">🎯</div>
+                    <h3 class="outcome-title">Employee Engagement</h3>
+                    <p class="outcome-description">
+                        Everyone is different and has different career challenges. Through a 1:1 approach, you can help 
+                        everyone grow in their roles and reach their full potential.
+                    </p>
+                </div>
+                
+                <div class="outcome-card">
+                    <div class="outcome-icon">💡</div>
+                    <h3 class="outcome-title">Knowledge Transfer</h3>
+                    <p class="outcome-description">
+                        Through the mentors, your employees will bring new knowhow to the company, ensuring institutional 
+                        knowledge is captured and shared across generations of talent.
+                    </p>
+                </div>
+                
+                <div class="outcome-card">
+                    <div class="outcome-icon">📈</div>
+                    <h3 class="outcome-title">Increased Productivity</h3>
+                    <p class="outcome-description">
+                        Your employees will increase their productivity as they develop new skills and competencies, 
+                        directly impacting Discovery's bottom line and competitive position.
+                    </p>
+                </div>
+                
+                <div class="outcome-card">
+                    <div class="outcome-icon">🤝</div>
+                    <h3 class="outcome-title">Retention</h3>
+                    <p class="outcome-description">
+                        Investing in your employees shows that you care about them. They will be more likely to stay 
+                        with you longer, reducing costly turnover and preserving organizational knowledge.
+                    </p>
+                </div>
+                
+                <div class="outcome-card">
+                    <div class="outcome-icon">⚖️</div>
+                    <h3 class="outcome-title">Equity</h3>
+                    <p class="outcome-description">
+                        An inclusive workplace cannot exist without equity. Mentoring helps all individuals to have equal 
+                        access to opportunities, supporting Discovery's transformation goals.
+                    </p>
+                </div>
+                
+                <div class="outcome-card" style="border-left-color: #10B981;">
+                    <div class="outcome-icon">✅</div>
+                    <h3 class="outcome-title" style="color: #10B981;">The Challenge</h3>
+                    <p class="outcome-description">
+                        <strong>How do you measure these outcomes?</strong> How do you prove mentorship is working? 
+                        How do you scale personalized development across 2,500+ employees while maintaining quality and compliance?
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: The Current State Problem -->
+        <div class="slide">
+            <h2 class="slide-title">The <span class="highlight">Current State</span> Challenge</h2>
+            <p class="slide-subtitle">Discovery's mentorship program faces six critical pain points:</p>
+            
+            <div class="two-column">
+                <div class="column">
+                    <h3 class="column-title problem">🚫 Current Problems</h3>
+                    <ul class="problem-list">
+                        <li><strong>No credibility tracking:</strong> Millions invested in mentorship with no verifiable proof of skill development</li>
+                        <li><strong>Unmeasurable outcomes:</strong> No objective data on whether mentorship programs are working</li>
+                        <li><strong>Credential fraud:</strong> PDF certificates can be forged—employers cannot verify authenticity</li>
+                        <li><strong>B-BBEE compliance nightmare:</strong> 40+ hours per quarter compiling manual Skills Development scorecards</li>
+                        <li><strong>Lost institutional knowledge:</strong> When mentors retire, their expertise walks out the door</li>
+                        <li><strong>CPD hours unverifiable:</strong> No audit trail for SAICA, SACAP, HPCSA requirements</li>
+                    </ul>
+                </div>
+                
+                <div class="column">
+                    <h3 class="column-title solution">✅ What Discovery Needs</h3>
+                    <ul class="solution-list">
+                        <li><strong>Blockchain-verified credentials:</strong> Tamper-proof, permanent record of competencies</li>
+                        <li><strong>Data-driven skills assessment:</strong> Objective tracking with measurable ROI</li>
+                        <li><strong>Automated B-BBEE reporting:</strong> One-click Skills Development scorecard generation</li>
+                        <li><strong>Knowledge capture:</strong> Build a searchable library of institutional expertise</li>
+                        <li><strong>CPD automation:</strong> Automatic hour tracking for regulatory compliance</li>
+                        <li><strong>Public verification:</strong> QR codes and blockchain links for instant credential validation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: The White-Label Problem -->
+        <div class="slide">
+            <h2 class="slide-title">Why Traditional White-Label <span class="highlight">Platforms Fail</span></h2>
+            <p class="slide-subtitle">Generic learning platforms cannot solve Discovery's specific requirements:</p>
+            
+            <div class="comparison-container">
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Critical Capability</th>
+                                <th class="discovery-col">DiscoveryMELAOS</th>
+                                <th>LinkedIn Learning</th>
+                                <th>Cornerstone OnDemand</th>
+                                <th>Udemy Business</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Blockchain Credentials</strong></td>
+                                <td class="discovery-col"><span class="check">✓</span> Ethereum-based, tamper-proof</td>
+                                <td><span class="cross">✗</span> None</td>
+                                <td><span class="cross">✗</span> None</td>
+                                <td><span class="cross">✗</span> None</td>
+                            </tr>
+                            <tr>
+                                <td><strong>AI Digital Twin Assistant</strong></td>
+                                <td class="discovery-col"><span class="check">✓</span> GPT-4 powered, 24/7</td>
+                                <td><span class="cross">✗</span> None</td>
+                                <td><span class="cross">✗</span> None</td>
+                                <td><span class="cross">✗</span> None</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Knowledge Capture (Voice-to-Text)</strong></td>
+                                <td class="discovery-col"><span class="check">✓</span> AI-powered nuggets</td>
+                                <td><span class="cross">✗</span> None</td>
+                                <td><span class="cross">✗</span> None</td>
+                                <td><span class="cross">✗</span> None</td>
+                            </tr>
+                            <tr>
+                                <td><strong>B-BBEE Automation</strong></td>
+                                <td class="discovery-col"><span class="check">✓</span> Real-time DTI compliance</td>
+                                <td><span class="cross">✗</span> Not SA-specific</td>
+                                <td><span class="limited">Manual only</span></td>
+                                <td><span class="cross">✗</span> Not SA-specific</td>
+                            </tr>
+                            <tr>
+                                <td><strong>CPD Tracking (SAICA/SACAP)</strong></td>
+                                <td class="discovery-col"><span class="check">✓</span> Full regulatory compliance</td>
+                                <td><span class="limited">Basic certificates</span></td>
+                                <td><span class="limited">Custom integration</span></td>
+                                <td><span class="limited">Basic certificates</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Public Credential Verification</strong></td>
+                                <td class="discovery-col"><span class="check">✓</span> QR + blockchain explorer</td>
+                                <td><span class="limited">Profile only</span></td>
+                                <td><span class="cross">✗</span> None</td>
+                                <td><span class="cross">✗</span> None</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mentorship Management</strong></td>
+                                <td class="discovery-col"><span class="check">✓</span> Full lifecycle tracking</td>
+                                <td><span class="cross">✗</span> None</td>
+                                <td><span class="limited">Basic only</span></td>
+                                <td><span class="cross">✗</span> None</td>
+                            </tr>
+                            <tr>
+                                <td><strong>White-Label Branding</strong></td>
+                                <td class="discovery-col"><span class="check">✓</span> 100% Discovery branded</td>
+                                <td><span class="cross">✗</span> LinkedIn branded</td>
+                                <td><span class="check">✓</span> Enterprise only</td>
+                                <td><span class="limited">Limited options</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Research-Backed Impact -->
+        <div class="slide">
+            <h2 class="slide-title">Mentorship <span class="highlight">Isn't Just Nice</span>—It's Transformative</h2>
+            <p class="slide-subtitle">Study after study shows mentorship delivers measurable business outcomes:</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">5x</div>
+                    <div class="stat-label">more likely to be promoted</div>
+                    <div class="stat-source">Forbes Research</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">6x</div>
+                    <div class="stat-label">more likely to stay at organization</div>
+                    <div class="stat-source">Gartner Study</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">67%</div>
+                    <div class="stat-label">of L&D leaders say mentorship > training</div>
+                    <div class="stat-source">Industry Study</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">90%</div>
+                    <div class="stat-label">of workers with mentor report happiness</div>
+                    <div class="stat-source">CNBC Survey</div>
+                </div>
+            </div>
+
+            <div class="research-quote">
+                "Employees with mentors are 5x more likely to be promoted and 6x more likely to stay at their organization. 
+                Companies with formal mentoring programs see higher engagement scores and lower turnover—especially among 
+                emerging and under-supported talent." — <strong>Forbes & Gartner Research</strong>
+            </div>
+        </div>
+
+        <!-- Slide 7: The Modern Workplace Challenge -->
+        <div class="slide">
+            <h2 class="slide-title">For <span class="highlight">Networked Organizations</span>, Mentorship Is the Glue</h2>
+            <p class="slide-subtitle">In remote-first and globally distributed organizations like Discovery, connection doesn't happen by chance—it must be designed.</p>
+            
+            <div class="features-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3 class="feature-title">Cross-Functional Ties</h3>
+                    <p class="feature-description">
+                        Builds connections across teams and departments, breaking down silos that prevent collaboration.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3 class="feature-title">Reduces Silos</h3>
+                    <p class="feature-description">
+                        Breaks down barriers between levels and locations, ensuring knowledge flows freely across Discovery.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3 class="feature-title">Knowledge Transfer</h3>
+                    <p class="feature-description">
+                        Accelerates learning and skill development, ensuring new hires aren't lost and top talent feels supported.
+                    </p>
+                </div>
+            </div>
+
+            <div class="research-quote">
+                "Mentorship builds cross-functional ties, reduces silos, and accelerates knowledge transfer. It ensures new hires 
+                aren't lost, top talent feels supported, and managers aren't left developing people in isolation. Mentorship 
+                becomes the connective tissue between roles, teams, and levels—especially in moments of transition or scale."
+            </div>
+        </div>
+
+        <!-- Slide 8: The Trust Gap -->
+        <div class="slide">
+            <h2 class="slide-title">If You Promise Growth—<span class="highlight">You Have to Deliver</span> Mentorship</h2>
+            <p class="slide-subtitle">Employees can smell a gap between what's said and what's done.</p>
+            
+            <div class="trust-gap-box">
+                <div class="trust-gap-title">⚠️ The Trust Gap</div>
+                <div class="trust-gap-text">
+                    If your company champions collaboration, culture, or development—but doesn't offer structured 
+                    mentorship—you risk creating mistrust. People want real growth opportunities, not buzzwords.
+                </div>
+            </div>
+
+            <div class="research-quote">
+                "When organizations talk about 'investing in people' or 'building future leaders' without providing actual 
+                development pathways, employees notice. DiscoveryMELAOS helps you build mentorship into the fabric of your 
+                company—so you can walk the talk and retain your best talent."
+            </div>
+
+            <div class="comparison-bullets">
+                <div class="comparison-column without">
+                    <h3>Without Mentorship</h3>
+                    <ul>
+                        <li>Empty promises of growth</li>
+                        <li>Isolated employees</li>
+                        <li>High turnover costs</li>
+                        <li>Lost institutional knowledge</li>
+                    </ul>
+                </div>
+                
+                <div class="comparison-column with">
+                    <h3>With DiscoveryMELAOS</h3>
+                    <ul>
+                        <li>Clear development paths</li>
+                        <li>Connected teams</li>
+                        <li>Higher retention rates</li>
+                        <li>Knowledge sharing culture</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: DiscoveryMELAOS Solution - Part 1 -->
+        <div class="slide">
+            <h2 class="slide-title">The <span class="highlight">DiscoveryMELAOS</span> Solution</h2>
+            <p class="slide-subtitle">Six revolutionary features designed specifically for Discovery's needs:</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3 class="feature-title">1. Blockchain Micro-Credentialing</h3>
+                    <p class="feature-description">
+                        Issue tamper-proof, Ethereum-based credentials for specific skills. Employees receive permanent, 
+                        verifiable proof of competency that employers can validate instantly via QR code or blockchain explorer.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💡</div>
+                    <h3 class="feature-title">2. AI Knowledge Nuggets</h3>
+                    <p class="feature-description">
+                        Capture institutional knowledge through voice-to-text recording with AI-powered summarization. 
+                        Build a searchable library of Discovery's expertise that never leaves when mentors retire.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3 class="feature-title">3. AI Digital Twin Assistant</h3>
+                    <p class="feature-description">
+                        24/7 AI-powered mentorship support trained on your top mentors' expertise. Provides personalized 
+                        guidance, scales mentor capacity, and ensures consistent quality across all mentee interactions.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">4. CPD Tracking & Compliance</h3>
+                    <p class="feature-description">
+                        Automatically log CPD hours for SAICA, SACAP, HPCSA compliance. One-click report generation 
+                        saves 40+ hours per quarter and provides complete regulatory audit trails.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: DiscoveryMELAOS Solution - Part 2 -->
+        <div class="slide">
+            <h2 class="slide-title">The <span class="highlight">DiscoveryMELAOS</span> Solution (cont.)</h2>
+            <p class="slide-subtitle">Completing Discovery's mentorship transformation:</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🇿🇦</div>
+                    <h3 class="feature-title">5. B-BBEE Compliance Automation</h3>
+                    <p class="feature-description">
+                        Real-time Skills Development Element tracking for DTI compliance. Demographic data collection, 
+                        automated scorecard generation, and audit-ready reporting—all in one platform.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">✓</div>
+                    <h3 class="feature-title">6. Public Blockchain Verification</h3>
+                    <p class="feature-description">
+                        Every credential includes a unique QR code and blockchain transaction hash. Employers, recruiters, 
+                        and regulatory bodies can instantly verify authenticity—no login required, no forgery possible.
+                    </p>
+                </div>
+                
+                <div class="feature-card" style="border-color: rgba(16, 185, 129, 0.5);">
+                    <div class="feature-icon">🎯</div>
+                    <h3 class="feature-title" style="color: var(--color-success);">Complete Mentorship Lifecycle</h3>
+                    <p class="feature-description">
+                        Full-featured mentorship management: matching, scheduling, session logging, goal tracking, 
+                        progress monitoring, and relationship analytics—all integrated with the six core features above.
+                    </p>
+                </div>
+                
+                <div class="feature-card" style="border-color: rgba(16, 185, 129, 0.5);">
+                    <div class="feature-icon">🏢</div>
+                    <h3 class="feature-title" style="color: var(--color-success);">White-Label & Enterprise Ready</h3>
+                    <p class="feature-description">
+                        100% Discovery branded. Enterprise-grade security (POPIA/GDPR compliant). Scalable architecture. 
+                        Full data sovereignty. SSO integration. Dedicated support and customization.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: How It Solves Discovery's Problems -->
+        <div class="slide">
+            <h2 class="slide-title">How DiscoveryMELAOS Solves <span class="highlight">Discovery's RFQ</span></h2>
+            <p class="slide-subtitle">Direct mapping from requirements to solutions:</p>
+            
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <div class="benefit-number">RFQ REQUIREMENT 1 → SOLUTION</div>
+                    <div class="benefit-title">Measurable Skills Development</div>
+                    <div class="benefit-description">
+                        <strong>Blockchain credentials + AI assessments</strong> provide objective, verifiable proof of competency growth. 
+                        Every skill development milestone is permanently recorded on the blockchain with mentor endorsements and 
+                        competency levels. Discovery can finally answer: "What ROI did we get on our training investment?"
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-number">RFQ REQUIREMENT 2 → SOLUTION</div>
+                    <div class="benefit-title">B-BBEE Compliance Automation</div>
+                    <div class="benefit-description">
+                        <strong>Automated B-BBEE reporting</strong> reduces 40+ hours of quarterly manual work to one-click report generation. 
+                        Real-time demographic tracking, Skills Development Element calculations, and DTI-compliant scorecard export. 
+                        Save R100,000+ annually in administrative costs while ensuring 100% audit readiness.
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-number">RFQ REQUIREMENT 3 → SOLUTION</div>
+                    <div class="benefit-title">Professional Credibility & Verification</div>
+                    <div class="benefit-description">
+                        <strong>Public blockchain verification</strong> means Discovery employees receive credentials that employers, 
+                        recruiters, and professional bodies can instantly verify via QR code—no login required. Credentials include 
+                        LinkedIn integration, competency details, mentor endorsements, and permanent blockchain proof. Zero fraud risk.
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-number">RFQ REQUIREMENT 4 → SOLUTION</div>
+                    <div class="benefit-title">White-Label & Enterprise Control</div>
+                    <div class="benefit-description">
+                        <strong>100% Discovery branded platform</strong> with enterprise-grade security (POPIA/GDPR compliant), 
+                        scalable architecture, full data sovereignty, SSO integration, and dedicated support. No competitor branding, 
+                        no data sharing, complete control. This is Discovery's platform, powered by DiscoveryMELAOS technology.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Unique Value Proposition -->
+        <div class="slide">
+            <h2 class="slide-title">Why DiscoveryMELAOS is <span class="highlight">Unique</span></h2>
+            <p class="slide-subtitle">What makes this different from every other mentorship platform:</p>
+            
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <div class="benefit-number">UNIQUE ADVANTAGE 1</div>
+                    <div class="benefit-title">No Competitor Has All Six Features</div>
+                    <div class="benefit-description">
+                        LinkedIn Learning, Cornerstone, Udemy—none offer blockchain credentials + AI Digital Twin + knowledge capture 
+                        + B-BBEE automation + CPD tracking in a single platform. This creates a defensible moat that's years ahead 
+                        of alternatives. Discovery gets first-mover advantage in blockchain-verified corporate credentials.
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-number">UNIQUE ADVANTAGE 2</div>
+                    <div class="benefit-title">Built for South African Compliance</div>
+                    <div class="benefit-description">
+                        Global platforms ignore South African requirements. DiscoveryMELAOS is purpose-built for B-BBEE Skills 
+                        Development Element, SAICA/SACAP/HPCSA CPD compliance, and DTI reporting. This isn't a feature add-on—it's 
+                        core to the platform architecture.
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-number">UNIQUE ADVANTAGE 3</div>
+                    <div class="benefit-title">Knowledge Retention Guarantee</div>
+                    <div class="benefit-description">
+                        When senior mentors retire, their expertise is captured forever in AI-powered knowledge nuggets. Discovery 
+                        builds a permanent, searchable library of institutional knowledge. This intellectual property stays within 
+                        Discovery, creating compound value over time.
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-number">UNIQUE ADVANTAGE 4</div>
+                    <div class="benefit-title">Blockchain Creates Network Effects</div>
+                    <div class="benefit-description">
+                        As more Discovery employees receive blockchain credentials, the entire ecosystem benefits. Employers learn 
+                        to trust Discovery-issued credentials. Professional bodies recognize them. Competitors cannot replicate this 
+                        network effect without rebuilding years of blockchain verification history.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Implementation & Next Steps -->
+        <div class="slide">
+            <h2 class="slide-title">Implementation <span class="highlight">Approach</span></h2>
+            <p class="slide-subtitle">How we deliver DiscoveryMELAOS to Discovery:</p>
+            
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <div class="benefit-number">PHASE 1: PILOT (MONTHS 1-3)</div>
+                    <div class="benefit-title">100-User Pilot Programme</div>
+                    <div class="benefit-description">
+                        Deploy to 100 Discovery employees (50 mentors, 50 mentees) across selected departments. Full white-label 
+                        branding with Discovery colors, logos, and domain. Comprehensive training, onboarding, and support. 
+                        Measure: credential issuance, CPD hour tracking, B-BBEE scorecard generation, user satisfaction.
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-number">PHASE 2: SCALE (MONTHS 4-6)</div>
+                    <div class="benefit-title">Enterprise-Wide Rollout</div>
+                    <div class="benefit-description">
+                        Scale to 2,500+ Discovery employees based on pilot learnings. Integrate with Discovery's existing systems 
+                        (SSO, HRIS, LMS). Deploy AI Digital Twin trained on Discovery's institutional knowledge. Launch public 
+                        credential verification portal. Full B-BBEE automation and CPD compliance reporting.
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-number">PHASE 3: OPTIMIZATION (MONTHS 7-12)</div>
+                    <div class="benefit-title">Continuous Improvement & Innovation</div>
+                    <div class="benefit-description">
+                        Advanced analytics and reporting dashboards. AI-powered mentor-mentee matching based on competency gaps. 
+                        Knowledge nugget recommendations engine. Integration with Discovery Vitality or other Discovery products. 
+                        Explore blockchain credential marketplace opportunities.
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-number">ONGOING SUPPORT</div>
+                    <div class="benefit-title">Dedicated Partnership</div>
+                    <div class="benefit-description">
+                        Dedicated account manager and technical support team. Quarterly business reviews with ROI reporting. 
+                        Priority feature development based on Discovery's evolving needs. Regular platform updates and security 
+                        patches. Training and change management support.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Closing -->
+        <div class="slide closing-slide">
+            <h2>Ready to Transform Discovery's<br>Mentorship Programme?</h2>
+            <p style="font-size: 28px; margin-top: 30px; line-height: 1.8;">
+                DiscoveryMELAOS is the only platform that delivers:<br>
+                <strong>Blockchain credentials + AI intelligence + B-BBEE automation</strong><br>
+                in a single, white-label solution built for Discovery.
+            </p>
+            <div class="contact-info">
+                <strong>Let's discuss your specific requirements:</strong><br><br>
+                Hilton Theunissen, Growth Director<br>
+                <a href="mailto:hilton@zuzaventures.com">hilton@zuzaventures.com</a><br>
+                +27 72 900 7001<br>
+                <a href="https://www.zuzaventures.co.za/discoverymelaos">www.zuzaventures.co.za/discoverymelaos</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Controls -->
+    <div class="nav-controls">
+        <button class="nav-btn" onclick="previousSlide()">← Previous</button>
+        <button class="nav-btn" onclick="nextSlide()">Next →</button>
+    </div>
+
+    <div class="slide-counter">
+        <span id="currentSlide">1</span> / <span id="totalSlides">14</span>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === index) {
+                    slide.classList.add('active');
+                }
+            });
+            currentSlideIndex = index;
+            document.getElementById('currentSlide').textContent = index + 1;
+        }
+
+        function nextSlide() {
+            if (currentSlideIndex < totalSlides - 1) {
+                showSlide(currentSlideIndex + 1);
+            }
+        }
+
+        function previousSlide() {
+            if (currentSlideIndex > 0) {
+                showSlide(currentSlideIndex - 1);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                previousSlide();
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                showSlide(0);
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                showSlide(totalSlides - 1);
+            }
+        });
+
+        // Initialize
+        showSlide(0);
+    </script>
+</body>
+</html>

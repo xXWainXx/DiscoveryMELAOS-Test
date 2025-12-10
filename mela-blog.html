@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MELA Blog - Mentor, Educate, Learn, Adapt | DiscoveryMELAOS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/design-system.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0A0A0A;
+            color: #E5E5E5;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .blog-header {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, #001A3A 100%);
+            padding: 80px 0 60px;
+            text-align: center;
+            border-bottom: 3px solid var(--color-primary);
+        }
+
+        .blog-header h1 {
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .blog-header .mela {
+            color: var(--color-primary);
+        }
+
+        .blog-header p {
+            font-size: 20px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Navigation */
+        .blog-nav {
+            background: rgba(0, 181, 173, 0.1);
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(0, 181, 173, 0.2);
+        }
+
+        .blog-nav .container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .blog-nav a {
+            color: #E5E5E5;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .blog-nav a:hover,
+        .blog-nav a.active {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Featured Post */
+        .featured-section {
+            padding: 60px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .featured-label {
+            display: inline-block;
+            background: var(--color-primary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .featured-post {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 40px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .featured-image {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+        }
+
+        .featured-content {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .featured-category {
+            color: var(--color-primary);
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .featured-content h2 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .featured-excerpt {
+            font-size: 18px;
+            line-height: 1.7;
+            opacity: 0.8;
+            margin-bottom: 25px;
+        }
+
+        .featured-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+            opacity: 0.6;
+            margin-bottom: 25px;
+        }
+
+        .read-more-btn {
+            display: inline-block;
+            background: var(--color-primary);
+            color: white;
+            padding: 14px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            align-self: flex-start;
+        }
+
+        .read-more-btn:hover {
+            background: #009B93;
+            transform: translateY(-2px);
+        }
+
+        /* Blog Grid */
+        .blog-grid {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .post-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .post-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-primary);
+            box-shadow: 0 10px 30px rgba(0, 181, 173, 0.2);
+        }
+
+        .post-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+
+        .post-content {
+            padding: 25px;
+        }
+
+        .post-category {
+            color: var(--color-primary);
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .post-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .post-title a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .post-title a:hover {
+            color: var(--color-primary);
+        }
+
+        .post-excerpt {
+            font-size: 15px;
+            line-height: 1.6;
+            opacity: 0.7;
+            margin-bottom: 20px;
+        }
+
+        .post-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            opacity: 0.5;
+        }
+
+        .post-author {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Categories Sidebar */
+        .blog-with-sidebar {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 40px;
+            padding: 60px 0;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .sidebar-widget {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .widget-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--color-primary);
+        }
+
+        .category-list {
+            list-style: none;
+        }
+
+        .category-list li {
+            margin-bottom: 12px;
+        }
+
+        .category-list a {
+            color: #E5E5E5;
+            text-decoration: none;
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .category-list a:hover {
+            background: rgba(0, 181, 173, 0.1);
+            color: var(--color-primary);
+        }
+
+        .category-count {
+            opacity: 0.5;
+        }
+
+        /* Newsletter */
+        .newsletter-widget {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+        }
+
+        .newsletter-widget .widget-title {
+            color: white;
+        }
+
+        .newsletter-widget p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .newsletter-form input {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .newsletter-form button {
+            width: 100%;
+            padding: 12px;
+            background: white;
+            color: var(--color-primary);
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-form button:hover {
+            background: #f0f0f0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .blog-header h1 {
+                font-size: 36px;
+            }
+
+            .featured-post {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-image {
+                height: 250px;
+            }
+
+            .featured-content h2 {
+                font-size: 28px;
+            }
+
+            .posts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .blog-with-sidebar {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="blog-header">
+        <div class="container">
+            <h1><span class="mela">MELA</span> Blog</h1>
+            <p>Mentor, Educate, Learn, Adapt - Your guide to building a thriving mentorship culture in South Africa</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="blog-nav">
+        <div class="container">
+            <a href="mela-blog.html" class="active">All Posts</a>
+            <a href="blog-category-mentorship.html">Mentorship</a>
+            <a href="blog-category-bbee.html">B-BBEE & Compliance</a>
+            <a href="blog-category-skills.html">Skills Development</a>
+            <a href="blog-category-leadership.html">Leadership</a>
+            <a href="blog-category-tech.html">Tech & Innovation</a>
+        </div>
+    </div>
+
+    <!-- Featured Post -->
+    <section class="featured-section">
+        <div class="container">
+            <span class="featured-label">✨ Featured Story</span>
+            <div class="featured-post">
+                <div class="featured-image">🚀</div>
+                <div class="featured-content">
+                    <div class="featured-category">Mentorship • Skills Development</div>
+                    <h2>How Discovery is Transforming Corporate Mentorship with Blockchain</h2>
+                    <p class="featured-excerpt">
+                        Eish, guys! Let's talk about something that's changing the game in SA's corporate landscape. 
+                        Discovery is leading the charge with blockchain-verified credentials that are giving traditional 
+                        mentorship programmes a proper upgrade. No more kak certificates that anyone can fake—this is the real deal.
+                    </p>
+                    <div class="featured-meta">
+                        <span>📅 December 5, 2025</span>
+                        <span>⏱️ 8 min read</span>
+                        <span>✍️ Tiro Matjiu</span>
+                    </div>
+                    <a href="blog-post-blockchain-mentorship.html" class="read-more-btn">Read Full Story</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Grid with Sidebar -->
+    <section class="blog-with-sidebar">
+        <div class="container" style="max-width: 1400px;">
+            <div style="display: grid; grid-template-columns: 1fr 300px; gap: 40px;">
+                <!-- Main Content -->
+                <div>
+                    <h2 class="section-title">Latest from the MELA Community</h2>
+                    <div class="posts-grid">
+                        <!-- Post 1 -->
+                        <div class="post-card">
+                            <div class="post-image">💎</div>
+                            <div class="post-content">
+                                <div class="post-category">B-BBEE & Compliance</div>
+                                <h3 class="post-title">
+                                    <a href="blog-post-bbee-reporting.html">The Real Cost of Manual B-BBEE Reporting (And How to Fix It)</a>
+                                </h3>
+                                <p class="post-excerpt">
+                                    Listen, we all know the drill—every quarter, your team spends 40+ hours compiling B-BBEE 
+                                    scorecards manually. It's lekker frustrating, né? But there's a better way...
+                                </p>
+                                <div class="post-meta">
+                                    <div class="post-author">
+                                        <span>👤</span>
+                                        <span>Lerato Taupedi</span>
+                                    </div>
+                                    <span>5 min read</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Post 2 -->
+                        <div class="post-card">
+                            <div class="post-image">🎯</div>
+                            <div class="post-content">
+                                <div class="post-category">Leadership</div>
+                                <h3 class="post-title">
+                                    <a href="blog-post-remote-mentorship.html">From Gauteng to the Garden Route: Building Mentorship Across SA</a>
+                                </h3>
+                                <p class="post-excerpt">
+                                    Howzit! Remote work changed everything, but mentorship? That's still stuck in the old ways. 
+                                    Here's how smart organizations are connecting mentors from Jozi to Cape Town...
+                                </p>
+                                <div class="post-meta">
+                                    <div class="post-author">
+                                        <span>👤</span>
+                                        <span>Pieter van der Walt</span>
+                                    </div>
+                                    <span>6 min read</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Post 3 -->
+                        <div class="post-card">
+                            <div class="post-image">🏆</div>
+                            <div class="post-content">
+                                <div class="post-category">Skills Development</div>
+                                <h3 class="post-title">
+                                    <a href="blog-post-cpd-compliance.html">CPD Hours Made Easy: SAICA, SACAP & HPCSA Compliance in 2025</a>
+                                </h3>
+                                <p class="post-excerpt">
+                                    Ag shame, tracking CPD hours is such a headache! Whether you're with SAICA, SACAP, or HPCSA, 
+                                    we've got the lowdown on automating your compliance...
+                                </p>
+                                <div class="post-meta">
+                                    <div class="post-author">
+                                        <span>👤</span>
+                                        <span>Dr. Zanele Khumalo</span>
+                                    </div>
+                                    <span>7 min read</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Post 4 -->
+                        <div class="post-card">
+                            <div class="post-image">🤖</div>
+                            <div class="post-content">
+                                <div class="post-category">Tech & Innovation</div>
+                                <h3 class="post-title">
+                                    <a href="blog-post-ai-digital-twin.html">AI Digital Twins: Your Mentor When Your Mentor Isn't Available</a>
+                                </h3>
+                                <p class="post-excerpt">
+                                    Yoh! Imagine having a 24/7 mentor who never gets tired, never takes leave, and learns from 
+                                    your company's best mentors. That's what AI Digital Twins bring to the table...
+                                </p>
+                                <div class="post-meta">
+                                    <div class="post-author">
+                                        <span>👤</span>
+                                        <span>Lerato Mokoena</span>
+                                    </div>
+                                    <span>9 min read</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Post 5 -->
+                        <div class="post-card">
+                            <div class="post-image">💪</div>
+                            <div class="post-content">
+                                <div class="post-category">Mentorship</div>
+                                <h3 class="post-title">
+                                    <a href="blog-post-mentorship-vs-training.html">Why Mzansi's Top Companies Are Ditching Traditional Training</a>
+                                </h3>
+                                <p class="post-excerpt">
+                                    Sharp sharp! The data is in, and it's not looking good for traditional corporate training. 
+                                    67% of L&D leaders say mentorship beats classroom training. Here's why...
+                                </p>
+                                <div class="post-meta">
+                                    <div class="post-author">
+                                        <span>👤</span>
+                                        <span>Sipho Ndlovu</span>
+                                    </div>
+                                    <span>5 min read</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Post 6 -->
+                        <div class="post-card">
+                            <div class="post-image">⚖️</div>
+                            <div class="post-content">
+                                <div class="post-category">B-BBEE & Compliance</div>
+                                <h3 class="post-title">
+                                    <a href="blog-post-skills-dev-element.html">Skills Development Element 101: What Every HR Manager Needs to Know</a>
+                                </h3>
+                                <p class="post-excerpt">
+                                    Let's get real about the Skills Development Element. It's not just about ticking boxes—it's 
+                                    about building actual skills that transform lives. Here's the full breakdown...
+                                </p>
+                                <div class="post-meta">
+                                    <div class="post-author">
+                                        <span>👤</span>
+                                        <span>Mpho Sithole</span>
+                                    </div>
+                                    <span>8 min read</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <!-- Categories -->
+                    <div class="sidebar-widget">
+                        <h3 class="widget-title">Categories</h3>
+                        <ul class="category-list">
+                            <li><a href="mela-blog.html">All Posts <span class="category-count">(24)</span></a></li>
+                            <li><a href="blog-category-mentorship.html">Mentorship <span class="category-count">(8)</span></a></li>
+                            <li><a href="blog-category-bbee.html">B-BBEE & Compliance <span class="category-count">(6)</span></a></li>
+                            <li><a href="blog-category-skills.html">Skills Development <span class="category-count">(5)</span></a></li>
+                            <li><a href="blog-category-leadership.html">Leadership <span class="category-count">(3)</span></a></li>
+                            <li><a href="blog-category-tech.html">Tech & Innovation <span class="category-count">(2)</span></a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Newsletter -->
+                    <div class="sidebar-widget newsletter-widget">
+                        <h3 class="widget-title">📬 Stay in the Loop</h3>
+                        <p>Get the latest MELA insights delivered straight to your inbox. No spam, just solid mentorship wisdom!</p>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Your email address" required>
+                            <button type="submit">Subscribe Now</button>
+                        </form>
+                    </div>
+
+                    <!-- Popular Posts -->
+                    <div class="sidebar-widget">
+                        <h3 class="widget-title">🔥 Trending Now</h3>
+                        <div style="display: flex; flex-direction: column; gap: 15px;">
+                            <div style="padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                <div style="font-size: 12px; color: var(--color-primary); margin-bottom: 5px;">Mentorship</div>
+                                <div style="font-size: 14px; font-weight: 600; line-height: 1.4;">5 Signs Your Mentorship Programme Needs a Tech Upgrade</div>
+                            </div>
+                            <div style="padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                <div style="font-size: 12px; color: var(--color-primary); margin-bottom: 5px;">Compliance</div>
+                                <div style="font-size: 14px; font-weight: 600; line-height: 1.4;">DTI Reporting Made Simple: A Step-by-Step Guide</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 12px; color: var(--color-primary); margin-bottom: 5px;">Leadership</div>
+                                <div style="font-size: 14px; font-weight: 600; line-height: 1.4;">How to Retain Top Talent with Strategic Mentorship</div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        console.log('MELA Blog loaded successfully');
+        console.log('Total blog posts: 6');
+        console.log('Categories: 6');
+
+        // Make entire post cards clickable
+        document.querySelectorAll('.post-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                // Don't trigger if clicking directly on a link
+                if (e.target.tagName !== 'A') {
+                    const link = this.querySelector('.post-title a');
+                    if (link) {
+                        window.location.href = link.href;
+                    }
+                }
+            });
+            // Add visual feedback
+            card.style.cursor = 'pointer';
+        });
+
+        // Make featured post card clickable
+        document.querySelector('.featured-post')?.addEventListener('click', function(e) {
+            if (e.target.tagName !== 'A' && e.target.closest('.read-more-btn') === null) {
+                const link = this.querySelector('.read-more-btn');
+                if (link) {
+                    window.location.href = link.href;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

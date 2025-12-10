@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - DiscoveryMELAOS</title>
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/ai-twin.css">
+    <style>
+        .profile-grid { display: grid; grid-template-columns: 350px 1fr; gap: 24px; }
+        .profile-card { background: white; padding: 32px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); text-align: center; position: sticky; top: 20px; }
+        .profile-avatar-large { width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, #00B5AD, #002B5B); color: white; font-size: 48px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+        .profile-content { background: white; padding: 32px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .section { margin-bottom: 32px; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .info-item { padding: 16px; background: #f9f9f9; border-radius: 8px; }
+        .info-label { font-size: 12px; color: #888; text-transform: uppercase; margin-bottom: 4px; }
+        .info-value { font-size: 16px; color: #333; font-weight: 600; }
+        .achievements-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .achievement-badge { text-align: center; padding: 20px; background: linear-gradient(135deg, #FFF9C4, #FFF3E0); border-radius: 12px; border: 2px solid #FBC02D; }
+        .badge-icon { font-size: 48px; margin-bottom: 8px; }
+        .edit-mode .info-value { border: 1px solid #ddd; padding: 8px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <!-- AI Digital Twin -->
+    <div class="ai-twin-widget" id="aiTwin">
+        <div class="ai-twin-avatar" onclick="toggleAITwin()">
+            <div class="ai-pulse"></div>
+            🤖
+        </div>
+        <div class="ai-twin-chat" id="aiChat" style="display: none;">
+            <div class="ai-twin-header">
+                <span>Discovery AI Assistant</span>
+                <button class="ai-close" onclick="toggleAITwin()">×</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h2>Discovery<span style="color: #00B5AD">MELAOS</span></h2>
+                <p class="sidebar-tagline">Mentor • Educate • Learn • Adapt</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="mentor-dashboard.html"><span>📊</span> Dashboard</a>
+                <a href="messages.html"><span>💬</span> Messages <span class="badge">3</span></a>
+                <a href="scheduler.html"><span>📅</span> Schedule</a>
+                <a href="goals.html"><span>🎯</span> Goals</a>
+                <a href="sessions.html"><span>📝</span> Sessions</a>
+                <a href="knowledge-library.html"><span>📚</span> Knowledge Library</a>
+                <a href="credentials.html"><span>🏆</span> Credentials</a>
+                <a href="cpd-tracker.html"><span>📊</span> CPD Tracker</a>
+                <a href="mela-blog.html"><span>📝</span> MELA Blog</a>
+                <div class="sidebar-divider"></div>
+                <a href="profile.html" class="active"><span>👤</span> Profile</a>
+                <a href="settings.html"><span>⚙️</span> Settings</a>
+                <a href="login.html"><span>🚪</span> Logout</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1>👤 My Profile</h1>
+                <button class="btn btn-primary" onclick="toggleEditMode()" id="editBtn">Edit Profile</button>
+            </div>
+
+            <div class="profile-grid">
+                <!-- Profile Card -->
+                <div class="profile-card">
+                    <div class="profile-avatar-large" id="profileAvatar">JM</div>
+                    <h2 id="profileName">John Mentor</h2>
+                    <p style="color: #666; margin: 8px 0;" id="profileTitle">Senior Business Advisor</p>
+                    <p style="color: #888; font-size: 14px;" id="profileOrg">Discovery Bank</p>
+                    
+                    <div style="margin: 24px 0; padding: 20px; background: #f9f9f9; border-radius: 8px;">
+                        <div style="font-size: 32px; font-weight: 700; color: #00B5AD;" id="credibilityScore">847</div>
+                        <div style="font-size: 12px; color: #888;">Credibility Score</div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 24px; font-weight: 700; color: #00B5AD;" id="totalCredentials">24</div>
+                            <div style="font-size: 11px; color: #888;">Credentials</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 24px; font-weight: 700; color: #00B5AD;" id="cpdHours">38.5</div>
+                            <div style="font-size: 11px; color: #888;">CPD Hours</div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 24px;">
+                        <button class="btn btn-outline btn-block" onclick="window.location.href='my-credentials.html'">View Credentials</button>
+                        <button class="btn btn-outline btn-block" style="margin-top: 8px;" onclick="window.location.href='cpd-tracker.html'">CPD Report</button>
+                    </div>
+                </div>
+
+                <!-- Profile Content -->
+                <div class="profile-content" id="profileContent">
+                    <!-- Personal Information -->
+                    <div class="section">
+                        <div class="section-header">
+                            <h3>Personal Information</h3>
+                        </div>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <div class="info-label">Email</div>
+                                <div class="info-value" contenteditable="false" id="email">john.mentor@discovery.co.za</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Phone</div>
+                                <div class="info-value" contenteditable="false" id="phone">+27 82 123 4567</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Job Title</div>
+                                <div class="info-value" contenteditable="false" id="jobTitle">Senior Business Advisor</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Department</div>
+                                <div class="info-value" contenteditable="false" id="department">Business Development</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Organization</div>
+                                <div class="info-value" contenteditable="false" id="organization">Discovery Bank</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Timezone</div>
+                                <div class="info-value" contenteditable="false" id="timezone">Africa/Johannesburg</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bio -->
+                    <div class="section">
+                        <div class="section-header">
+                            <h3>About Me</h3>
+                        </div>
+                        <div style="padding: 20px; background: #f9f9f9; border-radius: 8px;">
+                            <p contenteditable="false" id="bio" style="margin: 0; line-height: 1.6;">20+ years experience in financial services and business growth. Passionate about developing the next generation of leaders.</p>
+                        </div>
+                    </div>
+
+                    <!-- Achievements -->
+                    <div class="section">
+                        <div class="section-header">
+                            <h3>Achievements & Badges</h3>
+                        </div>
+                        <div class="achievements-grid">
+                            <div class="achievement-badge">
+                                <div class="badge-icon">🏆</div>
+                                <strong>Top Mentor</strong>
+                                <p style="font-size: 12px; color: #666; margin: 4px 0 0 0;">2025</p>
+                            </div>
+                            <div class="achievement-badge">
+                                <div class="badge-icon">⭐</div>
+                                <strong>5-Star Rating</strong>
+                                <p style="font-size: 12px; color: #666; margin: 4px 0 0 0;">10 Reviews</p>
+                            </div>
+                            <div class="achievement-badge">
+                                <div class="badge-icon">📚</div>
+                                <strong>Knowledge Contributor</strong>
+                                <p style="font-size: 12px; color: #666; margin: 4px 0 0 0;">15 Nuggets</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Professional Links -->
+                    <div class="section">
+                        <div class="section-header">
+                            <h3>Professional Links</h3>
+                        </div>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <div class="info-label">LinkedIn</div>
+                                <div class="info-value" contenteditable="false" id="linkedin">linkedin.com/in/johnmentor</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Professional Body</div>
+                                <div class="info-value" contenteditable="false" id="professional">SAICA</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Save/Cancel Buttons (hidden by default) -->
+                    <div id="editActions" style="display: none; margin-top: 24px;">
+                        <button class="btn btn-primary" onclick="saveProfile()">Save Changes</button>
+                        <button class="btn btn-ghost" onclick="cancelEdit()">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/ai-twin.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

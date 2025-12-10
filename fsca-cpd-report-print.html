@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FSCA CPD Report - DiscoveryMELAOS (Print Version)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #00B5AD;
+            --color-secondary: #002B5B;
+            --color-success: #10B981;
+            --color-text: #1F2937;
+            --color-text-light: #6B7280;
+            --color-border: #E5E7EB;
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: white;
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .report-container {
+            width: 100%;
+            background: white;
+        }
+
+        /* Header */
+        .report-header {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, #001A3A 100%);
+            color: white;
+            padding: 40px 50px;
+            position: relative;
+            overflow: hidden;
+            page-break-after: avoid;
+        }
+
+        .report-header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 181, 173, 0.15) 0%, transparent 70%);
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .logo .discovery {
+            color: white;
+        }
+
+        .logo .melaos {
+            color: var(--color-primary);
+        }
+
+        .report-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .report-subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 25px;
+        }
+
+        .fsca-badge {
+            display: inline-block;
+            background: var(--color-primary);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .report-meta {
+            display: flex;
+            gap: 35px;
+            flex-wrap: wrap;
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .report-meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .report-meta-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            opacity: 0.7;
+            letter-spacing: 1px;
+        }
+
+        .report-meta-value {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        /* Report Body */
+        .report-body {
+            padding: 40px 50px;
+        }
+
+        /* Section */
+        .report-section {
+            margin-bottom: 35px;
+            page-break-inside: avoid;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--color-secondary);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--color-primary);
+            page-break-after: avoid;
+        }
+
+        /* Summary Cards */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, #F9FAFB 0%, #F3F4F6 100%);
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid var(--color-border);
+            page-break-inside: avoid;
+        }
+
+        .summary-card-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--color-text-light);
+            margin-bottom: 6px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .summary-card-value {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--color-primary);
+            margin-bottom: 4px;
+            line-height: 1;
+        }
+
+        .summary-card-unit {
+            font-size: 12px;
+            color: var(--color-text-light);
+            font-weight: 500;
+        }
+
+        /* License Info Box */
+        .license-info-box {
+            background: linear-gradient(135deg, #F0FDFC 0%, #E0F7F5 100%);
+            border: 2px solid var(--color-primary);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            page-break-inside: avoid;
+        }
+
+        .license-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .license-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #065F46;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .field-value {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--color-text);
+        }
+
+        /* CPD Breakdown */
+        .breakdown-container {
+            background: white;
+            border: 2px solid var(--color-border);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            page-break-inside: avoid;
+        }
+
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .breakdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .breakdown-info {
+            flex: 1;
+        }
+
+        .breakdown-name {
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--color-text);
+            margin-bottom: 6px;
+        }
+
+        .breakdown-type {
+            font-size: 12px;
+            color: var(--color-text-light);
+        }
+
+        .breakdown-progress {
+            width: 100%;
+            max-width: 250px;
+            height: 8px;
+            background: #E5E7EB;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .breakdown-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-primary), #00D4C9);
+            border-radius: 10px;
+        }
+
+        .breakdown-hours {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--color-secondary);
+            min-width: 90px;
+            text-align: right;
+        }
+
+        /* Activities Table */
+        .activities-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .activities-table thead {
+            background: var(--color-secondary);
+            color: white;
+        }
+
+        .activities-table th {
+            padding: 12px 10px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .activities-table td {
+            padding: 12px 10px;
+            border-bottom: 1px solid var(--color-border);
+            font-size: 13px;
+        }
+
+        .activity-date {
+            font-weight: 600;
+            color: var(--color-text);
+            white-space: nowrap;
+        }
+
+        .activity-title {
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: 3px;
+        }
+
+        .activity-provider {
+            font-size: 11px;
+            color: var(--color-text-light);
+        }
+
+        .activity-type-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 8px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .type-structured {
+            background: #DBEAFE;
+            color: #1E3A8A;
+        }
+
+        .type-unstructured {
+            background: #F3E8FF;
+            color: #6B21A8;
+        }
+
+        .hours-value {
+            font-weight: 700;
+            color: var(--color-primary);
+            font-size: 15px;
+        }
+
+        /* Compliance Statement */
+        .compliance-statement {
+            background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%);
+            border: 2px solid #10B981;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            page-break-inside: avoid;
+        }
+
+        .compliance-statement h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #065F46;
+            margin-bottom: 12px;
+        }
+
+        .compliance-statement p {
+            font-size: 14px;
+            color: #065F46;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        .report-footer {
+            background: var(--color-secondary);
+            color: white;
+            padding: 35px 50px;
+            page-break-before: avoid;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 25px;
+        }
+
+        .footer-section h4 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: var(--color-primary);
+        }
+
+        .footer-section p {
+            font-size: 13px;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+
+        .footer-info {
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.8;
+            opacity: 0.9;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .footer-info a {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Print Instructions */
+        .print-instructions {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--color-primary);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            max-width: 400px;
+        }
+
+        .print-instructions h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .print-instructions ol {
+            margin-left: 20px;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .print-instructions button {
+            background: white;
+            color: var(--color-primary);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        @media print {
+            .print-instructions {
+                display: none !important;
+            }
+
+            body {
+                margin: 0;
+                padding: 0;
+            }
+
+            .report-section,
+            .breakdown-container,
+            .license-info-box,
+            .compliance-statement,
+            .summary-card {
+                page-break-inside: avoid;
+            }
+
+            .activities-table {
+                page-break-inside: auto;
+            }
+
+            .activities-table tr {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Print Instructions -->
+    <div class="print-instructions">
+        <h3>📥 Save as PDF Instructions:</h3>
+        <ol>
+            <li>Press <strong>Ctrl+P</strong> (Windows) or <strong>Cmd+P</strong> (Mac)</li>
+            <li>Select <strong>"Save as PDF"</strong> as destination</li>
+            <li>Set margins to <strong>"Default"</strong></li>
+            <li>✅ Enable <strong>"Background graphics: ON"</strong></li>
+            <li>Click <strong>Save</strong></li>
+            <li>Filename: <strong>FSCA-CPD-Report-[Name]-2025-2026.pdf</strong></li>
+        </ol>
+        <button onclick="window.print()">🖨️ Print / Save as PDF</button>
+    </div>
+
+    <div class="report-container">
+        <!-- Header -->
+        <div class="report-header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="discovery">Discovery</span><span class="melaos">MELAOS</span>
+                </div>
+                
+                <div class="fsca-badge">🏛️ FSCA REGULATED</div>
+                
+                <div class="report-title">Continuing Professional Development Report</div>
+                <div class="report-subtitle">Financial Sector Conduct Authority (FSCA) Compliance</div>
+                
+                <div class="report-meta">
+                    <div class="report-meta-item">
+                        <div class="report-meta-label">Professional Name</div>
+                        <div class="report-meta-value" id="professionalName">Sarah Khumalo, CA(SA)</div>
+                    </div>
+                    <div class="report-meta-item">
+                        <div class="report-meta-label">FSP Number</div>
+                        <div class="report-meta-value" id="fspNumber">FSP45678</div>
+                    </div>
+                    <div class="report-meta-item">
+                        <div class="report-meta-label">CPD Cycle</div>
+                        <div class="report-meta-value" id="cpdCycle">1 June 2025 - 31 May 2026</div>
+                    </div>
+                    <div class="report-meta-item">
+                        <div class="report-meta-label">Report Generated</div>
+                        <div class="report-meta-value" id="generatedDate">6 Dec 2025</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Report Body -->
+        <div class="report-body">
+            <!-- Compliance Summary -->
+            <section class="report-section">
+                <h2 class="section-title">FSCA CPD Compliance Summary</h2>
+                
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <div class="summary-card-label">Total CPD Hours</div>
+                        <div class="summary-card-value" id="totalHours">18.5</div>
+                        <div class="summary-card-unit">of 20 hours required</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-card-label">Structured Activities</div>
+                        <div class="summary-card-value" id="structuredHours">12.0</div>
+                        <div class="summary-card-unit">Formal training</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-card-label">Unstructured Learning</div>
+                        <div class="summary-card-value" id="unstructuredHours">6.5</div>
+                        <div class="summary-card-unit">Self-directed</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-card-label">Compliance Status</div>
+                        <div class="summary-card-value">92.5%</div>
+                        <div class="summary-card-unit">On Track</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- License Information -->
+            <section class="report-section">
+                <h2 class="section-title">FSCA License & Registration Details</h2>
+                
+                <div class="license-info-box">
+                    <div class="license-grid">
+                        <div class="license-field">
+                            <div class="field-label">FSCA Role</div>
+                            <div class="field-value" id="fscaRole">Financial Service Provider (FSP)</div>
+                        </div>
+                        <div class="license-field">
+                            <div class="field-label">License Category</div>
+                            <div class="field-value" id="licenseCategory">Category I - Long-term Insurance</div>
+                        </div>
+                        <div class="license-field">
+                            <div class="field-label">Professional Body</div>
+                            <div class="field-value" id="professionalBody">SAICA</div>
+                        </div>
+                        <div class="license-field">
+                            <div class="field-label">Annual Requirement</div>
+                            <div class="field-value" id="cpdRequirement">20 hours</div>
+                        </div>
+                        <div class="license-field">
+                            <div class="field-label">Organization</div>
+                            <div class="field-value">Discovery Bank, South Africa</div>
+                        </div>
+                        <div class="license-field">
+                            <div class="field-label">Compliance Period</div>
+                            <div class="field-value">June 2025 - May 2026</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CPD Hours Breakdown by Category -->
+            <section class="report-section">
+                <h2 class="section-title">CPD Hours by Category</h2>
+                
+                <div class="breakdown-container">
+                    <div class="breakdown-item">
+                        <div class="breakdown-info">
+                            <div class="breakdown-name">Ethics & Professionalism</div>
+                            <div class="breakdown-type">Regulatory compliance, professional conduct</div>
+                            <div class="breakdown-progress">
+                                <div class="breakdown-progress-fill" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="breakdown-hours">4.5 hrs</div>
+                    </div>
+                    
+                    <div class="breakdown-item">
+                        <div class="breakdown-info">
+                            <div class="breakdown-name">Technical & Professional Skills</div>
+                            <div class="breakdown-type">Product knowledge, technical competency</div>
+                            <div class="breakdown-progress">
+                                <div class="breakdown-progress-fill" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div class="breakdown-hours">8.0 hrs</div>
+                    </div>
+                    
+                    <div class="breakdown-item">
+                        <div class="breakdown-info">
+                            <div class="breakdown-name">Legislative & Regulatory</div>
+                            <div class="breakdown-type">FSCA regulations, financial laws</div>
+                            <div class="breakdown-progress">
+                                <div class="breakdown-progress-fill" style="width: 70%"></div>
+                            </div>
+                        </div>
+                        <div class="breakdown-hours">3.5 hrs</div>
+                    </div>
+                    
+                    <div class="breakdown-item">
+                        <div class="breakdown-info">
+                            <div class="breakdown-name">Client Service & Communication</div>
+                            <div class="breakdown-type">Customer relationships, communication skills</div>
+                            <div class="breakdown-progress">
+                                <div class="breakdown-progress-fill" style="width: 50%"></div>
+                            </div>
+                        </div>
+                        <div class="breakdown-hours">2.5 hrs</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Detailed Activity Log -->
+            <section class="report-section">
+                <h2 class="section-title">Detailed CPD Activity Log</h2>
+                
+                <table class="activities-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Activity & Provider</th>
+                            <th>Type</th>
+                            <th>Category</th>
+                            <th>Hours</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activitiesTableBody">
+                        <tr>
+                            <td class="activity-date">15 Jan 2026</td>
+                            <td>
+                                <div class="activity-title">Advanced Financial Modeling</div>
+                                <div class="activity-provider">Discovery Academy (FSCA Accredited)</div>
+                            </td>
+                            <td><span class="activity-type-badge type-structured">Structured</span></td>
+                            <td>Technical Skills</td>
+                            <td><span class="hours-value">8.0</span></td>
+                        </tr>
+                        <tr>
+                            <td class="activity-date">20 Nov 2025</td>
+                            <td>
+                                <div class="activity-title">FSCA Regulatory Updates Workshop</div>
+                                <div class="activity-provider">Financial Planning Institute</div>
+                            </td>
+                            <td><span class="activity-type-badge type-structured">Structured</span></td>
+                            <td>Legislative</td>
+                            <td><span class="hours-value">3.5</span></td>
+                        </tr>
+                        <tr>
+                            <td class="activity-date">15 Oct 2025</td>
+                            <td>
+                                <div class="activity-title">Ethics in Financial Services Summit</div>
+                                <div class="activity-provider">SAICA</div>
+                            </td>
+                            <td><span class="activity-type-badge type-structured">Structured</span></td>
+                            <td>Ethics</td>
+                            <td><span class="hours-value">4.5</span></td>
+                        </tr>
+                        <tr>
+                            <td class="activity-date">10 Sep 2025</td>
+                            <td>
+                                <div class="activity-title">Self-Study: FAIS Act Amendments</div>
+                                <div class="activity-provider">Self-directed learning</div>
+                            </td>
+                            <td><span class="activity-type-badge type-unstructured">Unstructured</span></td>
+                            <td>Legislative</td>
+                            <td><span class="hours-value">2.5</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Compliance Statement -->
+            <div class="compliance-statement">
+                <h3>✅ FSCA Compliance Declaration</h3>
+                <p>
+                    <strong>I, <span id="declarationName">Sarah Khumalo</span>, FSP Number <span id="declarationFSP">FSP45678</span>, hereby declare that:</strong>
+                </p>
+                <p style="margin-top: 15px;">
+                    • All CPD activities listed in this report were completed during the compliance period (1 June 2025 - 31 May 2026).<br>
+                    • All activities meet the FSCA requirements for Continuing Professional Development as outlined in Board Notice 194 of 2017.<br>
+                    • Evidence of completion for all structured activities is available upon request.<br>
+                    • This report is accurate and complete to the best of my knowledge.<br>
+                    • All activities are blockchain-verified through the DiscoveryMELAOS platform for tamper-proof authenticity.
+                </p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="report-footer">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>📋 FSCA Compliance Framework</h4>
+                    <p>
+                        This CPD report complies with the Financial Sector Conduct Authority (FSCA) requirements as outlined in Board Notice 194 of 2017. 
+                        All activities contribute to maintaining professional competence in accordance with the Fit & Proper requirements for Financial Service Providers.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>🔗 Blockchain Verification</h4>
+                    <p>
+                        All CPD activities in this report are blockchain-verified through the DiscoveryMELAOS platform, providing tamper-proof evidence 
+                        of professional development. Each activity is linked to a unique blockchain transaction hash for independent verification.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="footer-info">
+                <p><strong>Discovery<span style="color: #00B5AD;">MELAOS</span></strong> - Professional Development Platform</p>
+                <p>Report generated on <span id="footerDate">6 December 2025</span></p>
+                <p>© 2026 ZuZa Ventures. All rights reserved.</p>
+                <p>For verification: <a href="mailto:hilton@zuzaventures.com">hilton@zuzaventures.com</a> | +27 72 900 7001</p>
+                <p><a href="https://www.zuzaventures.co.za/discoverymelaos">www.zuzaventures.co.za/discoverymelaos</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load report data
+        document.addEventListener('DOMContentLoaded', function() {
+            loadReportData();
+        });
+
+        function loadReportData() {
+            const reportDataStr = sessionStorage.getItem('fscaReportData');
+            
+            if (!reportDataStr) {
+                console.log('✅ FSCA CPD Report loaded with default data - Print-ready version');
+                setCurrentDate();
+                return;
+            }
+
+            try {
+                const reportData = JSON.parse(reportDataStr);
+                
+                // Update header info
+                if (reportData.professionalName) {
+                    document.getElementById('professionalName').textContent = reportData.professionalName;
+                    document.getElementById('declarationName').textContent = reportData.professionalName;
+                }
+                if (reportData.fspNumber) {
+                    document.getElementById('fspNumber').textContent = reportData.fspNumber;
+                    document.getElementById('declarationFSP').textContent = reportData.fspNumber;
+                }
+                if (reportData.fscaRole) {
+                    document.getElementById('fscaRole').textContent = reportData.fscaRole;
+                }
+                if (reportData.licenseCategory) {
+                    document.getElementById('licenseCategory').textContent = reportData.licenseCategory;
+                }
+                if (reportData.professionalBody) {
+                    document.getElementById('professionalBody').textContent = reportData.professionalBody;
+                }
+                if (reportData.cpdCycle) {
+                    document.getElementById('cpdCycle').textContent = reportData.cpdCycle;
+                }
+                
+                // Update summary
+                if (reportData.completedHours) {
+                    document.getElementById('totalHours').textContent = reportData.completedHours;
+                }
+                if (reportData.structuredHours) {
+                    document.getElementById('structuredHours').textContent = reportData.structuredHours;
+                }
+                if (reportData.unstructuredHours) {
+                    document.getElementById('unstructuredHours').textContent = reportData.unstructuredHours;
+                }
+                
+                setCurrentDate();
+                console.log('✅ FSCA CPD Report loaded with custom data - Print-ready version');
+                
+            } catch (error) {
+                console.error('Error parsing report data:', error);
+                setCurrentDate();
+            }
+        }
+
+        function setCurrentDate() {
+            const now = new Date();
+            const options = { day: 'numeric', month: 'short', year: 'numeric' };
+            const dateStr = now.toLocaleDateString('en-ZA', options);
+            document.getElementById('generatedDate').textContent = dateStr;
+            
+            const longOptions = { day: 'numeric', month: 'long', year: 'numeric' };
+            const longDateStr = now.toLocaleDateString('en-ZA', longOptions);
+            document.getElementById('footerDate').textContent = longDateStr;
+        }
+    </script>
+</body>
+</html>

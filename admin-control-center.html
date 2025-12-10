@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Control Center - DiscoveryMELAOS</title>
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <style>
+        .control-center {
+            padding: 30px;
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        .control-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #E5E7EB;
+        }
+
+        .control-title {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--color-secondary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .control-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: white;
+            border: 2px solid #E5E7EB;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--color-text);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--color-primary);
+            background: #F0FDFC;
+        }
+
+        .tab-btn.active {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+
+        .tab-badge {
+            padding: 2px 8px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .tab-btn.active .tab-badge {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Alert Banners */
+        .alert-banner {
+            padding: 20px 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 600;
+        }
+
+        .alert-info {
+            background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%);
+            border: 2px solid #3B82F6;
+            color: #1E3A8A;
+        }
+
+        .alert-warning {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border: 2px solid #F59E0B;
+            color: #92400E;
+        }
+
+        .alert-icon {
+            font-size: 28px;
+        }
+
+        /* Management Cards */
+        .management-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .management-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border: 2px solid #E5E7EB;
+            transition: all 0.3s ease;
+        }
+
+        .management-card:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0, 181, 173, 0.2);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #F3F4F6;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--color-secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        .card-badge.success {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .card-badge.warning {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        /* Data Tables */
+        .data-table-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .table-header {
+            padding: 20px 25px;
+            background: #F9FAFB;
+            border-bottom: 2px solid #E5E7EB;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--color-secondary);
+        }
+
+        .table-filters {
+            display: flex;
+            gap: 10px;
+        }
+
+        .filter-input {
+            padding: 8px 15px;
+            border: 1px solid #E5E7EB;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .filter-select {
+            padding: 8px 15px;
+            border: 1px solid #E5E7EB;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            background: white;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            background: #F9FAFB;
+            padding: 15px 20px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--color-text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .data-table td {
+            padding: 20px;
+            border-bottom: 1px solid #F3F4F6;
+            font-size: 14px;
+        }
+
+        .data-table tr:hover {
+            background: #F9FAFB;
+        }
+
+        .user-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--color-primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: var(--color-secondary);
+            margin-bottom: 2px;
+        }
+
+        .user-meta {
+            font-size: 12px;
+            color: var(--color-text-light);
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .status-pending {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .status-approved {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .status-rejected {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        .status-active {
+            background: #DBEAFE;
+            color: #1E40AF;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .action-btn.approve {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .action-btn.approve:hover {
+            background: #10B981;
+            color: white;
+        }
+
+        .action-btn.reject {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        .action-btn.reject:hover {
+            background: #EF4444;
+            color: white;
+        }
+
+        .action-btn.view {
+            background: #DBEAFE;
+            color: #1E40AF;
+        }
+
+        .action-btn.view:hover {
+            background: #3B82F6;
+            color: white;
+        }
+
+        .action-btn.edit {
+            background: #E5E7EB;
+            color: #374151;
+        }
+
+        .action-btn.edit:hover {
+            background: #6B7280;
+            color: white;
+        }
+
+        /* Export Panel */
+        .export-panel {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .export-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--color-secondary);
+            margin-bottom: 20px;
+        }
+
+        .export-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .export-btn {
+            padding: 15px 20px;
+            background: white;
+            border: 2px solid #E5E7EB;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .export-btn:hover {
+            border-color: var(--color-primary);
+            background: #F0FDFC;
+        }
+
+        .export-icon {
+            font-size: 24px;
+        }
+
+        /* Stats Grid */
+        .stats-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border: 2px solid #E5E7EB;
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stat-icon {
+            font-size: 32px;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--color-secondary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--color-text-light);
+            font-weight: 600;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-secondary);
+        }
+
+        .modal-close {
+            font-size: 32px;
+            cursor: pointer;
+            color: var(--color-text-light);
+        }
+
+        .modal-body {
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-secondary);
+            margin-bottom: 8px;
+        }
+
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #E5E7EB;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .control-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .tab-nav {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+            }
+
+            .management-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .export-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h1>Discovery<span style="color: var(--color-primary)">MELAOS</span></h1>
+                <p class="sidebar-tagline">Admin Control Center</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="admin-dashboard.html" class="nav-item">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a href="admin-control-center.html" class="nav-item active">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-text">Control Center</span>
+                    <span class="badge">12</span>
+                </a>
+                <a href="ai-token-management-v3.html" class="nav-item">
+                    <span class="nav-icon">🤖</span>
+                    <span class="nav-text">AI Analytics</span>
+                </a>
+                <a href="admin-bbee-report.html" class="nav-item">
+                    <span class="nav-icon">📈</span>
+                    <span class="nav-text">B-BBEE Reports</span>
+                </a>
+                <a href="credentials.html" class="nav-item">
+                    <span class="nav-icon">🏆</span>
+                    <span class="nav-text">Credentials</span>
+                </a>
+                <a href="knowledge-library.html" class="nav-item">
+                    <span class="nav-icon">💡</span>
+                    <span class="nav-text">Knowledge Library</span>
+                </a>
+                <a href="cpd-tracker.html" class="nav-item">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">CPD Tracker</span>
+                </a>
+                <a href="mela-blog.html" class="nav-item">
+                    <span class="nav-icon">📝</span>
+                    <span class="nav-text">MELA Blog</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-text">Profile</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-text">Settings</span>
+                </a>
+                <a href="login.html" class="nav-item">
+                    <span class="nav-icon">🚪</span>
+                    <span class="nav-text">Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="control-center">
+                <!-- Header -->
+                <div class="control-header">
+                    <div>
+                        <h1 class="control-title">
+                            <span>⚙️</span>
+                            <span>Admin Control Center</span>
+                        </h1>
+                        <p style="color: var(--color-text-light); margin-top: 5px;">
+                            Full platform management & oversight
+                        </p>
+                    </div>
+                    <div class="control-actions">
+                        <button class="btn btn-outline" onclick="showExportPanel()">
+                            📥 Export Reports
+                        </button>
+                        <button class="btn btn-primary" onclick="refreshAllData()">
+                            🔄 Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tab Navigation -->
+                <div class="tab-nav">
+                    <button class="tab-btn active" onclick="switchTab('approvals')">
+                        ⏳ Pending Approvals <span class="tab-badge">12</span>
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('users')">
+                        👥 User Management <span class="tab-badge">178</span>
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('content')">
+                        📝 Content Management <span class="tab-badge">8</span>
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('profiles')">
+                        🔍 User Profiles
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('metrics')">
+                        📊 Platform Metrics
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('reports')">
+                        📄 Reports & Export
+                    </button>
+                </div>
+
+                <!-- APPROVALS TAB -->
+                <div id="approvalsTab" class="tab-content active">
+                    <div class="alert-banner alert-warning">
+                        <div class="alert-icon">⚠️</div>
+                        <div>
+                            <strong>12 items require your attention:</strong> 5 mentor applications, 3 knowledge nuggets, 2 blog posts, and 2 credential requests pending approval.
+                        </div>
+                    </div>
+
+                    <div class="management-grid">
+                        <div class="management-card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <span>👨‍🏫</span>
+                                    <span>Mentor Applications</span>
+                                </div>
+                                <div class="card-badge">5 pending</div>
+                            </div>
+                            <p style="color: var(--color-text-light); margin-bottom: 15px;">
+                                New mentor applications awaiting approval
+                            </p>
+                            <button class="btn btn-primary" style="width: 100%;" onclick="viewMentorApprovals()">
+                                Review Applications →
+                            </button>
+                        </div>
+
+                        <div class="management-card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <span>💡</span>
+                                    <span>Knowledge Nuggets</span>
+                                </div>
+                                <div class="card-badge">3 pending</div>
+                            </div>
+                            <p style="color: var(--color-text-light); margin-bottom: 15px;">
+                                AI-generated content pending review
+                            </p>
+                            <button class="btn btn-primary" style="width: 100%;" onclick="viewNuggetApprovals()">
+                                Review Nuggets →
+                            </button>
+                        </div>
+
+                        <div class="management-card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <span>📝</span>
+                                    <span>Blog Posts</span>
+                                </div>
+                                <div class="card-badge">2 pending</div>
+                            </div>
+                            <p style="color: var(--color-text-light); margin-bottom: 15px;">
+                                MELA Blog posts awaiting publication
+                            </p>
+                            <button class="btn btn-primary" style="width: 100%;" onclick="viewBlogApprovals()">
+                                Review Posts →
+                            </button>
+                        </div>
+
+                        <div class="management-card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <span>🏆</span>
+                                    <span>Credentials</span>
+                                </div>
+                                <div class="card-badge">2 pending</div>
+                            </div>
+                            <p style="color: var(--color-text-light); margin-bottom: 15px;">
+                                Peer credentials pending verification
+                            </p>
+                            <button class="btn btn-primary" style="width: 100%;" onclick="viewCredentialApprovals()">
+                                Review Credentials →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mentor Applications Table -->
+                    <div class="data-table-container">
+                        <div class="table-header">
+                            <h3 class="table-title">👨‍🏫 Pending Mentor Applications</h3>
+                            <div class="table-filters">
+                                <input type="text" class="filter-input" placeholder="Search applicants..." onkeyup="filterTable(this, 'mentorApprovalsTable')">
+                            </div>
+                        </div>
+                        <table class="data-table" id="mentorApprovalsTable">
+                            <thead>
+                                <tr>
+                                    <th>Applicant</th>
+                                    <th>Experience</th>
+                                    <th>Specialization</th>
+                                    <th>Applied</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- USERS TAB -->
+                <div id="usersTab" class="tab-content">
+                    <div class="alert-banner alert-info">
+                        <div class="alert-icon">👥</div>
+                        <div>
+                            <strong>178 active users:</strong> 50 mentors, 120 mentees, 8 admin. Real-time access to profiles, activity, and engagement metrics.
+                        </div>
+                    </div>
+
+                    <div class="stats-overview">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon">👨‍🏫</div>
+                            </div>
+                            <div class="stat-value">50</div>
+                            <div class="stat-label">Active Mentors</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon">🎓</div>
+                            </div>
+                            <div class="stat-value">120</div>
+                            <div class="stat-label">Active Mentees</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon">⚙️</div>
+                            </div>
+                            <div class="stat-value">8</div>
+                            <div class="stat-label">Admin Users</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon">🔗</div>
+                            </div>
+                            <div class="stat-value">87</div>
+                            <div class="stat-label">Active Relationships</div>
+                        </div>
+                    </div>
+
+                    <!-- User Management Table -->
+                    <div class="data-table-container">
+                        <div class="table-header">
+                            <h3 class="table-title">👥 All Platform Users</h3>
+                            <div class="table-filters">
+                                <input type="text" class="filter-input" placeholder="Search users..." onkeyup="filterTable(this, 'usersTable')">
+                                <select class="filter-select" onchange="filterUsersByRole(this.value)">
+                                    <option value="all">All Roles</option>
+                                    <option value="mentor">Mentors</option>
+                                    <option value="mentee">Mentees</option>
+                                    <option value="admin">Admin</option>
+                                </select>
+                            </div>
+                        </div>
+                        <table class="data-table" id="usersTable">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Role</th>
+                                    <th>Last Active</th>
+                                    <th>Engagement</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- CONTENT MANAGEMENT TAB -->
+                <div id="contentTab" class="tab-content">
+                    <div class="alert-banner alert-info">
+                        <div class="alert-icon">📝</div>
+                        <div>
+                            <strong>Content Overview:</strong> Manage knowledge nuggets, blog posts, and all platform content from one place.
+                        </div>
+                    </div>
+
+                    <div class="management-grid">
+                        <div class="management-card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <span>💡</span>
+                                    <span>Knowledge Nuggets</span>
+                                </div>
+                                <div class="card-badge success">247 total</div>
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <div style="font-size: 24px; font-weight: 700; color: var(--color-secondary);">3</div>
+                                <div style="font-size: 13px; color: var(--color-text-light);">Pending approval</div>
+                            </div>
+                            <button class="btn btn-primary" style="width: 100%;" onclick="manageNuggets()">
+                                Manage Nuggets →
+                            </button>
+                        </div>
+
+                        <div class="management-card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <span>📝</span>
+                                    <span>Blog Posts</span>
+                                </div>
+                                <div class="card-badge success">6 published</div>
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <div style="font-size: 24px; font-weight: 700; color: var(--color-secondary);">2</div>
+                                <div style="font-size: 13px; color: var(--color-text-light);">Pending publication</div>
+                            </div>
+                            <button class="btn btn-primary" style="width: 100%;" onclick="manageBlog()">
+                                Manage Blog →
+                            </button>
+                        </div>
+
+                        <div class="management-card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <span>🏆</span>
+                                    <span>Credentials</span>
+                                </div>
+                                <div class="card-badge success">124 issued</div>
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <div style="font-size: 24px; font-weight: 700; color: var(--color-secondary);">2</div>
+                                <div style="font-size: 13px; color: var(--color-text-light);">Pending verification</div>
+                            </div>
+                            <button class="btn btn-primary" style="width: 100%;" onclick="manageCredentials()">
+                                Manage Credentials →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Knowledge Nuggets Table -->
+                    <div class="data-table-container">
+                        <div class="table-header">
+                            <h3 class="table-title">💡 Knowledge Nuggets - Pending Approval</h3>
+                            <button class="btn btn-primary" onclick="showCreateNuggetModal()">+ Add Nugget</button>
+                        </div>
+                        <table class="data-table" id="nuggetsTable">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Author</th>
+                                    <th>Category</th>
+                                    <th>Created</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- USER PROFILES TAB -->
+                <div id="profilesTab" class="tab-content">
+                    <div class="alert-banner alert-info">
+                        <div class="alert-icon">🔍</div>
+                        <div>
+                            <strong>Real-time access to user profiles:</strong> View detailed information, activity history, and engagement metrics for any user.
+                        </div>
+                    </div>
+
+                    <div class="data-table-container">
+                        <div class="table-header">
+                            <h3 class="table-title">🔍 User Profile Browser</h3>
+                            <div class="table-filters">
+                                <input type="text" class="filter-input" placeholder="Search by name or email..." onkeyup="filterTable(this, 'profilesTable')">
+                                <select class="filter-select" onchange="filterProfilesByActivity(this.value)">
+                                    <option value="all">All Activity Levels</option>
+                                    <option value="high">High (>100 actions)</option>
+                                    <option value="medium">Medium (50-100)</option>
+                                    <option value="low">Low (<50)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <table class="data-table" id="profilesTable">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Role</th>
+                                    <th>Activity Score</th>
+                                    <th>AI Requests</th>
+                                    <th>Last Login</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- METRICS TAB -->
+                <div id="metricsTab" class="tab-content">
+                    <div class="alert-banner alert-info">
+                        <div class="alert-icon">📊</div>
+                        <div>
+                            <strong>Comprehensive platform metrics:</strong> Real-time analytics across all features, users, and engagement levels.
+                        </div>
+                    </div>
+
+                    <div class="stats-overview">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon">💬</div>
+                            </div>
+                            <div class="stat-value">1,247</div>
+                            <div class="stat-label">Total Messages</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon">📅</div>
+                            </div>
+                            <div class="stat-value">342</div>
+                            <div class="stat-label">Sessions Completed</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon">🎯</div>
+                            </div>
+                            <div class="stat-value">567</div>
+                            <div class="stat-label">Active Goals</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon">🏆</div>
+                            </div>
+                            <div class="stat-value">124</div>
+                            <div class="stat-label">Credentials Issued</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon">💡</div>
+                            </div>
+                            <div class="stat-value">247</div>
+                            <div class="stat-label">Knowledge Nuggets</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon">🤖</div>
+                            </div>
+                            <div class="stat-value">4,682</div>
+                            <div class="stat-label">AI Requests</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon">⏱️</div>
+                            </div>
+                            <div class="stat-value">1,456</div>
+                            <div class="stat-label">CPD Hours</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon">📊</div>
+                            </div>
+                            <div class="stat-value">92%</div>
+                            <div class="stat-label">Engagement Rate</div>
+                        </div>
+                    </div>
+
+                    <div class="management-grid">
+                        <div class="management-card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <span>📈</span>
+                                    <span>Engagement Metrics</span>
+                                </div>
+                            </div>
+                            <p style="color: var(--color-text-light); margin-bottom: 15px;">
+                                User engagement and platform activity trends
+                            </p>
+                            <button class="btn btn-primary" style="width: 100%;" onclick="viewEngagementMetrics()">
+                                View Full Report →
+                            </button>
+                        </div>
+
+                        <div class="management-card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <span>💰</span>
+                                    <span>Cost Analytics</span>
+                                </div>
+                            </div>
+                            <p style="color: var(--color-text-light); margin-bottom: 15px;">
+                                AI token usage and platform costs
+                            </p>
+                            <button class="btn btn-primary" style="width: 100%;" onclick="window.location.href='ai-token-management-v3.html'">
+                                View AI Analytics →
+                            </button>
+                        </div>
+
+                        <div class="management-card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <span>📊</span>
+                                    <span>B-BBEE Compliance</span>
+                                </div>
+                            </div>
+                            <p style="color: var(--color-text-light); margin-bottom: 15px;">
+                                Skills development and compliance reporting
+                            </p>
+                            <button class="btn btn-primary" style="width: 100%;" onclick="window.location.href='admin-bbee-report.html'">
+                                View B-BBEE Report →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- REPORTS TAB -->
+                <div id="reportsTab" class="tab-content">
+                    <div class="alert-banner alert-info">
+                        <div class="alert-icon">📄</div>
+                        <div>
+                            <strong>Export any report in multiple formats:</strong> CSV, Excel, PDF, or Word - all with one-click export.
+                        </div>
+                    </div>
+
+                    <div class="export-panel">
+                        <h2 class="export-title">📥 Export Platform Reports</h2>
+                        <p style="color: var(--color-text-light); margin-bottom: 25px;">
+                            Select a report type and format to generate your export:
+                        </p>
+
+                        <div class="export-options">
+                            <button class="export-btn" onclick="exportReport('users', 'csv')">
+                                <span class="export-icon">📊</span>
+                                <div>
+                                    <div style="font-weight: 700;">User Report</div>
+                                    <div style="font-size: 12px; color: var(--color-text-light);">CSV Format</div>
+                                </div>
+                            </button>
+
+                            <button class="export-btn" onclick="exportReport('users', 'xlsx')">
+                                <span class="export-icon">📗</span>
+                                <div>
+                                    <div style="font-weight: 700;">User Report</div>
+                                    <div style="font-size: 12px; color: var(--color-text-light);">Excel Format</div>
+                                </div>
+                            </button>
+
+                            <button class="export-btn" onclick="exportReport('users', 'pdf')">
+                                <span class="export-icon">📕</span>
+                                <div>
+                                    <div style="font-weight: 700;">User Report</div>
+                                    <div style="font-size: 12px; color: var(--color-text-light);">PDF Format</div>
+                                </div>
+                            </button>
+
+                            <button class="export-btn" onclick="exportReport('engagement', 'csv')">
+                                <span class="export-icon">📊</span>
+                                <div>
+                                    <div style="font-weight: 700;">Engagement Report</div>
+                                    <div style="font-size: 12px; color: var(--color-text-light);">CSV Format</div>
+                                </div>
+                            </button>
+
+                            <button class="export-btn" onclick="exportReport('ai-usage', 'csv')">
+                                <span class="export-icon">🤖</span>
+                                <div>
+                                    <div style="font-weight: 700;">AI Usage Report</div>
+                                    <div style="font-size: 12px; color: var(--color-text-light);">CSV Format</div>
+                                </div>
+                            </button>
+
+                            <button class="export-btn" onclick="exportReport('bbee', 'pdf')">
+                                <span class="export-icon">📈</span>
+                                <div>
+                                    <div style="font-weight: 700;">B-BBEE Report</div>
+                                    <div style="font-size: 12px; color: var(--color-text-light);">PDF Format</div>
+                                </div>
+                            </button>
+
+                            <button class="export-btn" onclick="exportReport('cpd', 'xlsx')">
+                                <span class="export-icon">📊</span>
+                                <div>
+                                    <div style="font-weight: 700;">CPD Report</div>
+                                    <div style="font-size: 12px; color: var(--color-text-light);">Excel Format</div>
+                                </div>
+                            </button>
+
+                            <button class="export-btn" onclick="exportReport('comprehensive', 'pdf')">
+                                <span class="export-icon">📚</span>
+                                <div>
+                                    <div style="font-weight: 700;">Full Platform Report</div>
+                                    <div style="font-size: 12px; color: var(--color-text-light);">PDF Format</div>
+                                </div>
+                            </button>
+                        </div>
+
+                        <div style="margin-top: 25px; padding-top: 25px; border-top: 2px solid #E5E7EB;">
+                            <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 15px;">🎨 Custom Report Builder</h3>
+                            <p style="color: var(--color-text-light); margin-bottom: 15px;">
+                                Create a custom report with specific data points and date ranges
+                            </p>
+                            <button class="btn btn-primary" onclick="showCustomReportBuilder()">
+                                Build Custom Report →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- User Profile Modal -->
+    <div id="userProfileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">User Profile Details</h2>
+                <span class="modal-close" onclick="closeModal('userProfileModal')">&times;</span>
+            </div>
+            <div class="modal-body" id="userProfileContent">
+                <!-- Populated by JS -->
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeModal('userProfileModal')">Close</button>
+                <button class="btn btn-primary" onclick="editUserProfile()">Edit Profile</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Approval Modal -->
+    <div id="approvalModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="approvalModalTitle">Review Item</h2>
+                <span class="modal-close" onclick="closeModal('approvalModal')">&times;</span>
+            </div>
+            <div class="modal-body" id="approvalModalContent">
+                <!-- Populated by JS -->
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeModal('approvalModal')">Cancel</button>
+                <button class="btn" style="background: #FEE2E2; color: #991B1B;" onclick="rejectItem()">Reject</button>
+                <button class="btn btn-primary" onclick="approveItem()">Approve</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin-control-center.js"></script>
+</body>
+</html>

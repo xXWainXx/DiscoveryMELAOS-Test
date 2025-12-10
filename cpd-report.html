@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPD Report - DiscoveryMELAOS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #00B5AD;
+            --color-secondary: #002B5B;
+            --color-success: #10B981;
+            --color-text: #1F2937;
+            --color-text-light: #6B7280;
+            --color-border: #E5E7EB;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--color-text);
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .report-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .report-container {
+                max-width: 100%;
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .action-buttons {
+                display: none !important;
+            }
+            
+            .page-break {
+                page-break-after: always;
+            }
+        }
+
+        /* Header */
+        .report-header {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, #001A3A 100%);
+            color: white;
+            padding: 50px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .report-header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 181, 173, 0.15) 0%, transparent 70%);
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            font-size: 36px;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .logo .discovery {
+            color: white;
+        }
+
+        .logo .melaos {
+            color: var(--color-primary);
+        }
+
+        .report-title {
+            font-size: 28px;
+            font-weight: 300;
+            opacity: 0.95;
+            margin-bottom: 30px;
+        }
+
+        .report-meta {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .report-meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .report-meta-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            opacity: 0.7;
+            letter-spacing: 1px;
+        }
+
+        .report-meta-value {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            padding: 30px 60px;
+            background: #F9FAFB;
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-primary), #00A39A);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 181, 173, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 181, 173, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--color-secondary);
+            border: 2px solid var(--color-border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        /* Report Body */
+        .report-body {
+            padding: 50px 60px;
+        }
+
+        /* Summary Section */
+        .summary-section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-secondary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--color-primary);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, #F9FAFB 0%, #F3F4F6 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid var(--color-border);
+            transition: all 0.3s ease;
+        }
+
+        .summary-card:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 181, 173, 0.15);
+        }
+
+        .summary-card-label {
+            font-size: 13px;
+            text-transform: uppercase;
+            color: var(--color-text-light);
+            margin-bottom: 8px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .summary-card-value {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--color-primary);
+            margin-bottom: 5px;
+        }
+
+        .summary-card-unit {
+            font-size: 14px;
+            color: var(--color-text-light);
+            font-weight: 500;
+        }
+
+        /* Category Breakdown */
+        .category-breakdown {
+            background: white;
+            border: 2px solid var(--color-border);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .category-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .category-item:last-child {
+            border-bottom: none;
+        }
+
+        .category-info {
+            flex: 1;
+        }
+
+        .category-name {
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--color-text);
+            margin-bottom: 8px;
+        }
+
+        .category-progress {
+            width: 100%;
+            max-width: 300px;
+            height: 8px;
+            background: #E5E7EB;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .category-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-primary), #00D4C9);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .category-hours {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-secondary);
+            min-width: 100px;
+            text-align: right;
+        }
+
+        /* Activities Table */
+        .activities-section {
+            margin-top: 50px;
+        }
+
+        .activities-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid var(--color-border);
+        }
+
+        .activities-table thead {
+            background: linear-gradient(135deg, var(--color-secondary), #001A3A);
+            color: white;
+        }
+
+        .activities-table th {
+            padding: 18px 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .activities-table td {
+            padding: 20px 15px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .activities-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .activities-table tbody tr:hover {
+            background: #F9FAFB;
+        }
+
+        .activity-title {
+            font-weight: 600;
+            color: var(--color-secondary);
+            margin-bottom: 5px;
+        }
+
+        .activity-description {
+            font-size: 13px;
+            color: var(--color-text-light);
+            line-height: 1.5;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-verified {
+            background: rgba(16, 185, 129, 0.15);
+            color: #059669;
+            border: 1px solid #059669;
+        }
+
+        .badge-technical {
+            background: rgba(59, 130, 246, 0.15);
+            color: #2563EB;
+        }
+
+        .badge-leadership {
+            background: rgba(139, 92, 246, 0.15);
+            color: #7C3AED;
+        }
+
+        .badge-ethics {
+            background: rgba(236, 72, 153, 0.15);
+            color: #DB2777;
+        }
+
+        .badge-business {
+            background: rgba(245, 158, 11, 0.15);
+            color: #D97706;
+        }
+
+        .badge-research {
+            background: rgba(20, 184, 166, 0.15);
+            color: #0D9488;
+        }
+
+        .hours-cell {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--color-primary);
+        }
+
+        /* Footer */
+        .report-footer {
+            background: #F9FAFB;
+            padding: 40px 60px;
+            border-top: 2px solid var(--color-border);
+            text-align: center;
+        }
+
+        .verification-notice {
+            background: linear-gradient(135deg, rgba(0, 181, 173, 0.1), rgba(16, 185, 129, 0.1));
+            border: 2px solid var(--color-primary);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .verification-notice h3 {
+            color: var(--color-secondary);
+            font-size: 18px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .verification-notice h3::before {
+            content: "✓";
+            font-size: 28px;
+            color: var(--color-success);
+        }
+
+        .verification-notice p {
+            color: var(--color-text-light);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .footer-info {
+            font-size: 13px;
+            color: var(--color-text-light);
+            line-height: 1.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .report-header,
+            .report-body,
+            .action-buttons,
+            .report-footer {
+                padding: 30px;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .activities-table {
+                font-size: 13px;
+            }
+
+            .activities-table th,
+            .activities-table td {
+                padding: 12px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="report-container">
+        <!-- Header -->
+        <div class="report-header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="discovery">Discovery</span><span class="melaos">MELAOS</span>
+                </div>
+                <div class="report-title">Continuing Professional Development Report</div>
+                <div class="report-meta">
+                    <div class="report-meta-item">
+                        <div class="report-meta-label">Professional</div>
+                        <div class="report-meta-value" id="professionalName">Sarah Khumalo</div>
+                    </div>
+                    <div class="report-meta-item">
+                        <div class="report-meta-label">Report Period</div>
+                        <div class="report-meta-value" id="reportPeriodDisplay">2026 (Year to Date)</div>
+                    </div>
+                    <div class="report-meta-item">
+                        <div class="report-meta-label">Generated</div>
+                        <div class="report-meta-value" id="generatedDate">-</div>
+                    </div>
+                    <div class="report-meta-item">
+                        <div class="report-meta-label">Verification Status</div>
+                        <div class="report-meta-value">✓ Blockchain Verified</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="btn btn-primary" onclick="downloadPDF()">
+                <span>📥</span> Download PDF
+            </button>
+            <button class="btn btn-secondary" onclick="window.print()">
+                <span>🖨️</span> Print Report
+            </button>
+            <button class="btn btn-secondary" onclick="emailReport()">
+                <span>✉️</span> Email Report
+            </button>
+            <button class="btn btn-secondary" onclick="window.close()">
+                <span>←</span> Close
+            </button>
+        </div>
+
+        <!-- Report Body -->
+        <div class="report-body">
+            <!-- Summary Section -->
+            <section class="summary-section">
+                <h2 class="section-title">CPD Summary</h2>
+                
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <div class="summary-card-label">Total CPD Hours</div>
+                        <div class="summary-card-value" id="totalHours">38.5</div>
+                        <div class="summary-card-unit">Hours Completed</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-card-label">Activities</div>
+                        <div class="summary-card-value" id="activityCount">5</div>
+                        <div class="summary-card-unit">Completed</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-card-label">Verification</div>
+                        <div class="summary-card-value" id="verifiedCount">5</div>
+                        <div class="summary-card-unit">Blockchain Verified</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-card-label">Compliance</div>
+                        <div class="summary-card-value">100%</div>
+                        <div class="summary-card-unit">Requirements Met</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Category Breakdown -->
+            <section class="summary-section">
+                <h2 class="section-title">CPD Hours by Category</h2>
+                
+                <div class="category-breakdown" id="categoryBreakdown">
+                    <!-- Categories will be loaded dynamically -->
+                </div>
+            </section>
+
+            <!-- Activities List -->
+            <section class="activities-section">
+                <h2 class="section-title">Detailed Activity Log</h2>
+                
+                <table class="activities-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Activity</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Hours</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activitiesTableBody">
+                        <!-- Activities will be loaded dynamically -->
+                    </tbody>
+                </table>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <div class="report-footer">
+            <div class="verification-notice">
+                <h3>Blockchain Verified Credentials</h3>
+                <p>
+                    All activities in this report are verified on the blockchain, ensuring authenticity and preventing fraud. 
+                    Each credential includes a unique transaction hash that can be independently verified at any time.
+                </p>
+            </div>
+            
+            <div class="footer-info">
+                <p><strong>Discovery<span style="color: #00B5AD;">MELAOS</span></strong> - Revolutionizing Professional Development</p>
+                <p>This report was generated on <span id="footerDate"></span></p>
+                <p>For verification or inquiries: <a href="mailto:hilton@zuzaventures.com" style="color: #00B5AD;">hilton@zuzaventures.com</a> | +27 72 900 7001</p>
+                <p><a href="https://www.zuzaventures.co.za/discoverymelaos" style="color: #00B5AD;">www.zuzaventures.co.za/discoverymelaos</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load report data from sessionStorage
+        document.addEventListener('DOMContentLoaded', function() {
+            loadReportData();
+        });
+
+        function loadReportData() {
+            const reportDataStr = sessionStorage.getItem('cpdReportData');
+            
+            if (!reportDataStr) {
+                console.warn('No report data found in sessionStorage. Using default demo data.');
+                loadDefaultData();
+                return;
+            }
+
+            try {
+                const reportData = JSON.parse(reportDataStr);
+                
+                // Update header info
+                updateHeaderInfo(reportData);
+                
+                // Update summary
+                updateSummary(reportData.totals);
+                
+                // Update category breakdown
+                updateCategoryBreakdown(reportData.totals);
+                
+                // Update activities table
+                updateActivitiesTable(reportData.activities);
+                
+            } catch (error) {
+                console.error('Error parsing report data:', error);
+                loadDefaultData();
+            }
+        }
+
+        function loadDefaultData() {
+            // Default demo data
+            const defaultTotals = {
+                totalHours: 38.5,
+                technical: 12.5,
+                leadership: 18.0,
+                ethics: 4.5,
+                business: 3.5,
+                research: 0,
+                activityCount: 5,
+                verifiedCount: 5
+            };
+
+            const defaultActivities = [
+                {
+                    activity_date: '2026-01-15',
+                    activity_title: 'Advanced Financial Modeling',
+                    activity_description: 'Comprehensive course on financial modeling techniques',
+                    category: 'technical',
+                    verification_status: 'verified',
+                    hours: 12.5
+                },
+                {
+                    activity_date: '2025-11-20',
+                    activity_title: 'Leadership Excellence Workshop',
+                    activity_description: 'Interactive workshop on transformational leadership',
+                    category: 'leadership',
+                    verification_status: 'verified',
+                    hours: 8.0
+                },
+                {
+                    activity_date: '2025-10-15',
+                    activity_title: 'Strategic Mentorship Sessions',
+                    activity_description: 'Series of 6 mentorship sessions',
+                    category: 'leadership',
+                    verification_status: 'verified',
+                    hours: 10.0
+                },
+                {
+                    activity_date: '2025-09-10',
+                    activity_title: 'Professional Ethics in Finance Summit',
+                    activity_description: 'Annual summit covering ethical frameworks',
+                    category: 'ethics',
+                    verification_status: 'verified',
+                    hours: 4.5
+                },
+                {
+                    activity_date: '2025-08-05',
+                    activity_title: 'Business Communication Masterclass',
+                    activity_description: 'Self-paced online course on business communication',
+                    category: 'business',
+                    verification_status: 'verified',
+                    hours: 3.5
+                }
+            ];
+
+            updateSummary(defaultTotals);
+            updateCategoryBreakdown(defaultTotals);
+            updateActivitiesTable(defaultActivities);
+        }
+
+        function updateHeaderInfo(reportData) {
+            const generatedDate = new Date(reportData.generatedDate);
+            document.getElementById('generatedDate').textContent = generatedDate.toLocaleDateString('en-ZA', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric'
+            });
+            document.getElementById('footerDate').textContent = generatedDate.toLocaleDateString('en-ZA', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+
+            // Update period display
+            const periodMap = {
+                '2026-ytd': '2026 (Year to Date)',
+                '2025-full': '2025 (Full Year)',
+                'last-12-months': 'Last 12 Months',
+                'all-time': 'All Time'
+            };
+            document.getElementById('reportPeriodDisplay').textContent = periodMap[reportData.reportPeriod] || '2026 (Year to Date)';
+        }
+
+        function updateSummary(totals) {
+            document.getElementById('totalHours').textContent = totals.totalHours;
+            document.getElementById('activityCount').textContent = totals.activityCount;
+            document.getElementById('verifiedCount').textContent = totals.verifiedCount;
+        }
+
+        function updateCategoryBreakdown(totals) {
+            const categories = [
+                { name: 'Technical Skills', key: 'technical', color: '#3B82F6' },
+                { name: 'Leadership', key: 'leadership', color: '#8B5CF6' },
+                { name: 'Ethics', key: 'ethics', color: '#EC4899' },
+                { name: 'Business', key: 'business', color: '#F59E0B' },
+                { name: 'Research', key: 'research', color: '#14B8A6' }
+            ];
+
+            const maxHours = Math.max(...categories.map(cat => totals[cat.key] || 0));
+            const container = document.getElementById('categoryBreakdown');
+            container.innerHTML = '';
+
+            categories.forEach(category => {
+                const hours = totals[category.key] || 0;
+                if (hours === 0) return; // Skip categories with 0 hours
+
+                const percentage = maxHours > 0 ? (hours / maxHours) * 100 : 0;
+
+                const categoryItem = document.createElement('div');
+                categoryItem.className = 'category-item';
+                categoryItem.innerHTML = `
+                    <div class="category-info">
+                        <div class="category-name">${category.name}</div>
+                        <div class="category-progress">
+                            <div class="category-progress-fill" style="width: ${percentage}%; background: ${category.color};"></div>
+                        </div>
+                    </div>
+                    <div class="category-hours">${hours.toFixed(1)} hrs</div>
+                `;
+                container.appendChild(categoryItem);
+            });
+        }
+
+        function updateActivitiesTable(activities) {
+            const tbody = document.getElementById('activitiesTableBody');
+            tbody.innerHTML = '';
+
+            activities.forEach(activity => {
+                const row = document.createElement('tr');
+                
+                const activityDate = new Date(activity.activity_date);
+                const formattedDate = activityDate.toLocaleDateString('en-ZA', {
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric'
+                });
+
+                row.innerHTML = `
+                    <td style="white-space: nowrap;">${formattedDate}</td>
+                    <td>
+                        <div class="activity-title">${activity.activity_title}</div>
+                        <div class="activity-description">${activity.activity_description}</div>
+                    </td>
+                    <td>
+                        <span class="badge badge-${activity.category}">${formatCategory(activity.category)}</span>
+                    </td>
+                    <td>
+                        <span class="badge badge-verified">✓ Verified</span>
+                    </td>
+                    <td class="hours-cell">${activity.hours} hrs</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function formatCategory(category) {
+            return category.charAt(0).toUpperCase() + category.slice(1);
+        }
+
+        // Download as PDF (using browser's print-to-PDF)
+        function downloadPDF() {
+            window.print();
+        }
+
+        // Email report
+        function emailReport() {
+            const subject = encodeURIComponent('CPD Report - DiscoveryMELAOS');
+            const body = encodeURIComponent('Please find attached my CPD report generated from DiscoveryMELAOS platform.\n\nThis report contains blockchain-verified professional development activities.\n\nBest regards');
+            window.location.href = `mailto:?subject=${subject}&body=${body}`;
+        }
+    </script>
+</body>
+</html>

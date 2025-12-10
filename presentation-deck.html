@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiscoveryMELAOS - Executive Presentation Deck</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #00B5AD;
+            --color-secondary: #002B5B;
+            --color-accent: #E91E63;
+            --color-success: #10B981;
+            --color-warning: #F59E0B;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #002B5B 0%, #001A3A 100%);
+            color: white;
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Title Slide */
+        .slide-title {
+            text-align: center;
+        }
+
+        .slide-title h1 {
+            font-size: 72px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .slide-title .melaos {
+            color: var(--color-primary);
+        }
+
+        .slide-title .tagline {
+            font-size: 32px;
+            font-weight: 300;
+            color: var(--color-primary);
+            margin-bottom: 60px;
+        }
+
+        .slide-title .subtitle {
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 800px;
+            margin: 0 auto 60px;
+            line-height: 1.5;
+        }
+
+        .slide-title .meta {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Content Slides */
+        .slide-content {
+            width: 100%;
+            max-width: 1400px;
+        }
+
+        .slide h2 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .slide h2 .highlight {
+            color: var(--color-primary);
+        }
+
+        .slide h3 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--color-primary);
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        /* Cards */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(0, 181, 173, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-primary);
+            box-shadow: 0 10px 40px rgba(0, 181, 173, 0.3);
+        }
+
+        .card-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .card h4 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--color-primary);
+        }
+
+        .card p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .card .metric {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+
+        .card .metric-label {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Stats */
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 60px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 64px;
+            font-weight: 900;
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* List Items */
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            font-size: 24px;
+            padding: 20px;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid var(--color-primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-list li::before {
+            content: "✓";
+            font-size: 32px;
+            color: var(--color-primary);
+            margin-right: 20px;
+            font-weight: bold;
+        }
+
+        /* Problem list with red X icons */
+        .problem-box .feature-list li::before {
+            content: "🚫";
+            font-size: 32px;
+            margin-right: 20px;
+        }
+
+        .problem-box .feature-list li {
+            border-left: 4px solid #DC2626;
+            background: white;
+        }
+
+        .solution-box .feature-list li {
+            background: white;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .problem-box h3 {
+            color: #DC2626;
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 30px;
+        }
+
+        .solution-box h3 {
+            color: var(--color-primary);
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 30px;
+        }
+
+        /* Timeline */
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            top: 40px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+        }
+
+        .timeline-item {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .timeline-dot {
+            width: 80px;
+            height: 80px;
+            background: var(--color-primary);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 900;
+            box-shadow: 0 0 30px rgba(0, 181, 173, 0.5);
+        }
+
+        .timeline-label {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--color-primary);
+        }
+
+        .timeline-content {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Navigation */
+        .nav-controls {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            padding: 15px 40px;
+            background: rgba(0, 181, 173, 0.2);
+            border: 2px solid var(--color-primary);
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--color-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 181, 173, 0.4);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.5);
+            z-index: 1000;
+        }
+
+        /* Problem/Solution Box */
+        .problem-box {
+            background: linear-gradient(135deg, #FEF2F2 0%, #FEE2E2 100%);
+            border: 2px solid #DC2626;
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        .solution-box {
+            background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+            border: 2px solid var(--color-primary);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        /* Technology Stack */
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .tech-category {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+        }
+
+        .tech-category h4 {
+            color: var(--color-primary);
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tech-tag {
+            padding: 8px 20px;
+            background: rgba(0, 181, 173, 0.2);
+            border: 1px solid var(--color-primary);
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        /* Financial Metrics */
+        .financial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .financial-card {
+            background: linear-gradient(135deg, rgba(0, 181, 173, 0.2), rgba(0, 43, 91, 0.2));
+            border: 2px solid var(--color-primary);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .financial-card .amount {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+
+        .financial-card .label {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 20px;
+        }
+
+        .financial-card .details {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.6;
+        }
+
+        /* Competitive Advantage */
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .advantage-item {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .advantage-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .advantage-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 15px;
+        }
+
+        .advantage-desc {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <div class="slide-title">
+                <h1>Discovery<span class="melaos">MELAOS</span></h1>
+                <p class="tagline">The World's Most Intelligent Mentorship Platform</p>
+                <p class="subtitle">
+                    Revolutionary peer-to-peer micro-credentialing with blockchain verification, 
+                    AI-generated knowledge nuggets, and Digital Twin mentorship assistance
+                </p>
+                <div class="stats-container">
+                    <div class="stat">
+                        <div class="stat-number">$100M+</div>
+                        <div class="stat-label">Market Opportunity</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">6</div>
+                        <div class="stat-label">Unique Features</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">MVP Complete</div>
+                    </div>
+                </div>
+                <p class="meta">Presented by ZuZa Ventures | January 2026</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: The Problem -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>The <span class="highlight">Problem</span></h2>
+                <div class="grid-2">
+                    <div class="problem-box">
+                        <h3>🚫 Current State</h3>
+                        <ul class="feature-list">
+                            <li>Mentorship programs lack credibility tracking</li>
+                            <li>Skills development is not measurable</li>
+                            <li>Credentials are easily forged</li>
+                            <li>B-BBEE compliance is manual & costly</li>
+                            <li>Knowledge transfer is undocumented</li>
+                            <li>CPD hours are unverifiable</li>
+                        </ul>
+                    </div>
+                    <div class="solution-box">
+                        <h3>✅ DiscoveryMELAOS Solution</h3>
+                        <ul class="feature-list">
+                            <li>Blockchain-verified micro-credentials</li>
+                            <li>AI-powered skills assessment</li>
+                            <li>Tamper-proof verification system</li>
+                            <li>Automated B-BBEE reporting</li>
+                            <li>AI knowledge nugget library</li>
+                            <li>Integrated CPD tracking</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Platform Features -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Revolutionary <span class="highlight">Features</span></h2>
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="card-icon">🎓</div>
+                        <h4>Micro-Credentialing</h4>
+                        <p>Issue blockchain-verified credentials for specific skills. Each credential includes competency level, endorsements, and public verification.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🧠</div>
+                        <h4>AI Knowledge Nuggets</h4>
+                        <p>Voice-to-text knowledge capture with AI-generated summaries. Searchable library with tags, categories, and skill mapping.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🤖</div>
+                        <h4>Digital Twin Assistant</h4>
+                        <p>AI-powered mentorship support that learns from every interaction. Provides 24/7 guidance based on mentor expertise.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🔗</div>
+                        <h4>Blockchain Verification</h4>
+                        <p>Ethereum-based immutable record of all credentials. QR codes, transaction IDs, and public verification pages.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📊</div>
+                        <h4>CPD Tracking</h4>
+                        <p>Automated Continuing Professional Development tracking with SAICA/SACAP compliance. Export reports for regulatory bodies.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📈</div>
+                        <h4>B-BBEE Reporting</h4>
+                        <p>Real-time Skills Development scorecard calculation. Automated reporting for DTI compliance with full audit trail.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Technology Stack -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Technology <span class="highlight">Architecture</span></h2>
+                <div class="tech-stack">
+                    <div class="tech-category">
+                        <h4>Frontend (Production Ready)</h4>
+                        <div class="tech-tags">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">JavaScript ES6+</span>
+                            <span class="tech-tag">Responsive Design</span>
+                            <span class="tech-tag">RESTful API Integration</span>
+                        </div>
+                        <p style="margin-top: 20px; color: rgba(255,255,255,0.7);">
+                            25 fully-functional HTML pages, 11 JavaScript modules, 6 CSS files. 
+                            Zero console errors. Mobile-optimized.
+                        </p>
+                    </div>
+                    <div class="tech-category">
+                        <h4>Backend (Planned - Sprint 5)</h4>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">PostgreSQL</span>
+                            <span class="tech-tag">Redis</span>
+                            <span class="tech-tag">Docker</span>
+                        </div>
+                        <p style="margin-top: 20px; color: rgba(255,255,255,0.7);">
+                            8 database tables designed. Full API specification documented. 
+                            Ready for backend implementation Q1 2026.
+                        </p>
+                    </div>
+                    <div class="tech-category">
+                        <h4>Blockchain & AI</h4>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Ethereum</span>
+                            <span class="tech-tag">Smart Contracts</span>
+                            <span class="tech-tag">IPFS</span>
+                            <span class="tech-tag">OpenAI GPT-4</span>
+                            <span class="tech-tag">Whisper API</span>
+                        </div>
+                        <p style="margin-top: 20px; color: rgba(255,255,255,0.7);">
+                            Blockchain verification for credentials. AI for knowledge nuggets 
+                            and Digital Twin assistance.
+                        </p>
+                    </div>
+                    <div class="tech-category">
+                        <h4>Security & Compliance</h4>
+                        <div class="tech-tags">
+                            <span class="tech-tag">POPIA</span>
+                            <span class="tech-tag">GDPR</span>
+                            <span class="tech-tag">OAuth 2.0</span>
+                            <span class="tech-tag">JWT</span>
+                            <span class="tech-tag">SSL/TLS</span>
+                        </div>
+                        <p style="margin-top: 20px; color: rgba(255,255,255,0.7);">
+                            Enterprise-grade security. Full audit trails. Role-based access control. 
+                            Regulatory compliance built-in.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Database Architecture -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Data <span class="highlight">Architecture</span></h2>
+                <div class="grid-4">
+                    <div class="card">
+                        <div class="card-icon">👥</div>
+                        <h4>Users</h4>
+                        <div class="metric">21</div>
+                        <p class="metric-label">Fields</p>
+                        <p style="margin-top: 15px;">Complete user profiles with roles, organizations, and credibility scores.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🤝</div>
+                        <h4>Relationships</h4>
+                        <div class="metric">13</div>
+                        <p class="metric-label">Fields</p>
+                        <p style="margin-top: 15px;">Mentor-mentee matching with status tracking and satisfaction ratings.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">💬</div>
+                        <h4>Messages</h4>
+                        <div class="metric">9</div>
+                        <p class="metric-label">Fields</p>
+                        <p style="margin-top: 15px;">Real-time messaging with read receipts and conversation threading.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📅</div>
+                        <h4>Sessions</h4>
+                        <div class="metric">20</div>
+                        <p class="metric-label">Fields</p>
+                        <p style="margin-top: 15px;">Session scheduling with notes, feedback, and competency assessment.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🎯</div>
+                        <h4>Goals</h4>
+                        <div class="metric">22</div>
+                        <p class="metric-label">Fields</p>
+                        <p style="margin-top: 15px;">SMART goals with progress tracking and milestone management.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🏆</div>
+                        <h4>Credentials</h4>
+                        <div class="metric">20</div>
+                        <p class="metric-label">Fields</p>
+                        <p style="margin-top: 15px;">Blockchain-verified credentials with LinkedIn sharing and verification.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">💡</div>
+                        <h4>Nuggets</h4>
+                        <div class="metric">16</div>
+                        <p class="metric-label">Fields</p>
+                        <p style="margin-top: 15px;">AI-generated knowledge library with voice transcription and search.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📚</div>
+                        <h4>CPD Activities</h4>
+                        <div class="metric">12</div>
+                        <p class="metric-label">Fields</p>
+                        <p style="margin-top: 15px;">Professional development tracking with regulatory compliance.</p>
+                    </div>
+                </div>
+                <div class="stats-container" style="margin-top: 60px;">
+                    <div class="stat">
+                        <div class="stat-number">139</div>
+                        <div class="stat-label">Total Database Fields</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">25+</div>
+                        <div class="stat-label">RESTful API Endpoints</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">CRUD Operations</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Competitive Advantage -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Competitive <span class="highlight">Advantage</span></h2>
+                <div class="advantage-grid">
+                    <div class="advantage-item">
+                        <div class="advantage-icon">🔐</div>
+                        <div class="advantage-title">Blockchain Verification</div>
+                        <div class="advantage-desc">Only platform with immutable, publicly-verifiable credentials using Ethereum blockchain.</div>
+                    </div>
+                    <div class="advantage-item">
+                        <div class="advantage-icon">🤖</div>
+                        <div class="advantage-title">AI Digital Twin</div>
+                        <div class="advantage-desc">Unique AI assistant that learns from mentor interactions and provides 24/7 support.</div>
+                    </div>
+                    <div class="advantage-item">
+                        <div class="advantage-icon">💡</div>
+                        <div class="advantage-title">Knowledge Nuggets</div>
+                        <div class="advantage-desc">Voice-to-text capture with AI summarization creates searchable institutional knowledge.</div>
+                    </div>
+                    <div class="advantage-item">
+                        <div class="advantage-icon">📊</div>
+                        <div class="advantage-title">B-BBEE Integration</div>
+                        <div class="advantage-desc">Automated Skills Development reporting saves R100K+ per year in compliance costs.</div>
+                    </div>
+                    <div class="advantage-item">
+                        <div class="advantage-icon">🎓</div>
+                        <div class="advantage-title">CPD Compliance</div>
+                        <div class="advantage-desc">Built-in tracking for SAICA, SACAP, and other regulatory bodies.</div>
+                    </div>
+                    <div class="advantage-item">
+                        <div class="advantage-icon">🔗</div>
+                        <div class="advantage-title">LinkedIn Integration</div>
+                        <div class="advantage-desc">One-click credential sharing to professional networks with verification links.</div>
+                    </div>
+                </div>
+                <h3 style="text-align: center; margin-top: 60px; font-size: 32px;">
+                    🚀 No competitor has all 6 features in a single platform
+                </h3>
+            </div>
+        </div>
+
+        <!-- Slide 7: Business Model -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Business <span class="highlight">Model</span></h2>
+                <div class="financial-grid">
+                    <div class="financial-card">
+                        <div class="amount">R4-6M</div>
+                        <div class="label">Discovery Contract (Year 1)</div>
+                        <div class="details">
+                            • 2,500 active users<br>
+                            • White-label platform<br>
+                            • Full customization<br>
+                            • Priority support
+                        </div>
+                    </div>
+                    <div class="financial-card">
+                        <div class="amount">$3.6M</div>
+                        <div class="label">ARR by Year 5</div>
+                        <div class="details">
+                            • 10 enterprise clients<br>
+                            • $300K annual contracts<br>
+                            • 85% gross margins<br>
+                            • Recurring revenue
+                        </div>
+                    </div>
+                    <div class="financial-card">
+                        <div class="amount">$100M+</div>
+                        <div class="label">Exit Valuation</div>
+                        <div class="details">
+                            • 10x ARR multiple<br>
+                            • Strategic acquisition<br>
+                            • Global expansion<br>
+                            • Market leadership
+                        </div>
+                    </div>
+                </div>
+                <h3 style="margin-top: 60px;">Revenue Streams</h3>
+                <div class="grid-2" style="margin-top: 30px;">
+                    <div class="card">
+                        <h4>🏢 Enterprise Licensing</h4>
+                        <p>White-label platform for corporations: R50K-500K per year based on user count. Includes blockchain verification, AI features, and B-BBEE reporting.</p>
+                    </div>
+                    <div class="card">
+                        <h4>🎓 Educational Institutions</h4>
+                        <p>University and training provider partnerships: R25K-250K per year. Includes CPD tracking and credential verification.</p>
+                    </div>
+                    <div class="card">
+                        <h4>🔐 Verification Services</h4>
+                        <p>Per-credential blockchain verification: R50-200 per credential. Employers and recruiters pay to verify authenticity.</p>
+                    </div>
+                    <div class="card">
+                        <h4>📊 Compliance Reporting</h4>
+                        <p>B-BBEE and CPD compliance reports: R10K-50K per report. Automated generation saves 40+ hours of manual work.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Market Opportunity -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Market <span class="highlight">Opportunity</span></h2>
+                <div class="grid-2">
+                    <div>
+                        <h3>South African Market</h3>
+                        <div class="card" style="margin-top: 20px;">
+                            <h4>Corporate Training (SAM)</h4>
+                            <div class="metric">R12B</div>
+                            <p style="margin-top: 15px;">
+                                • 500+ JSE-listed companies<br>
+                                • B-BBEE compliance mandatory<br>
+                                • Skills Development Levy = R14.2B<br>
+                                • Average R24M spent per company
+                            </p>
+                        </div>
+                        <div class="card" style="margin-top: 20px;">
+                            <h4>Higher Education</h4>
+                            <div class="metric">R35B</div>
+                            <p style="margin-top: 15px;">
+                                • 26 public universities<br>
+                                • 50 TVET colleges<br>
+                                • 1M+ students annually<br>
+                                • CPD requirements for professionals
+                            </p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Global Market (TAM)</h3>
+                        <div class="card" style="margin-top: 20px;">
+                            <h4>Corporate Learning</h4>
+                            <div class="metric">$370B</div>
+                            <p style="margin-top: 15px;">
+                                • 15% CAGR (2023-2028)<br>
+                                • Digital transformation driving growth<br>
+                                • Remote work = mentorship needs<br>
+                                • Skills-based hiring trend
+                            </p>
+                        </div>
+                        <div class="card" style="margin-top: 20px;">
+                            <h4>Blockchain Credentials</h4>
+                            <div class="metric">$2.5B</div>
+                            <p style="margin-top: 15px;">
+                                • 22% CAGR (2023-2030)<br>
+                                • Credential fraud = $600M problem<br>
+                                • LinkedIn 875M users need verification<br>
+                                • Global standardization push
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Roadmap -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Product <span class="highlight">Roadmap</span></h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot">Q1</div>
+                        <div class="timeline-label">Jan-Mar 2026</div>
+                        <div class="timeline-content">
+                            ✅ MVP Complete<br>
+                            🎯 Discovery Demo<br>
+                            📝 Contract Signing<br>
+                            👥 Team Assembly
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot">Q2</div>
+                        <div class="timeline-label">Apr-Jun 2026</div>
+                        <div class="timeline-content">
+                            🔧 Backend Development<br>
+                            🔗 Blockchain Integration<br>
+                            🤖 AI Digital Twin v1<br>
+                            🚀 Beta Launch
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot">Q3</div>
+                        <div class="timeline-label">Jul-Sep 2026</div>
+                        <div class="timeline-content">
+                            🏢 Discovery Rollout<br>
+                            📊 B-BBEE Reporting Live<br>
+                            🎓 CPD Compliance<br>
+                            🔐 Security Audit
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot">Q4</div>
+                        <div class="timeline-label">Oct-Dec 2026</div>
+                        <div class="timeline-content">
+                            🌍 Multi-tenant Launch<br>
+                            💰 Revenue R1M+<br>
+                            📈 5 Enterprise Clients<br>
+                            🏆 Awards & Recognition
+                        </div>
+                    </div>
+                </div>
+                <h3 style="margin-top: 80px;">2027 Vision</h3>
+                <div class="grid-3" style="margin-top: 30px;">
+                    <div class="card">
+                        <div class="card-icon">🌍</div>
+                        <h4>International Expansion</h4>
+                        <p>UK, US, and EU markets. Partnership with LinkedIn Learning and Coursera.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📱</div>
+                        <h4>Mobile Apps</h4>
+                        <p>Native iOS and Android apps with offline capability and push notifications.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🤖</div>
+                        <h4>AI v2.0</h4>
+                        <p>Advanced Digital Twin with voice interaction, video analysis, and predictive insights.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Team & Ask -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>The <span class="highlight">Team</span></h2>
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="card-icon">👨‍💼</div>
+                        <h4>Hilton Theunissen</h4>
+                        <p><strong>Growth Director</strong></p>
+                        <p style="margin-top: 15px;">
+                            30+ years entrepreneurship development<br>
+                            GrowthWheel International<br>
+                            President Mandela Team Award (1997)<br>
+                            20+ countries expertise
+                        </p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🏢</div>
+                        <h4>ZuZa Ventures</h4>
+                        <p><strong>Company</strong></p>
+                        <p style="margin-top: 15px;">
+                            Venture & startup studio builder<br>
+                            J.E.D.I. principles focused<br>
+                            Social impact driven<br>
+                            Global ecosystem connections
+                        </p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🤝</div>
+                        <h4>Discovery Limited</h4>
+                        <p><strong>Anchor Client</strong></p>
+                        <p style="margin-top: 15px;">
+                            R4-6M Year 1 contract<br>
+                            2,500+ potential users<br>
+                            Global brand credibility<br>
+                            Reference customer
+                        </p>
+                    </div>
+                </div>
+                <h3 style="margin-top: 80px; text-align: center;">Immediate Next Steps</h3>
+                <div class="grid-2" style="margin-top: 40px;">
+                    <div class="card">
+                        <h4>📅 Discovery Demo</h4>
+                        <p style="font-size: 20px; margin-top: 20px;">
+                            <strong>Schedule:</strong> Week of January 13, 2026<br>
+                            <strong>Audience:</strong> Discovery L&D, HR, Innovation teams<br>
+                            <strong>Format:</strong> Live platform walkthrough<br>
+                            <strong>Outcome:</strong> Contract signing by end of Q1
+                        </p>
+                    </div>
+                    <div class="card">
+                        <h4>💰 Funding Requirements</h4>
+                        <p style="font-size: 20px; margin-top: 20px;">
+                            <strong>Amount:</strong> R2-3M seed round<br>
+                            <strong>Use:</strong> Backend dev, blockchain, AI integration<br>
+                            <strong>Timeline:</strong> 6 months to production<br>
+                            <strong>ROI:</strong> R4-6M Discovery contract in Q2
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Closing -->
+        <div class="slide">
+            <div class="slide-title">
+                <h1>Discovery<span class="melaos">MELAOS</span></h1>
+                <p class="tagline">Building the Future of Mentorship</p>
+                <div class="stats-container" style="margin-top: 80px;">
+                    <div class="stat">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">MVP Complete</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">25</div>
+                        <div class="stat-label">Production Pages</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">R4-6M</div>
+                        <div class="stat-label">Year 1 Contract Value</div>
+                    </div>
+                </div>
+                <div class="card" style="max-width: 800px; margin: 80px auto 0; text-align: left;">
+                    <h3 style="color: var(--color-primary); margin-bottom: 20px;">Contact</h3>
+                    <p style="font-size: 20px; line-height: 2;">
+                        <strong>Hilton Theunissen</strong><br>
+                        Growth Director, ZuZa Ventures<br>
+                        📧 hilton@zuzaventures.com<br>
+                        📱 +27 72 900 7001<br>
+                        🌐 www.zuzaventures.co.za/discoverymelaos
+                    </p>
+                </div>
+                <p style="margin-top: 60px; font-size: 24px; color: var(--color-primary);">
+                    <strong>Let's revolutionize mentorship together.</strong>
+                </p>
+            </div>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="nav-controls">
+            <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+            <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+        </div>
+        <div class="slide-counter" id="slideCounter">1 / 11</div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            
+            if (n >= totalSlides) {
+                currentSlide = totalSlides - 1;
+            } else if (n < 0) {
+                currentSlide = 0;
+            } else {
+                currentSlide = n;
+            }
+
+            slides[currentSlide].classList.add('active');
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+            
+            // Update counter
+            document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (e.key === 'ArrowRight' || e.key === ' ') {
+                changeSlide(1);
+            } else if (e.key === 'Home') {
+                showSlide(0);
+            } else if (e.key === 'End') {
+                showSlide(totalSlides - 1);
+            }
+        });
+
+        // Initialize
+        showSlide(0);
+
+        // Touch support for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) {
+                changeSlide(1);
+            }
+            if (touchEndX > touchStartX + 50) {
+                changeSlide(-1);
+            }
+        }
+    </script>
+</body>
+</html>
